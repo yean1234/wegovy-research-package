@@ -1,58 +1,58 @@
 [
   {
     "group": "NAION",
-    "search_unique_urls": 213,
-    "queried_urls_body_extracted": 192,
-    "union_exact_topic_dedup": 157,
-    "strict_provisional_research_candidates": 78
+    "search_unique_urls": 779,
+    "queried_urls_body_extracted": 698,
+    "union_exact_topic_dedup": 584,
+    "strict_provisional_research_candidates": 96
   },
   {
     "group": "GASTROPARESIS",
-    "search_unique_urls": 47,
-    "queried_urls_body_extracted": 47,
-    "union_exact_topic_dedup": 101,
-    "strict_provisional_research_candidates": 53
+    "search_unique_urls": 102,
+    "queried_urls_body_extracted": 100,
+    "union_exact_topic_dedup": 121,
+    "strict_provisional_research_candidates": 57
   },
   {
     "group": "BOWEL_OBSTRUCTION",
     "search_unique_urls": 55,
     "queried_urls_body_extracted": 52,
-    "union_exact_topic_dedup": 162,
-    "strict_provisional_research_candidates": 71
+    "union_exact_topic_dedup": 233,
+    "strict_provisional_research_candidates": 80
   },
   {
     "group": "PANCREATITIS",
-    "search_unique_urls": 441,
-    "queried_urls_body_extracted": 405,
-    "union_exact_topic_dedup": 485,
-    "strict_provisional_research_candidates": 190
+    "search_unique_urls": 1944,
+    "queried_urls_body_extracted": 1733,
+    "union_exact_topic_dedup": 1663,
+    "strict_provisional_research_candidates": 386
   },
   {
     "group": "SUICIDALITY",
-    "search_unique_urls": 230,
-    "queried_urls_body_extracted": 215,
-    "union_exact_topic_dedup": 243,
-    "strict_provisional_research_candidates": 96
+    "search_unique_urls": 489,
+    "queried_urls_body_extracted": 433,
+    "union_exact_topic_dedup": 450,
+    "strict_provisional_research_candidates": 137
   },
   {
     "group": "THYROID_CANCER",
     "search_unique_urls": 44,
     "queried_urls_body_extracted": 42,
-    "union_exact_topic_dedup": 105,
-    "strict_provisional_research_candidates": 37
+    "union_exact_topic_dedup": 238,
+    "strict_provisional_research_candidates": 72
   },
   {
     "group": "GALLBLADDER",
     "search_unique_urls": 46,
     "queried_urls_body_extracted": 43,
-    "union_exact_topic_dedup": 264,
-    "strict_provisional_research_candidates": 98
+    "union_exact_topic_dedup": 950,
+    "strict_provisional_research_candidates": 247
   },
   {
     "group": "GI_SYMPTOMS",
     "search_unique_urls": 29,
     "queried_urls_body_extracted": 25,
-    "union_exact_topic_dedup": 447,
-    "strict_provisional_research_candidates": 183
+    "union_exact_topic_dedup": 1341,
+    "strict_provisional_research_candidates": 384
   }
 ]

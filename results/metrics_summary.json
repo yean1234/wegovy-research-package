@@ -1,0 +1,122 @@
+{
+ "built_at": "2026-11-29T05:39:53.045293+00:00",
+ "provisional": true,
+ "indicators": {
+  "1_krippendorff_alpha": {
+   "round1": {
+    "topic": 0.709,
+    "research_report": 0.795,
+    "paper_eligibility": -0.217
+   },
+   "round3": "대기: 사람 판정 필요 (3차 판정 진행 중, 2026-11-29 기준 코더 2명 일부)",
+   "dictionary": "대기: 사람 판정 필요"
+  },
+  "2_dictionary_precision": "대기: 사람 판정 필요 (validation/dictionary_check_queue.json 80문장)",
+  "3_classifier_precision_recall": {
+   "topic_fit": {
+    "rule": {
+     "precision": 0.962,
+     "recall": 0.781
+    },
+    "naive_bayes": {
+     "precision": 0.95,
+     "recall": 0.806
+    },
+    "logistic_regression": {
+     "precision": 0.965,
+     "recall": 0.812
+    },
+    "rule_or_lr_recall_first": {
+     "precision": 0.744,
+     "recall": 0.906
+    },
+    "n": 81
+   },
+   "research_report": {
+    "rule": {
+     "precision": 1.0,
+     "recall": 0.84
+    },
+    "naive_bayes": {
+     "precision": 0.9,
+     "recall": 0.96
+    },
+    "logistic_regression": {
+     "precision": 0.908,
+     "recall": 0.96
+    },
+    "rule_or_lr_recall_first": {
+     "precision": 0.889,
+     "recall": 0.96
+    },
+    "n": 80
+   }
+  },
+  "4_paper_flow": {
+   "NAION": {
+    "retrieved": 149,
+    "human_coded": 15,
+    "main": 49,
+    "rule_agrees_with_human": 12,
+    "rule_only": 67,
+    "auto_excluded": 67,
+    "background": 8,
+    "ineligible": 25
+   },
+   "PANCREATITIS": {
+    "retrieved": 688,
+    "auto_excluded": 231,
+    "rule_only": 451,
+    "ineligible": 389,
+    "main": 40,
+    "background": 28,
+    "human_coded": 6,
+    "rule_agrees_with_human": 2
+   },
+   "GASTROPARESIS": {
+    "retrieved": 184,
+    "auto_excluded": 53,
+    "rule_only": 121,
+    "ineligible": 116,
+    "human_coded": 10,
+    "rule_agrees_with_human": 6,
+    "main": 9,
+    "background": 6
+   },
+   "SUICIDALITY": {
+    "retrieved": 242,
+    "auto_excluded": 75,
+    "rule_only": 167,
+    "ineligible": 107,
+    "main": 40,
+    "background": 20
+   }
+  },
+  "5_naive_bayes_title_vs_body": {
+   "pairs": 59,
+   "accuracy_mean": 0.846,
+   "accuracy_sd": 0.072,
+   "chance": 0.5
+  },
+  "6_kmeans_silhouette": {
+   "by_k": {
+    "2": 0.1225,
+    "3": 0.1492,
+    "4": 0.1902,
+    "5": 0.1969,
+    "6": 0.2173,
+    "7": 0.223,
+    "8": 0.2308
+   },
+   "best_k": 8,
+   "topic_removed_by_k": {
+    "2": 0.0314,
+    "3": 0.0329,
+    "4": 0.0458,
+    "5": 0.0639,
+    "6": 0.0752
+   }
+  },
+  "7_translation_agreement": "대기: 사람 판정 필요 (번역기 확정 후 translate.py → translate.py check)"
+ }
+}

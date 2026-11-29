@@ -1,0 +1,321 @@
+{
+ "sha256": "2211a37a32b2d727ee7eb21819f4d8f20814f8197a6328a9d500bf0645106f6a",
+ "version": "1.1 (2026-11-29)",
+ "CLAIM_DRUG": {
+  "ko": "위고비|세마글루[타티]이드|세마글루티드|오젬픽|리벨서스|라이벨서스|GLP-?1|글루카곤\\s*유사\\s*펩타이드|비만\\s*치료제|비만\\s*주사|비만약",
+  "en": "semaglutide|wegovy|ozempic|rybelsus|GLP-?1|glucagon-like peptide"
+ },
+ "CLAIM_AE": {
+  "ko": "NAION|비동맥.{0,18}(?:시신경|허혈)|허혈성.{0,8}시신경|시신경\\s*(?:병증|손상|질환)|실명|시력\\s*(?:상실|손실|저하)|위\\s*마비|위장?\\s*무력증|위\\s*배출\\s*지연|췌장염|자살|자해|부작용|이상\\s*반응|이상\\s*사례",
+  "en": "NAION|ischa?emic optic neuropath|optic neuropath|vision loss|blindness|gastroparesis|gastric emptying|pancreatitis|suicid|self-harm|self-injur|adverse (?:event|effect|reaction)s?|side effects?"
+ },
+ "AE": {
+  "NAION": {
+   "ko": "NAION|비동맥.{0,18}(?:시신경|허혈)|허혈성.{0,8}시신경|시신경\\s*(?:병증|손상|질환)|실명|시력\\s*(?:상실|손실|저하)",
+   "en": "NAION|ischa?emic optic neuropath|optic neuropath|vision loss|blindness"
+  },
+  "GASTROPARESIS": {
+   "ko": "위\\s*마비|위장?\\s*무력증|위\\s*배출\\s*지연",
+   "en": "gastroparesis|gastric emptying"
+  },
+  "PANCREATITIS": {
+   "ko": "췌장염",
+   "en": "pancreatitis"
+  },
+  "SUICIDALITY": {
+   "ko": "자살|자해",
+   "en": "suicid|self-harm|self-injur"
+  }
+ },
+ "NEG": {
+  "ko": "(?:지\\s*(?:않|못)|(?:이|가|은|는)?\\s*없|(?:이|가)?\\s*아니|않)",
+  "en": "(?:\\bnot\\b|\\bno\\b|n't|\\bneither\\b|\\bnor\\b|without)"
+ },
+ "NEG_SPAN": 12,
+ "CERTAINTY": {
+  "DIRECT_CAUSAL": {
+   "ko": [
+    "유발(?:하|해|했|한|된|되|시[키켜])",
+    "일으[키켜킨켰]",
+    "야기(?:한|했|하|된|되|시)",
+    "초래(?:한|했|하|된|되)",
+    "(?:위험|발생률?|확률)을?\\s*(?:높인|높였|높이는|높여|키운|키웠|키우는|끌어올)",
+    "증가시[키켜]",
+    "(?:때문|탓)(?:에|이다|으로)",
+    "원인(?:이\\s*(?:된|됐|되)|으로\\s*(?:작용|지목))",
+    "주범",
+    "(?:을|를)\\s*(?:부른|불러|부르는)",
+    "(?:로|으로)\\s*인한"
+   ],
+   "en": [
+    "\\bcaus(?:e|es|ed|ing)\\b",
+    "\\binduc(?:e|es|ed|ing)\\b",
+    "\\blead(?:s)? to\\b",
+    "\\bled to\\b",
+    "\\bresult(?:s|ed)? in\\b",
+    "\\btrigger(?:s|ed)?\\b",
+    "\\bincrease(?:s|d)? the (?:risk|incidence|odds)\\b",
+    "\\bdue to\\b",
+    "\\bresponsible for\\b",
+    "-induced\\b"
+   ]
+  },
+  "CAN_CAUSAL": {
+   "ko": [
+    "(?:ㄹ|을|를|할|일으킬|유발할|높일|생길|발생할|올|키울)\\s*수\\s*(?:도\\s*)?있(?!었)",
+    "가능성",
+    "우려",
+    "잠재(?:적|된)",
+    "위험\\s*(?:이|도)\\s*있"
+   ],
+   "en": [
+    "\\b(?:can|may|might|could)\\s+(?:cause|induce|lead|result|trigger|increase|raise|contribute)",
+    "\\bpotential(?:ly)?\\b",
+    "\\bpossib(?:le|ly|ility)\\b"
+   ]
+  },
+  "ASSOCIATION": {
+   "ko": [
+    "연관(?:성|돼|되|된|이)?",
+    "관련(?:성|이\\s*있|돼|된|이\\s*있)",
+    "상관(?:관계|성)?",
+    "관계(?:가|를)?\\s*(?:있|보였|나타)",
+    "연결(?:돼|된|되)",
+    "(?:에서|군에서|그룹에서)\\s*(?:더\\s*)?(?:많이|높게|자주)\\s*(?:발생|나타|보고)"
+   ],
+   "en": [
+    "\\bassociat(?:ed|ion|ions)\\b",
+    "\\blink(?:ed|s)?\\b",
+    "\\bcorrelat(?:ed|ion)\\b",
+    "\\brelationship\\b",
+    "\\b(?:higher|increased|elevated) (?:risk|incidence|odds|hazard)\\b"
+   ]
+  },
+  "NO_ASSOCIATION": {
+   "ko": [
+    "(?:관련|연관|상관)(?:성|관계)?\\s*(?:이|은|는)?\\s*(?:없|확인되지\\s*않|발견되지\\s*않|입증되지\\s*않)",
+    "위험(?:을|이)?\\s*(?:높이지|증가시키지|키우지)\\s*않",
+    "(?:증가|차이)(?:가|는)?\\s*(?:없|하지\\s*않|나타나지\\s*않)",
+    "위험(?:은|이|도)?\\s*(?:나타나지|관찰되지|확인되지|발견되지)\\s*않",
+    "유의(?:한|미한)\\s*(?:차이|증가|연관)(?:가|는|이)?\\s*없",
+    "유의하지\\s*않"
+   ],
+   "en": [
+    "\\bnot (?:significantly )?associated\\b",
+    "\\bno (?:significant |increased |clear )?(?:association|risk|difference|increase|link)",
+    "\\bdid not (?:increase|differ|find)\\b",
+    "\\bnot (?:statistically )?significant\\b",
+    "\\bsimilar risk\\b"
+   ]
+  }
+ },
+ "HEDGE": {
+  "ko": [
+   "(?:것|거)\\s*(?:으로|로)\\s*(?:보인|보여|보이|추정|예상|분석|풀이|해석|전망|알려)",
+   "(?:라는|이라는)\\s*(?:분석|설명|지적|평가|해석|관측)(?:이다|이)",
+   "시사(?:한|했|하|점)",
+   "(?:추정|추측)(?:된|되|한|했)",
+   "(?:것|거)\\s*같",
+   "듯(?:하|한|싶|이)?",
+   "(?:아직|여전히)\\s*(?:불|명확|확실|분명)",
+   "(?:명확|확실|분명)(?:하지|치)\\s*않",
+   "(?:입증|증명|규명|확인)(?:되지|하지)\\s*(?:않|못)",
+   "단정(?:할|하기)\\s*(?:수\\s*없|어렵)",
+   "추가\\s*(?:적인\\s*)?(?:연구|조사|분석)(?:가|이)?\\s*필요",
+   "(?:논란|불확실)"
+  ],
+  "en": [
+   "\\bmay\\b",
+   "\\bmight\\b",
+   "\\bcould\\b",
+   "\\bsuggest(?:s|ed|ing)?\\b",
+   "\\bappear(?:s|ed)?\\b",
+   "\\blikely\\b",
+   "\\bunclear\\b",
+   "\\buncertain(?:ty)?\\b",
+   "\\bwarrant(?:s|ed)?\\b",
+   "\\bfurther (?:research|studies|study|investigation)\\b",
+   "\\bcannot be (?:excluded|ruled out)\\b",
+   "\\bpossibly\\b",
+   "\\bremains? to be\\b"
+  ]
+ },
+ "CONDITION": {
+  "POPULATION": {
+   "ko": [
+    "\\d+\\s*세\\s*(?:이상|이하|미만|초과|부터|~|∼|-)",
+    "\\d+\\s*[~∼-]\\s*\\d+\\s*세",
+    "\\d+\\s*대\\s*(?:이상|환자|여성|남성)?(?=\\s|$|[,.])",
+    "(?:성인|노인|고령(?:자|층)?|청소년|소아|어린이|임신부|임산부|수유부)",
+    "(?:제?2형\\s*)?당뇨(?:병)?\\s*(?:환자|이\\s*있는|을\\s*앓는|가\\s*없는)",
+    "비당뇨",
+    "체질량\\s*지수|BMI\\s*\\d+",
+    "(?:과체중|고도\\s*비만)",
+    "(?:여성|남성)\\s*(?:환자|참가자|에서|만)"
+   ],
+   "en": [
+    "\\baged? (?:≥|>=|>|<|≤)?\\s*\\d+",
+    "\\b\\d+\\s*(?:–|-|to)\\s*\\d+\\s*years?\\b",
+    "\\b(?:adults?|older|elderly|adolescents?|children|pediatric|pregnan\\w+)\\b",
+    "\\b(?:type 2 diabetes|T2D|without diabetes|non-?diabetic|with diabetes)\\b",
+    "\\bBMI\\b|\\bbody mass index\\b",
+    "\\boverweight\\b",
+    "\\b(?:women|men|female|male) (?:patients|participants)\\b"
+   ]
+  },
+  "DOSE": {
+   "ko": [
+    "\\d+(?:\\.\\d+)?\\s*(?:mg|㎎|밀리그램)",
+    "(?:고|저|최대|유지)\\s*용량",
+    "(?:투여|복용|처방)\\s*(?:량|용량)",
+    "용량\\s*(?:을|에\\s*따라|별|의존)",
+    "증량"
+   ],
+   "en": [
+    "\\b\\d+(?:\\.\\d+)?\\s*mg\\b",
+    "\\b(?:high|low|maintenance|maximum)[- ]dose\\b",
+    "\\bdos(?:e|es|age|ing)\\b",
+    "\\bdose[- ](?:escalation|dependent|response)\\b"
+   ]
+  },
+  "DURATION": {
+   "ko": [
+    "\\d+(?:\\.\\d+)?\\s*(?:주|개월|달|년|일)\\s*(?:간|동안|이상|이내|후|만에|째)",
+    "(?:장기|단기)\\s*(?:간|적|사용|복용|투여|추적)?",
+    "추적\\s*(?:관찰|기간|조사)",
+    "누적"
+   ],
+   "en": [
+    "\\b\\d+(?:\\.\\d+)?\\s*(?:weeks?|months?|years?|days?)\\b",
+    "\\blong-term\\b|\\bshort-term\\b",
+    "\\bfollow-?up\\b",
+    "\\bcumulative\\b",
+    "\\bmedian (?:duration|exposure)\\b"
+   ]
+  },
+  "DESIGN": {
+   "ko": [
+    "무작위\\s*(?:배정|대조|임상)?",
+    "위약",
+    "코호트",
+    "관찰\\s*연구",
+    "(?:후향|전향)\\s*적?",
+    "메타\\s*분석",
+    "(?:체계적\\s*)?문헌\\s*고찰",
+    "증례(?:\\s*보고)?",
+    "(?:자발|이상\\s*사례)\\s*보고\\s*(?:시스템|자료|데이터)?",
+    "FAERS|VigiBase|비지베이스",
+    "(?:의료|건강|보험|청구)\\s*(?:기록|데이터|자료)",
+    "(?:\\d\\s*상|3상|2상)\\s*임상",
+    "사후\\s*분석",
+    "대조군"
+   ],
+   "en": [
+    "\\brandomi[sz]ed\\b",
+    "\\bplacebo\\b",
+    "\\bcohort\\b",
+    "\\bobservational\\b",
+    "\\bretrospective\\b|\\bprospective\\b",
+    "\\bmeta-?analys[ie]s\\b",
+    "\\bsystematic review\\b",
+    "\\bcase (?:report|series)\\b",
+    "\\bpharmacovigilance\\b|\\bdisproportionality\\b|\\bspontaneous report",
+    "\\bFAERS\\b|\\bVigiBase\\b|\\bTriNetX\\b",
+    "\\b(?:claims|electronic health record|EHR|registry) ",
+    "\\bphase [123I]{1,3}\\b",
+    "\\bpost hoc\\b",
+    "\\bcontrol group\\b|\\bcomparator\\b"
+   ]
+  },
+  "SAMPLE": {
+   "ko": [
+    "\\d[\\d,]*\\s*(?:만\\s*)?\\d*\\s*명",
+    "(?:참가자|대상자|환자)\\s*\\d[\\d,]*",
+    "표본"
+   ],
+   "en": [
+    "\\b\\d[\\d,]*\\s*(?:patients|participants|individuals|subjects|people|adults|cases)\\b",
+    "\\bn\\s*=\\s*\\d"
+   ]
+  },
+  "LIMITATION": {
+   "ko": [
+    "한계",
+    "인과\\s*(?:관계|성)(?:를|은|는|이)?\\s*(?:입증|증명|확인|규명|단정|밝히)(?:하지|되지|할\\s*수|하기)\\s*(?:않|못|없|어렵)",
+    "(?:확대|과잉)\\s*해석",
+    "일반화",
+    "해석(?:에|할\\s*때)\\s*주의",
+    "추가\\s*(?:적인\\s*)?(?:연구|조사|분석)(?:가|이)?\\s*필요",
+    "(?:교란|편향|편의)"
+   ],
+   "en": [
+    "\\blimitation",
+    "\\bcausal(?:ity)? (?:cannot|could not|was not)\\b|\\bdoes not (?:establish|prove|imply) caus",
+    "\\bgenerali[sz]",
+    "\\binterpret(?:ed)? with caution\\b|\\bcautious\\b",
+    "\\bfurther (?:research|studies|study) (?:is|are)? ?(?:needed|warranted|required)\\b",
+    "\\bconfound",
+    "\\bbias\\b"
+   ]
+  }
+ },
+ "sources": {
+  "strength_levels": "Adams et al. 2017 (PLOS ONE 12:e0184655) reader study; Sumner et al. 2014 (BMJ 349:g7015) 7-level coding",
+  "HEDGE.ko": "이준호 2012 (이중언어학 49); 도성경·진송수 2018 (이중언어학 70); 이찬영·유현경 2022 (언어사실과 관점 56) — 원문 표 대조 전 (🔶)",
+  "HEDGE.en": "Hyland 1998 hedges, as used by Yu et al. 2019 (EMNLP) for health-science claims",
+  "POPULATION/DOSE/SAMPLE": "EBM-NLP PICO spans (Nye et al. 2018, ACL)",
+  "DOSE/DURATION": "Pei & Jurgens 2021 (EMNLP) certainty aspects Number / Extent / Condition",
+  "DESIGN": "CONSORT 2010 Korean translation (Lee et al. 2014)",
+  "LIMITATION": "Sumner et al. 2014/2016 caveats; Wührl et al. 2024 generalisation"
+ },
+ "revisions": [
+  {
+   "id": "r1",
+   "category": "CERTAINTY",
+   "change": "Sumner 7범주를 Adams 3단계(직접 인과·가능성·연관)+무관으로 묶음",
+   "reason": "Adams 2017: 독자는 3단계만 구분"
+  },
+  {
+   "id": "r2",
+   "category": "POPULATION",
+   "change": "'비만','환자' 단독 표현 제외; 연령·당뇨 유무·BMI 등 한정 표현만 남김",
+   "reason": "위고비 기사 대부분이 \"비만 치료제\"를 써서 집단 차이가 사라짐 (11/17 질문 7)"
+  },
+  {
+   "id": "r3",
+   "category": "POPULATION/DURATION/DOSE",
+   "change": "'65세 이상','68주간','2.4mg' 같은 숫자 패턴 추가",
+   "reason": "교수님 피드백 7: 합성어·패턴 사전 가능"
+  },
+  {
+   "id": "r4",
+   "category": "CLAIM filter",
+   "change": "약물+부작용이 같은 문장에 있을 때만 셈",
+   "reason": "11/17 질문 4: \"부작용 사례가 보고됐다\"가 약한 인과로 잡히는 문제"
+  },
+  {
+   "id": "r5",
+   "category": "NEGATION",
+   "change": "인과·연관 단서 뒤 12자 안에 부정어가 오면 무관(NO_ASSOCIATION)으로 셈",
+   "reason": "\"유발하지 않는다\"를 직접 인과로 세지 않기 위함"
+  },
+  {
+   "id": "r6",
+   "category": "HEDGE.ko",
+   "change": "'~라는 분석이다','~것으로 알려졌다' 등 기사 특유 표현 추가",
+   "reason": "디벨롭 방향 5: 한국어 기사에만 있는 표현"
+  },
+  {
+   "id": "r8",
+   "category": "CAN/DIRECT/NO_ASSOCIATION",
+   "change": "'~할 수 있었다'(과거 능력) 제외; '~는지'(의문·내포절) 제외; '위험은 나타나지 않았다' 무관 추가",
+   "reason": "2026-11-29 문장 점검(사람 정밀도 판정 전)에서 발견. v1.0 RQ 결과를 한 번 본 뒤의 수정이라 보고서에 밝힘"
+  },
+  {
+   "id": "r7",
+   "category": "ASSOCIATION",
+   "change": "관찰연구 문형 '~군에서 더 많이 발생' 추가 / 영어 'increased risk'는 연관으로 셈",
+   "reason": "Sumner 2014: 관찰 결과의 위험 증가 서술은 연관"
+  }
+ ]
+}

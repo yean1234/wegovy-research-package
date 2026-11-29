@@ -142,3 +142,22 @@ main은 성분·주제상 주 분석 후보, conditional은 추가 확인 필요
 7. `make_validation_sample.py` → `validation/build_site.py`: 검증 표본(검증 1 기사 N=456에서 81쌍, 논문 23편, 검증 2 N=424에서 80건)을 뽑고 검증 페이지를 만든다.
 
 기사 본문과 발췌가 든 파일(`screening_internal.json`, `validation/sample.json`, `validation/index.html`)은 배포하지 않는다.
+
+## 10. 크롤링 이후 단계 (2026-11-29, 잠정)
+
+노션 '디벨롭 방향'(2026-11-24)의 파이프라인을 따른다. 결과와 해석은 `results/REPORT_ko.md`에 있다. 모든 수치는 사람 검증·번역 전 잠정값이다.
+
+| 단계 | 스크립트 | 산출물 |
+|---|---|---|
+| 1 수집 | `collect_fullperiod.py` → `scrape_fullperiod.py` → `merge_candidates.py` → `analyze_pilot.py` | 기사 후보 3,032건, 본문 2,693건 |
+| 1 논문 | `collect_papers_full.py` | `paper_candidates_full_meta.json` (초록 포함본은 배포하지 않음) |
+| 2 선별 | `screen_articles.py` | `results/screening_metrics.json`, `scripts/screened_internal.json`, `validation/round4_queue.json` |
+| 4 사전 | `lexicon.py` | `dictionaries/lexicon_frozen.json` (해시가 다르면 분석이 멈춘다) |
+| 3·5 코퍼스 | `build_corpus.py [상한]`, `translate.py` | `results/corpus_manifest.json` (본문은 `corpus/`, 배포하지 않음) |
+| 6 분석 | `analysis.py` | `results/rq1_certainty.json`, `rq2_conditions.json`, `rq3_types.json`, 그림 3장 |
+| 7 지표 | `report.py`, `report.py queue` | `results/metrics_summary.json`, `validation/dictionary_check_queue.json` |
+
+- 사람 판정 반영: 논문은 `validation/round3_codes.json`(3차 사이트 판정), 기사는 `validation/round4_codes.json`. 둘 다 있으면 컴퓨터 판정 대신 쓴다.
+- 1차 판정 파일(`validation_codes.csv`)은 레포 바깥 상위 폴더에 둔다(코더 ID 포함).
+- 번역 키는 `.env`의 `DEEPL_API_KEY` 또는 `NCP_PAPAGO_KEY_ID`/`NCP_PAPAGO_KEY`에서 읽는다. 번역기는 하나만 쓴다.
+- Windows에서는 `PYTHONUTF8=1`을 설정한다. 형태소 분석에는 `kiwipiepy`가 필요하다.
