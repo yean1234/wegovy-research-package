@@ -705,10 +705,10 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.875,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.047,
+   "pass": false,
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "naver_web_daterange"
@@ -754,7 +754,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.033,
+   "lr_p": 0.045,
    "pass": false,
    "trigger_rule": "other_or_enterprise"
   },
@@ -1153,14 +1153,14 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.037,
-   "pass": false,
+   "lr_p": 0.845,
+   "pass": true,
    "trigger_rule": "newsmaker_action_nongovt"
   },
   "collection_paths": [
    "pilot_web_2026-10-12"
   ],
-  "pass": false
+  "pass": true
  },
  {
   "article_id": "A0576d5fcab64",
@@ -2109,7 +2109,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.021,
+   "lr_p": 0.033,
    "pass": false,
    "trigger_rule": "other_or_enterprise"
   },
@@ -2301,14 +2301,14 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.92,
-   "pass": true,
+   "lr_p": 0.075,
+   "pass": false,
    "trigger_rule": "judicial_action"
   },
   "collection_paths": [
    "pilot_web_2026-10-12"
   ],
-  "pass": true
+  "pass": false
  },
  {
   "article_id": "A09de66ca660e",
@@ -3479,14 +3479,14 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.01,
-   "pass": false,
+   "lr_p": 0.582,
+   "pass": true,
    "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
    "pilot_web_2026-10-12"
   ],
-  "pass": false
+  "pass": true
  },
  {
   "article_id": "A0f446c741d11",
@@ -4232,10 +4232,10 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.927,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.082,
+   "pass": false,
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "naver_web_daterange"
@@ -4824,14 +4824,14 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.805,
-   "pass": true,
+   "lr_p": 0.028,
+   "pass": false,
    "trigger_rule": "judicial_action"
   },
   "collection_paths": [
    "naver_api_fullperiod"
   ],
-  "pass": true
+  "pass": false
  },
  {
   "article_id": "A14678fc653e8",
@@ -5714,7 +5714,7 @@
    "rule": false,
    "lr_p": 0.019,
    "pass": false,
-   "trigger_rule": "judicial_action"
+   "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
    "naver_api_fullperiod"
@@ -11124,14 +11124,14 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.696,
-   "pass": true,
+   "lr_p": 0.009,
+   "pass": false,
    "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
    "naver_api_fullperiod"
   ],
-  "pass": true
+  "pass": false
  },
  {
   "article_id": "A2fc1777bbdd0",
@@ -11768,7 +11768,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.312,
+   "lr_p": 0.427,
    "pass": false,
    "trigger_rule": "other_or_enterprise"
   },
@@ -12735,7 +12735,7 @@
   },
   "research": {
    "rule": true,
-   "lr_p": 0.902,
+   "lr_p": 0.929,
    "pass": true,
    "trigger_rule": "research_report_released"
   },
@@ -14760,10 +14760,10 @@
    }
   },
   "research": {
-   "rule": false,
-   "lr_p": 0.024,
-   "pass": false,
-   "trigger_rule": "other_or_enterprise"
+   "rule": true,
+   "lr_p": 0.78,
+   "pass": true,
+   "trigger_rule": "research_report_released"
   },
   "collection_paths": [
    "naver_web_daterange_fullperiod"
@@ -15151,7 +15151,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.024,
+   "lr_p": 0.026,
    "pass": false,
    "trigger_rule": "other_or_enterprise"
   },
@@ -16533,14 +16533,14 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.783,
-   "pass": true,
+   "lr_p": 0.025,
+   "pass": false,
    "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
    "naver_api_fullperiod"
   ],
-  "pass": true
+  "pass": false
  },
  {
   "article_id": "A497eea3b007d",
@@ -17565,10 +17565,10 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.865,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.043,
+   "pass": false,
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "naver_api_fullperiod"
@@ -17714,15 +17714,15 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.917,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.073,
+   "pass": false,
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "naver_web_daterange"
   ],
-  "pass": true
+  "pass": false
  },
  {
   "article_id": "A4e2a14698436",
@@ -18164,14 +18164,14 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.772,
-   "pass": true,
+   "lr_p": 0.023,
+   "pass": false,
    "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
    "naver_api_fullperiod"
   ],
-  "pass": true
+  "pass": false
  },
  {
   "article_id": "A509496da7508",
@@ -20062,7 +20062,7 @@
   },
   "research": {
    "rule": true,
-   "lr_p": 0.993,
+   "lr_p": 0.997,
    "pass": true,
    "trigger_rule": "research_report_released"
   },
@@ -20562,14 +20562,14 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.617,
-   "pass": true,
+   "lr_p": 0.011,
+   "pass": false,
    "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
    "naver_api_fullperiod"
   ],
-  "pass": true
+  "pass": false
  },
  {
   "article_id": "A5b471e348181",
@@ -23461,7 +23461,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.021,
+   "lr_p": 0.031,
    "pass": false,
    "trigger_rule": "other_or_enterprise"
   },
@@ -23640,8 +23640,8 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.716,
-   "pass": true,
+   "lr_p": 0.009,
+   "pass": false,
    "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
@@ -24197,15 +24197,15 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.854,
-   "pass": true,
+   "lr_p": 0.04,
+   "pass": false,
    "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
    "naver_web_daterange_fullperiod",
    "naver_api_fullperiod"
   ],
-  "pass": true
+  "pass": false
  },
  {
   "article_id": "A6bff4d757e93",
@@ -24586,15 +24586,15 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.918,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.074,
+   "pass": false,
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "naver_api_fullperiod"
   ],
-  "pass": true
+  "pass": false
  },
  {
   "article_id": "A6db595632e92",
@@ -25213,10 +25213,10 @@
    }
   },
   "research": {
-   "rule": false,
-   "lr_p": 0.023,
-   "pass": false,
-   "trigger_rule": "other_or_enterprise"
+   "rule": true,
+   "lr_p": 0.772,
+   "pass": true,
+   "trigger_rule": "research_report_released"
   },
   "collection_paths": [
    "naver_api_fullperiod"
@@ -27045,7 +27045,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.015,
+   "lr_p": 0.023,
    "pass": false,
    "trigger_rule": "govt_agency_action"
   },
@@ -27284,10 +27284,10 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.8,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.028,
+   "pass": false,
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "pilot_web_2026-10-12"
@@ -27516,8 +27516,8 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.033,
-   "pass": false,
+   "lr_p": 0.869,
+   "pass": true,
    "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
@@ -31631,15 +31631,15 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.973,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.204,
+   "pass": false,
+   "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
    "naver_web_daterange"
   ],
-  "pass": true
+  "pass": false
  },
  {
   "article_id": "A8bc16445b8bd",
@@ -31695,7 +31695,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.862,
+   "lr_p": 0.909,
    "pass": true,
    "trigger_rule": "govt_agency_action"
   },
@@ -32239,7 +32239,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.949,
+   "lr_p": 0.969,
    "pass": true,
    "trigger_rule": "govt_agency_action"
   },
@@ -32661,10 +32661,10 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.952,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.123,
+   "pass": false,
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "naver_web_daterange"
@@ -37072,9 +37072,9 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.008,
+   "lr_p": 0.021,
    "pass": false,
-   "trigger_rule": "govt_agency_action"
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "naver_api_fullperiod"
@@ -37689,7 +37689,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.05,
+   "lr_p": 0.057,
    "pass": false,
    "trigger_rule": "other_or_enterprise"
   },
@@ -38055,8 +38055,8 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.57,
-   "pass": true,
+   "lr_p": 0.009,
+   "pass": false,
    "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
@@ -38107,10 +38107,10 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.97,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.186,
+   "pass": false,
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "naver_api_fullperiod"
@@ -38357,10 +38357,10 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.996,
+   "rule": false,
+   "lr_p": 0.651,
    "pass": true,
-   "trigger_rule": "research_report_released"
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "naver_web_daterange"
@@ -39621,15 +39621,15 @@
    }
   },
   "research": {
-   "rule": false,
-   "lr_p": 0.241,
-   "pass": false,
-   "trigger_rule": "other_or_enterprise"
+   "rule": true,
+   "lr_p": 0.978,
+   "pass": true,
+   "trigger_rule": "research_report_released"
   },
   "collection_paths": [
    "naver_api_fullperiod"
   ],
-  "pass": false
+  "pass": true
  },
  {
   "article_id": "Aacd77c536b0f",
@@ -40785,7 +40785,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.762,
+   "lr_p": 0.804,
    "pass": true,
    "trigger_rule": "govt_agency_action"
   },
@@ -41964,8 +41964,8 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.57,
-   "pass": true,
+   "lr_p": 0.009,
+   "pass": false,
    "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
@@ -42965,14 +42965,14 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.961,
-   "pass": true,
+   "lr_p": 0.147,
+   "pass": false,
    "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
    "naver_api_fullperiod"
   ],
-  "pass": true
+  "pass": false
  },
  {
   "article_id": "Abb8e9b239afb",
@@ -43013,8 +43013,8 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.751,
-   "pass": true,
+   "lr_p": 0.009,
+   "pass": false,
    "trigger_rule": "newsmaker_action_nongovt"
   },
   "collection_paths": [
@@ -43228,15 +43228,15 @@
    }
   },
   "research": {
-   "rule": false,
-   "lr_p": 0.226,
-   "pass": false,
-   "trigger_rule": "other_or_enterprise"
+   "rule": true,
+   "lr_p": 0.976,
+   "pass": true,
+   "trigger_rule": "research_report_released"
   },
   "collection_paths": [
    "naver_api_fullperiod"
   ],
-  "pass": false
+  "pass": true
  },
  {
   "article_id": "Abcb4833342b0",
@@ -43916,10 +43916,10 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.907,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.065,
+   "pass": false,
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "naver_api_fullperiod"
@@ -43972,7 +43972,7 @@
    "rule": false,
    "lr_p": 0.749,
    "pass": true,
-   "trigger_rule": "judicial_action"
+   "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
    "naver_api_fullperiod"
@@ -43993,10 +43993,10 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.775,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.024,
+   "pass": false,
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "naver_api_fullperiod"
@@ -44753,10 +44753,10 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.935,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.092,
+   "pass": false,
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "pilot_web_2026-10-12"
@@ -45277,15 +45277,15 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.864,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.043,
+   "pass": false,
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "naver_web_daterange"
   ],
-  "pass": true
+  "pass": false
  },
  {
   "article_id": "Ac58a0853a636",
@@ -46037,10 +46037,10 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.982,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.281,
+   "pass": false,
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "pilot_web_2026-10-12"
@@ -47378,15 +47378,15 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.947,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.112,
+   "pass": false,
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "naver_web_daterange_fullperiod"
   ],
-  "pass": true
+  "pass": false
  },
  {
   "article_id": "Aceefbf953ba6",
@@ -48514,14 +48514,14 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.036,
-   "pass": false,
+   "lr_p": 0.843,
+   "pass": true,
    "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
    "naver_web_daterange"
   ],
-  "pass": false
+  "pass": true
  },
  {
   "article_id": "Ad4b59851d60e",
@@ -48837,8 +48837,8 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.01,
-   "pass": false,
+   "lr_p": 0.585,
+   "pass": true,
    "trigger_rule": "newsmaker_action_nongovt"
   },
   "collection_paths": [
@@ -49337,14 +49337,14 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.778,
-   "pass": true,
+   "lr_p": 0.024,
+   "pass": false,
    "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
    "naver_api_fullperiod"
   ],
-  "pass": true
+  "pass": false
  },
  {
   "article_id": "Ad8d5ff1e4b09",
@@ -49880,7 +49880,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.053,
+   "lr_p": 0.066,
    "pass": false,
    "trigger_rule": "other_or_enterprise"
   },
@@ -50615,7 +50615,7 @@
    "rule": false,
    "lr_p": 0.009,
    "pass": false,
-   "trigger_rule": "judicial_action"
+   "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
    "naver_api_fullperiod"
@@ -51027,7 +51027,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.029,
+   "lr_p": 0.037,
    "pass": false,
    "trigger_rule": "other_or_enterprise"
   },
@@ -51802,7 +51802,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.009,
+   "lr_p": 0.012,
    "pass": false,
    "trigger_rule": "newsmaker_action_nongovt"
   },
@@ -52185,10 +52185,10 @@
    }
   },
   "research": {
-   "rule": true,
-   "lr_p": 0.966,
-   "pass": true,
-   "trigger_rule": "research_report_released"
+   "rule": false,
+   "lr_p": 0.168,
+   "pass": false,
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "naver_web_daterange"
@@ -53144,9 +53144,9 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.01,
+   "lr_p": 0.025,
    "pass": false,
-   "trigger_rule": "govt_agency_action"
+   "trigger_rule": "other_or_enterprise"
   },
   "collection_paths": [
    "naver_api_fullperiod"
@@ -53452,7 +53452,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.042,
+   "lr_p": 0.047,
    "pass": false,
    "trigger_rule": "other_or_enterprise"
   },
@@ -54096,7 +54096,7 @@
   },
   "research": {
    "rule": true,
-   "lr_p": 0.94,
+   "lr_p": 0.986,
    "pass": true,
    "trigger_rule": "research_report_released"
   },
@@ -54658,14 +54658,14 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.939,
-   "pass": true,
+   "lr_p": 0.097,
+   "pass": false,
    "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [
    "naver_api_fullperiod"
   ],
-  "pass": true
+  "pass": false
  },
  {
   "article_id": "Af0f4ce528326",
@@ -55400,7 +55400,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.024,
+   "lr_p": 0.027,
    "pass": false,
    "trigger_rule": "other_or_enterprise"
   },
@@ -57361,7 +57361,7 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.009,
+   "lr_p": 0.016,
    "pass": false,
    "trigger_rule": "govt_agency_action"
   },
@@ -57433,8 +57433,8 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.533,
-   "pass": true,
+   "lr_p": 0.008,
+   "pass": false,
    "trigger_rule": "newsmaker_action_nongovt"
   },
   "collection_paths": [
@@ -57799,8 +57799,8 @@
   },
   "research": {
    "rule": false,
-   "lr_p": 0.721,
-   "pass": true,
+   "lr_p": 0.009,
+   "pass": false,
    "trigger_rule": "govt_agency_action"
   },
   "collection_paths": [

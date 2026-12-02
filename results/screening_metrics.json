@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-29T05:34:22.334718+00:00",
+ "run_at": "2026-12-02T21:37:00.099680+00:00",
  "ground_truth": "round-1 human majority (criteria v1), 3 coders",
  "topic_fit": {
   "n": 81,
@@ -194,17 +194,17 @@
  "population": {
   "body_extracted": 2693,
   "live_articles": 2370,
-  "pass": 218,
+  "pass": 208,
   "pass_per_bundle": {
-   "NAION": 116,
-   "GASTROPARESIS": 21,
-   "PANCREATITIS": 58,
-   "SUICIDALITY": 46
+   "NAION": 111,
+   "GASTROPARESIS": 22,
+   "PANCREATITIS": 55,
+   "SUICIDALITY": 44
   },
-  "excluded": 2152,
+  "excluded": 2162,
   "excluded_sample": 40,
-  "pass_by_rule_only": 119,
-  "research_rule_yes": 236,
-  "research_pass": 340
+  "pass_by_rule_only": 116,
+  "research_rule_yes": 223,
+  "research_pass": 317
  }
 }

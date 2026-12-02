@@ -65,6 +65,13 @@ def sections(abs_html):
  return secs
 def sentences(t):
  return [x.strip() for x in re.split(r'(?<=[.!?])\s+(?=[A-Z0-9(\[])',t) if x.strip()]
+# Team rule T1 (2026-12-03, docs/team_rules_20261203.md): a study that measured gastric emptying / gut motility /
+# retained gastric content (the mechanism or a surrogate of gastroparesis) is not a GASTROPARESIS paper unless the
+# title names gastroparesis. Applied to the computer label here and, as an adjudication rule, in build_corpus.py.
+MOTILITY=r'gastric emptying|motility|gastric (?:retention|residu|content)|residual gastric|retained (?:gastric|food|solid)|scintigraph|breath test|transit time'
+def motility_only(title,body):
+ if re.search('gastroparesis',title,re.I):return False
+ return bool(re.search(MOTILITY,title+' '+' '.join(body),re.I))
 def prelabel(g,title,secs):
  pat=TERM[g][1];text=title+' '+' '.join(t for _,t in secs)
  a=bool(re.search(DRUG,text,re.I))
@@ -83,6 +90,7 @@ def prelabel(g,title,secs):
  sema_sent=any(re.search(DRUG,s,re.I) and re.search(pat,s,re.I) for t in body for s in sentences(t))
  only_sema=bool(re.search(DRUG,title,re.I)) and not re.search(OTHER_GLP1,text,re.I)
  c=b and (sema_sent or only_sema or case)
+ if g=='GASTROPARESIS' and b and motility_only(title,body):b=False;c=False  # team rule T1 (2026-12-03)
  return {'a':'yes' if a else 'no','b':('yes' if b else 'bg') if a else None,'c':('yes' if c else 'no') if b else None,'bg':bg if (b and not structured) else None,'structured':structured}
 if __name__=='__main__':
  rows={};audit=[]

@@ -27,7 +27,8 @@ from sklearn.model_selection import StratifiedKFold,cross_val_score
 import matplotlib;matplotlib.use('Agg');import matplotlib.ticker
 import matplotlib.pyplot as plt
 import networkx as nx
-import lexicon
+import os
+import lexicon_v3 as lexicon  # 2026-12-03: Korean = config/lexicon_ko.yaml v3 (claims.py); English = lexicon.py
 from textproc import tokens
 from label_articles import TOPIC
 from screen_articles import wilson
@@ -236,6 +237,7 @@ def fig_net(net,path):
  ax.set_title('RQ2 기사 본문 조건 표현 공기 네트워크 (PMI 상위 30, 잠정)',loc='left',fontsize=11,color=TEXT);fig.tight_layout();fig.savefig(path);plt.close(fig)
 if __name__=='__main__':
  lexicon.check_frozen()
+ OUT=RES/'sensitivity_broad' if lexicon.BROAD else RES;OUT.mkdir(exist_ok=True)
  C=json.loads((REPO/'corpus'/'corpus_internal.json').read_text(encoding='utf-8'));man=json.loads((RES/'corpus_manifest.json').read_text(encoding='utf-8'))
  G=units(C)
  r1=rq1(G)
@@ -243,11 +245,11 @@ if __name__=='__main__':
  r1['naive_bayes_title_vs_body']=nb_title_body(C)
  r2=rq2(G);r2['pmi_network']=pmi_network(C)
  r3,_=rq3(C)
- stamp={'run_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'lexicon_sha256':lexicon.digest(),'provisional':man['provisional'],
+ stamp={'run_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'lexicon_sha256':lexicon.digest(),'lexicon':'ko v3 (config/lexicon_ko.yaml) + en lexicon.py 1.1','claim_filter':'broad' if lexicon.BROAD else 'narrow','provisional':man['provisional'],
   'main_abstract_group':'abstract_ko' if 'abstract_ko' in G else 'abstract_en (translation pending; English dictionary)'}
  for name,obj in (('rq1_certainty',r1),('rq2_conditions',r2),('rq3_types',r3)):
-  (RES/f'{name}.json').write_text(json.dumps({**stamp,**obj},ensure_ascii=False,indent=1),encoding='utf-8')
- fig_rq1(r1,RES/'fig_rq1_certainty.png');fig_rq2(r2,RES/'fig_rq2_conditions.png');fig_net(r2['pmi_network'],RES/'fig_rq2_pmi_network.png')
+  (OUT/f'{name}.json').write_text(json.dumps({**stamp,**obj},ensure_ascii=False,indent=1),encoding='utf-8')
+ fig_rq1(r1,OUT/'fig_rq1_certainty.png');fig_rq2(r2,OUT/'fig_rq2_conditions.png');fig_net(r2['pmi_network'],OUT/'fig_rq2_pmi_network.png')
  for g in G:print('RQ1',g,r1[g]['documents'],'docs',r1[g]['claim_sentences'],'claims',{L:r1[g]['level'][L]['p'] for L in LEVELS},'hedge',r1[g]['hedge']['p'])
  print('RQ1 test',r1['test_body_vs_title'],'paired',r1['paired_title_vs_body'],'NB',r1['naive_bayes_title_vs_body'])
  print('RQ2 ALL',{g:{k:v['p'] for k,v in r2['ALL'][g].items() if k!='documents'} for g in G});print('RQ2 paired',r2['paired_body_vs_title'])

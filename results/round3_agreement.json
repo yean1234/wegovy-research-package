@@ -1,0 +1,188 @@
+{
+ "source": "validation_codes_round3.csv",
+ "rows": 192,
+ "coders": 3,
+ "papers": {
+  "items": 78,
+  "items_2plus_coders": 30,
+  "q_a_semaglutide_named": {
+   "alpha": null,
+   "items": 30,
+   "all_agree": 30
+  },
+  "q_b_side_effect_measured": {
+   "alpha": 0.373,
+   "items": 30,
+   "all_agree": 24
+  },
+  "q_c_semaglutide_result": {
+   "alpha": 0.679,
+   "items": 24,
+   "all_agree": 22
+  },
+  "decision_main_background_ineligible": {
+   "alpha": 0.545,
+   "items": 30,
+   "all_agree": 23
+  }
+ },
+ "articles": {
+  "items": 36,
+  "items_2plus_coders": 36,
+  "topic_main_vs_not": {
+   "alpha": 0.885,
+   "items": 36,
+   "all_agree": 34
+  },
+  "lead_study": {
+   "alpha": 0.698,
+   "items": 36,
+   "all_agree": 31
+  },
+  "research_report": {
+   "alpha": 0.943,
+   "items": 36,
+   "all_agree": 35
+  }
+ },
+ "disagreements": [
+  {
+   "kind": "paper",
+   "id": "41104517",
+   "bundle": "NAION",
+   "title": "GLP-1RA and the risk of non-arteritic anterior ischaemic optic neuropathy in patients with type 2 diabetes: A population",
+   "votes": {
+    "main": 2,
+    "background": 1
+   },
+   "resolved_by": "majority",
+   "result": "main"
+  },
+  {
+   "kind": "paper",
+   "id": "41431486",
+   "bundle": "GASTROPARESIS",
+   "title": "A Case Report of Bezoar-Induced Small Bowel Obstruction: A Potential Surgical Complication of Semaglutide",
+   "votes": {
+    "ineligible": 1,
+    "main": 2
+   },
+   "resolved_by": "majority",
+   "result": "main"
+  },
+  {
+   "kind": "paper",
+   "id": "40761333",
+   "bundle": "GASTROPARESIS",
+   "title": "Impact of GLP-1 Receptor Agonists on Whole-Gut Gastrointestinal Motility Using Wireless Motility Capsule: A Descriptive ",
+   "votes": {
+    "ineligible": 1,
+    "main": 1
+   },
+   "resolved_by": "computer rule (tie)",
+   "result": null
+  },
+  {
+   "kind": "paper",
+   "id": "40342457",
+   "bundle": "GASTROPARESIS",
+   "title": "GLP-1 Receptor Agonists in Diabetes and Obesity: A Case Report and Review of Bowel Obstruction Risks and Management",
+   "votes": {
+    "ineligible": 1,
+    "main": 1
+   },
+   "resolved_by": "computer rule (tie)",
+   "result": null
+  },
+  {
+   "kind": "paper",
+   "id": "42921392",
+   "bundle": "PANCREATITIS",
+   "title": "Visualizing Emerging Trends and Global Hotspots in Ozempic, Weight Loss, and Pancreatitis Research: A Scientometric Anal",
+   "votes": {
+    "ineligible": 1,
+    "background": 1
+   },
+   "resolved_by": "computer rule (tie)",
+   "result": null
+  },
+  {
+   "kind": "paper",
+   "id": "42395841",
+   "bundle": "PANCREATITIS",
+   "title": "Concurrent diabetic ketoacidosis, acute pancreatitis, and subsequent ruptured acalculous cholecystitis in a patient rece",
+   "votes": {
+    "ineligible": 1,
+    "main": 1
+   },
+   "resolved_by": "computer rule (tie)",
+   "result": null
+  },
+  {
+   "kind": "paper",
+   "id": "39103719",
+   "bundle": "SUICIDALITY",
+   "title": "Association of glucagon-like peptide-1 receptor agonists with suicidal ideation and self-injury in individuals with diab",
+   "votes": {
+    "background": 1,
+    "main": 1
+   },
+   "resolved_by": "computer rule (tie)",
+   "result": null
+  },
+  {
+   "kind": "article",
+   "id": "A5b53575dc740",
+   "bundle": "GASTROPARESIS",
+   "title": "'기적의 비만약' 위장질환 위험 높일 수 있어…연구",
+   "research_votes": {
+    "yes": 2
+   },
+   "topic_votes": {
+    "no": 1,
+    "yes": 1
+   },
+   "rule": {
+    "fit": "yes",
+    "research": "yes"
+   },
+   "resolved_by": "computer rule (2 coders disagree)"
+  },
+  {
+   "kind": "article",
+   "id": "A5b53575dc740",
+   "bundle": "PANCREATITIS",
+   "title": "'기적의 비만약' 위장질환 위험 높일 수 있어…연구",
+   "research_votes": {
+    "yes": 2
+   },
+   "topic_votes": {
+    "no": 1,
+    "yes": 1
+   },
+   "rule": {
+    "fit": "yes",
+    "research": "yes"
+   },
+   "resolved_by": "computer rule (2 coders disagree)"
+  },
+  {
+   "kind": "article",
+   "id": "A227345356f46",
+   "bundle": "NAION",
+   "title": "빠니보틀이 맞고 10kg 뺀 위고비, 부작용으로 ‘시력 손실 위험’ 공식 확인됐다",
+   "research_votes": {
+    "no": 1,
+    "yes": 1
+   },
+   "topic_votes": {
+    "yes": 2
+   },
+   "rule": {
+    "fit": "yes",
+    "research": "no"
+   },
+   "resolved_by": "computer rule (2 coders disagree)"
+  }
+ ]
+}

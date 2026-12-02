@@ -211,3 +211,11 @@ main은 성분·주제상 주 분석 후보, conditional은 추가 확인 필요
 - 1차 판정 파일(`validation_codes.csv`)은 레포 바깥 상위 폴더에 둔다(코더 ID 포함).
 - 번역 키는 `.env`의 `DEEPL_API_KEY` 또는 `NCP_PAPAGO_KEY_ID`/`NCP_PAPAGO_KEY`에서 읽는다. 번역기는 하나만 쓴다.
 - Windows에서는 `PYTHONUTF8=1`을 설정한다. 형태소 분석에는 `kiwipiepy`가 필요하다.
+
+### 2026-12-03 재실행 (팀 규칙 T1–T3, 3차 판정 CSV, 사전 v3)
+
+- 팀 규칙 T1(위장 운동은 위마비가 아님)·T2(규제기관 기사는 연구 보도가 아님)·T3(수치가 있으면 특정 연구): `docs/team_rules_20261203.md`, 테스트 `scripts/tests/test_team_rules.py`.
+- 3차 판정은 상위 폴더의 `validation_codes_round3.csv`(코더 ID 포함, 레포 밖)를 `build_corpus.py`가 직접 읽는다. 일치도: `round3_agreement.py` → `results/round3_agreement.json`.
+- 분석 사전: `analysis.py`는 `lexicon_v3.py`를 쓴다. 한국어는 `config/lexicon_ko.yaml` v3(`claims.py`), 영어 초록은 `lexicon.py`. `python scripts/lexicon_v3.py`로 해시를 고정한다(`dictionaries/lexicon_v3_frozen.json`).
+- 주장 문장 필터는 좁은 목록이 주 분석이고, `LEXICON_BROAD=1 python analysis.py`가 넓은 목록 민감도 분석을 `results/sensitivity_broad/`에 쓴다.
+- 실행 순서: `label_articles.py` → `screen_articles.py` → `build_corpus.py` → `round3_agreement.py` → `analysis.py` (두 번) → `report.py`, `report.py queue` → `report_figs.py`.

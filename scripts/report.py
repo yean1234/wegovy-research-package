@@ -7,7 +7,7 @@
 Indicators that need human input not yet collected are reported as pending, never estimated.
 """
 import json,pathlib,random,sys,datetime
-import lexicon
+import lexicon_v3 as lexicon
 ROOT=pathlib.Path(__file__).parent;REPO=ROOT.parent;RES=REPO/'results';SEED=20261129
 def load(p):p=RES/p;return json.loads(p.read_text(encoding='utf-8')) if p.exists() else None
 def queue():
@@ -21,10 +21,11 @@ def queue():
  print('queue',len(out),'(article',sum(x['lang']=='ko' for x in out),', abstract',sum(x['lang']=='en' for x in out),')')
 def summary():
  S=load('screening_metrics.json');M=load('corpus_manifest.json');R1=load('rq1_certainty.json');R2=load('rq2_conditions.json');R3=load('rq3_types.json');T=load('translation_check.json')
- dc=REPO/'validation'/'dictionary_check_codes.json'
+ dc=REPO/'validation'/'dictionary_check_codes.json';A=load('round3_agreement.json')
  pend='대기: 사람 판정 필요'
  ind={
-  '1_krippendorff_alpha':{'round1':{'topic':.709,'research_report':.795,'paper_eligibility':-.217},'round3':pend+' (3차 판정 진행 중, 2026-11-29 기준 코더 2명 일부)','dictionary':pend},
+  '1_krippendorff_alpha':{'round1':{'topic':.709,'research_report':.795,'paper_eligibility':-.217},
+     'round3':({k:{q:v for q,v in A[k].items()} for k in ('papers','articles')} if A else pend),'dictionary':pend},
   '2_dictionary_precision':json.loads(dc.read_text(encoding='utf-8')) if dc.exists() else pend+' (validation/dictionary_check_queue.json 80문장)',
   '3_classifier_precision_recall':{t:{'rule':{k:round(S[t]['rule'][k],3) for k in ('precision','recall')},'naive_bayes':{k:round(S[t]['nb'][k]['mean'],3) for k in ('precision','recall')},
      'logistic_regression':{k:round(S[t]['lr'][k]['mean'],3) for k in ('precision','recall')},'rule_or_lr_recall_first':{k:round(S[t]['rule_or_lr_oof'][k],3) for k in ('precision','recall')},'n':S[t]['n']} for t in ('topic_fit','research_report')},

@@ -65,6 +65,17 @@
   },
   {
    "queue": "pass",
+   "article_id": "A051dd8bfc9dc",
+   "title": "일론머스크 효과 본 비만약…먹는 약으로 나오자 주가 점프 | 세계일보",
+   "url": "https://www.segye.com/newsView/20240312505797?OutUrl=naver",
+   "published_date": "2024-03-12",
+   "bundles": [
+    "GASTROPARESIS",
+    "PANCREATITIS"
+   ]
+  },
+  {
+   "queue": "pass",
    "article_id": "A070f7d256c30",
    "title": "위고비 복용자, 오젬픽보다 시력 손실 위험 5배 높아 - 약사공론",
    "url": "https://www.kpanews.co.kr/news/articleView.html?idxno=531121",
@@ -95,16 +106,6 @@
   },
   {
    "queue": "pass",
-   "article_id": "A09d00c36d7b1",
-   "title": "GLP-1 비만ㆍ당뇨약, ‘허혈성 시력 이상’ 논란…기저질환자 주의",
-   "url": "https://www.medisobizanews.com/news/articleView.html?idxno=142470",
-   "published_date": "2026-09-22",
-   "bundles": [
-    "NAION"
-   ]
-  },
-  {
-   "queue": "pass",
    "article_id": "A0b2d82df6ed1",
    "title": "‘비만치료제의 그림자’…살 뺐다가 다시 찌면 ‘자살 생각’ 4배 - 매일경제",
    "url": "https://www.mk.co.kr/news/it/12133987",
@@ -121,6 +122,16 @@
    "published_date": "2024-07-04",
    "bundles": [
     "NAION"
+   ]
+  },
+  {
+   "queue": "pass",
+   "article_id": "A0f3d2e106dc7",
+   "title": "美 FDA “GLP-1 비만약, 자살 연관성 없다”… 업계 ‘방긋’ - 코메디닷컴",
+   "url": "https://kormedi.com/2781094/",
+   "published_date": "2026-01-15",
+   "bundles": [
+    "SUICIDALITY"
    ]
   },
   {
@@ -150,16 +161,6 @@
    "title": "위고비·삭센다 치료 중 &#39;시력 손실&#39; 부작용…안전성 검토 필요 - 약사공론",
    "url": "http://www.kpanews.co.kr/news/articleView.html?idxno=257198",
    "published_date": "2025-02-17",
-   "bundles": [
-    "NAION"
-   ]
-  },
-  {
-   "queue": "pass",
-   "article_id": "A146552cf7217",
-   "title": "[데일리팜]GLP-1 시력손상 논란 재점화…엇갈린 근거에도 소송 확산",
-   "url": "https://new.dailypharm.com/user/news/342708?REFERER=NP",
-   "published_date": "2026-09-21",
    "bundles": [
     "NAION"
    ]
@@ -448,16 +449,6 @@
   },
   {
    "queue": "pass",
-   "article_id": "A2fb2e99ebd9b",
-   "title": "[해외, 바이오] 살 빠지는 '비만약' 복용 후 극단적 충동 보고···영국도 조사 나서 - 시사저널e",
-   "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=302007",
-   "published_date": "2023-07-29",
-   "bundles": [
-    "SUICIDALITY"
-   ]
-  },
-  {
-   "queue": "pass",
    "article_id": "A31a426b85b7a",
    "title": "비만약이 희귀 안질환 유발?…\"위약과 차이 없어\" :: 공감언론 뉴시스 ::",
    "url": "https://www.newsis.com/view/NISX20260511_0003624916",
@@ -669,16 +660,6 @@
   },
   {
    "queue": "pass",
-   "article_id": "A49762ec38c5b",
-   "title": "영국 “위고비·마운자로 췌장염 위험” 경고…국내 처방 논란 확산 - 아시아투데이",
-   "url": "https://www.asiatoday.co.kr/kn/view.php?key=20260227010008301",
-   "published_date": "2026-02-27",
-   "bundles": [
-    "PANCREATITIS"
-   ]
-  },
-  {
-   "queue": "pass",
    "article_id": "A49a7fab7df79",
    "title": "'위고비' 등 GLP-1 약제, 실명으로도 이어지는 '허혈성 시신경병증' 위험 소폭 높여 - 메디컬투데이",
    "url": "https://www.mdtoday.co.kr/news/articleView.html?idxno=605144",
@@ -699,32 +680,12 @@
   },
   {
    "queue": "pass",
-   "article_id": "A4e25959ed472",
-   "title": "부작용 오명 벗은 비만치료제…K바이오도 개발 속도전",
-   "url": "https://www.sedaily.com/article/13876429",
-   "published_date": "2024-04-17",
-   "bundles": [
-    "SUICIDALITY"
-   ]
-  },
-  {
-   "queue": "pass",
    "article_id": "A4f5d5ab1900f",
    "title": "美 연구진 “오젬픽ㆍ위고비 등 비만약, 자살 충동과 관련 없다”",
    "url": "https://www.medisobizanews.com/news/articleView.html?idxno=113119",
    "published_date": "2024-01-06",
    "bundles": [
     "SUICIDALITY"
-   ]
-  },
-  {
-   "queue": "pass",
-   "article_id": "A508f94f1a297",
-   "title": "[데일리팜]식약처 \"GLP-1 비만치료제, 시신경병증 위험 주의\"",
-   "url": "https://new.dailypharm.com/user/news/344413?REFERER=NP",
-   "published_date": "2026-11-11",
-   "bundles": [
-    "NAION"
    ]
   },
   {
@@ -850,16 +811,6 @@
   },
   {
    "queue": "pass",
-   "article_id": "A5b2c71c57285",
-   "title": "GLP-1 투여 후 시력 손상 의심 사례…국내에서도 1건 보고돼 - 시사저널",
-   "url": "https://www.sisajournal.com/news/articleView.html?idxno=389958",
-   "published_date": "2026-10-13",
-   "bundles": [
-    "NAION"
-   ]
-  },
-  {
-   "queue": "pass",
    "article_id": "A5b53575dc740",
    "title": "'기적의 비만약' 위장질환 위험 높일 수 있어…연구",
    "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=490446",
@@ -971,32 +922,12 @@
   },
   {
    "queue": "pass",
-   "article_id": "A6bfdac4fe638",
-   "title": "마운자로·위고비 맞고 췌장염?…英 보건당국, 부작용 조사 착수 - 조세일보",
-   "url": "https://www.joseilbo.com/news/htmls/2025/06/20250627546877.html",
-   "published_date": "2025-06-27",
-   "bundles": [
-    "PANCREATITIS"
-   ]
-  },
-  {
-   "queue": "pass",
    "article_id": "A6cb1271f2a26",
    "title": "살 빼려다 눈 멀수도…美 FDA, 비만치료제에 시력 상실 경고 문구 의무화",
    "url": "https://www.sedaily.com/article/20112436?ref=naver",
    "published_date": "2026-11-10",
    "bundles": [
     "NAION"
-   ]
-  },
-  {
-   "queue": "pass",
-   "article_id": "A6da92382b7b4",
-   "title": "위고비·마운자로는 안전?…‘담석·췌장염’ 등 부작용 가능성도 - 시사저널",
-   "url": "https://www.sisajournal.com/news/articleView.html?idxno=372408",
-   "published_date": "2026-05-11",
-   "bundles": [
-    "PANCREATITIS"
    ]
   },
   {
@@ -1189,16 +1120,6 @@
    "published_date": "2024-10-30",
    "bundles": [
     "PANCREATITIS"
-   ]
-  },
-  {
-   "queue": "pass",
-   "article_id": "A8bbe5775fb24",
-   "title": "덴마크 보건당국, 유럽의약품청에 '오젬픽'의 안구 질환 위험 증가 검토 요청 - 메디컬투데이",
-   "url": "http://www.mdtoday.co.kr/news/articleView.html?idxno=494591",
-   "published_date": "2024-12-18",
-   "bundles": [
-    "NAION"
    ]
   },
   {
@@ -1569,6 +1490,16 @@
   },
   {
    "queue": "pass",
+   "article_id": "Aacceb526cf95",
+   "title": "“살 빼려다 시력 상실?”… 위고비 주사, 허혈성 시신경병증 위험? - 코메디닷컴",
+   "url": "https://kormedi.com/2797521/",
+   "published_date": "2026-03-13",
+   "bundles": [
+    "NAION"
+   ]
+  },
+  {
+   "queue": "pass",
    "article_id": "Aad5fe018ee5b",
    "title": "위고비가 관절염에도 효과?… 선을 넘는 비만 치료제 시장｜동아일보",
    "url": "https://www.donga.com/news/Health/article/all/20241101/130338137/2",
@@ -1691,12 +1622,12 @@
   },
   {
    "queue": "pass",
-   "article_id": "Abb85fdf9ab82",
-   "title": "EMA, ‘GLP-1 약물’ “갑상선암 발병과 연관성 없어” - 바이오스펙테이터",
-   "url": "https://www.biospectator.com:443/news/view/20184",
-   "published_date": "2023-10-31",
+   "article_id": "Abc9e82108d21",
+   "title": "비만 치료제 위고비, ‘안구 뇌졸중’ 발생 위험 - 메디컬투데이",
+   "url": "http://www.mdtoday.co.kr/news/articleView.html?idxno=518358",
+   "published_date": "2026-03-12",
    "bundles": [
-    "SUICIDALITY"
+    "NAION"
    ]
   },
   {
@@ -1768,16 +1699,6 @@
    "bundles": [
     "NAION",
     "GASTROPARESIS"
-   ]
-  },
-  {
-   "queue": "pass",
-   "article_id": "Ac583fe1d32fc",
-   "title": "신약 개발기업, 비만치료제 시장 잇단 진출…‘100조 겨냥’",
-   "url": "https://www.greened.kr/news/articleView.html?idxno=313433",
-   "published_date": "2024-04-22",
-   "bundles": [
-    "SUICIDALITY"
    ]
   },
   {
@@ -1862,16 +1783,6 @@
   },
   {
    "queue": "pass",
-   "article_id": "Aceaf0225b2d0",
-   "title": "비만으로 인한 소화기질환, 이렇게나 많다고? - 헬스경향",
-   "url": "https://www.k-health.com/news/articleView.html?idxno=78131",
-   "published_date": "2025-02-04",
-   "bundles": [
-    "PANCREATITIS"
-   ]
-  },
-  {
-   "queue": "pass",
    "article_id": "Acf43b3a46d9e",
    "title": "\"위고비, 실명 부작용 가능성\"…英 보건당국 경고 강화 :: 공감언론 뉴시스 ::",
    "url": "https://www.newsis.com/view/NISX20260206_0003505098",
@@ -1922,6 +1833,16 @@
   },
   {
    "queue": "pass",
+   "article_id": "Ad494cd3b006e",
+   "title": "죽음 부르는 '꿈의 비만약'?…'업그레이드' 위고비, 부작용 대안 나올까 - 머니투데이",
+   "url": "https://www.mt.co.kr/world/2024/11/18/2024111810125022858",
+   "published_date": "2024-11-18",
+   "bundles": [
+    "SUICIDALITY"
+   ]
+  },
+  {
+   "queue": "pass",
    "article_id": "Ad69d477054b8",
    "title": "“꿈의 비만약? 부작용 심각”…‘위고비’ 열풍 속 전문가 경고",
    "url": "https://www.econovill.com/news/articleView.html?idxno=676893",
@@ -1937,16 +1858,6 @@
    "title": "비만주사 맞다가 한쪽 눈 갑자기 ‘깜깜’… 뜻밖의 부작용 나왔다 - 헬스조선",
    "url": "https://health.chosun.com/site/data/html_dir/2026/09/28/2026092803150.html",
    "published_date": "2026-09-28",
-   "bundles": [
-    "NAION"
-   ]
-  },
-  {
-   "queue": "pass",
-   "article_id": "Ad81b9a13a21f",
-   "title": "식약처, 위고비 부작용에 ‘시력 손상 포함’",
-   "url": "https://www.newstomato.com/ReadNews.aspx?no=1316598&inflow=N",
-   "published_date": "2026-10-14",
    "bundles": [
     "NAION"
    ]
@@ -2085,16 +1996,6 @@
   },
   {
    "queue": "pass",
-   "article_id": "Af0ee59f01fd4",
-   "title": "\"위고비 맞으면 실명 위험\"… 美 FDA, 경고문구 추가 [비만치료제 명암] - 파이낸셜뉴스",
-   "url": "https://www.fnnews.com/news/202611101819544015",
-   "published_date": "2026-11-10",
-   "bundles": [
-    "NAION"
-   ]
-  },
-  {
-   "queue": "pass",
    "article_id": "Af12173c93d1a",
    "title": "다이어트 위한 '식욕 억제 주사' 내장기관에 치명적 일 수도",
    "url": "https://weekly.chosun.com/news/articleView.html?idxno=32910",
@@ -2217,31 +2118,30 @@
   },
   {
    "queue": "excluded_random",
-   "article_id": "Acfdfc40f77a0",
-   "title": "마운자로·위고비 맞고‥'복통·췌장염'에 병원행",
-   "url": "https://imnews.imbc.com/replay/2026/nwtoday/article/6858053_37012.html",
-   "published_date": "2026-10-15",
-   "bundles": [
-    "NAION",
-    "PANCREATITIS"
-   ]
-  },
-  {
-   "queue": "excluded_random",
-   "article_id": "A91f6e28e34f7",
-   "title": "추석 때 급찐 살’ 급하게 뺀다고?…위고비 맞기 전 알아야 할 것 | 한국경제",
-   "url": "https://www.hankyung.com/article/202609232973i",
-   "published_date": "2026-09-25",
+   "article_id": "Ace9cae3a30bf",
+   "title": "[슬기로운라디오생활] 인터뷰 전문",
+   "url": "https://radio.ytn.co.kr/program/?f=2&id=107473&s_mcd=0433&s_hcd=01",
+   "published_date": "2026-02-20",
    "bundles": [
     "PANCREATITIS"
    ]
   },
   {
    "queue": "excluded_random",
-   "article_id": "A4d7029a8ea41",
-   "title": "'문근영닮은꼴 컴백' 김다예, '30kg 감량' 비법 도대체 뭐야?..'반전' ('Oh!쎈 이슈') - OSEN",
-   "url": "https://www.osen.co.kr/article/G1112611685",
-   "published_date": "2025-07-11",
+   "article_id": "A91638910839f",
+   "title": "‘위고비’ 등 GLP-1 의약품 “시신경병증 위험 증가” 경고",
+   "url": "https://www.wikileaks-kr.org/news/articleView.html?idxno=194486",
+   "published_date": "2026-11-11",
+   "bundles": [
+    "NAION"
+   ]
+  },
+  {
+   "queue": "excluded_random",
+   "article_id": "A4d4c8c8d844d",
+   "title": "10월 국내 출시 위고비, 약값 부담 커 요요·부작용 우려 - 조선비즈",
+   "url": "https://biz.chosun.com/science-chosun/bio/2024/09/11/FAXLD4E2PRHO5GC6GO5FE3ADCI/?utm_source=naver&utm_medium=original&utm_campaign=biz",
+   "published_date": "2024-09-11",
    "bundles": [
     "PANCREATITIS"
    ]
@@ -2258,40 +2158,40 @@
   },
   {
    "queue": "excluded_random",
-   "article_id": "Ac152a1a9941c",
-   "title": "[아주돋보기] 위태로운 '위고비' 열풍…미국에선 사망자까지 | 아주경제",
-   "url": "https://www.ajunews.com/view/20241031111901444",
-   "published_date": "2024-10-31",
+   "article_id": "Ac0eed6c833f9",
+   "title": "\"비만약 열풍, 정작 필요한 사람에겐 그림의 떡\"  - 동아사이언스",
+   "url": "https://www.dongascience.com/news/79151",
+   "published_date": "2026-07-28",
+   "bundles": [
+    "SUICIDALITY"
+   ]
+  },
+  {
+   "queue": "excluded_random",
+   "article_id": "A961f6f6a52df",
+   "title": "'위고비·마운자로' 대약물 시대에도…헬스케어 앱 '네버다이' - 머니투데이",
+   "url": "https://www.mt.co.kr/future/2026/08/20/2026081314092285262",
+   "published_date": "2026-08-20",
    "bundles": [
     "PANCREATITIS"
    ]
   },
   {
    "queue": "excluded_random",
-   "article_id": "A971d966103df",
-   "title": "'기적의 비만약' 위고비 곧 출시···\"급성췌장염 부작용, 의사 처방 필요해\" - 뉴스웨이",
-   "url": "https://www.newsway.co.kr/news/view?ud=2024100710065693907",
-   "published_date": "2024-10-07",
+   "article_id": "A4e770dd699c2",
+   "title": "40㎏ 뺀 서울대병원 교수도 “스시자로 해야겠다”…마운자로 원정 열풍 [헬스픽] | 서울신문",
+   "url": "https://www.seoul.co.kr/news/life/health-news/2026/11/28/20261128500023?wlog_tag3=naver",
+   "published_date": "2026-11-28",
    "bundles": [
     "PANCREATITIS"
    ]
   },
   {
    "queue": "excluded_random",
-   "article_id": "A4ebb9b887138",
-   "title": "훨씬 싸다? '스시자로'의 함정, \"약효 완전히 꽝! 짐가방에 가져오는 동안에...\" | YTN",
-   "url": "https://www.ytn.co.kr/_ln/0103_202609160913045497",
-   "published_date": "2026-09-16",
-   "bundles": [
-    "PANCREATITIS"
-   ]
-  },
-  {
-   "queue": "excluded_random",
-   "article_id": "A60d5b8c2e0ee",
-   "title": "빠니보틀도 맞은 ‘기적의 비만약’, 수백명이 ‘이 병’ 얻자 조사 나선 英 | 서울신문",
-   "url": "https://www.seoul.co.kr/news/life/health-news/2025/06/27/20250627500126?wlog_tag3=naver",
-   "published_date": "2025-06-27",
+   "article_id": "A6063387910c3",
+   "title": "[영상] GLP-1 췌장염 이상사례 보고…영국 '경고 강화'·한국 '모니터링'",
+   "url": "https://www.hitnews.co.kr/news/articleView.html?idxno=78493",
+   "published_date": "2026-08-19",
    "bundles": [
     "PANCREATITIS"
    ]
@@ -2319,22 +2219,22 @@
   },
   {
    "queue": "excluded_random",
-   "article_id": "Aedb934fbc325",
-   "title": "[M이코노미뉴스] 비만치료제 불법유통, 온라인 쇼핑몰·블로그·카페서 활개",
-   "url": "https://www.m-economynews.com/news/article.html?no=60012",
-   "published_date": "2025-09-18",
+   "article_id": "Aecf5de155a84",
+   "title": "노보 노디스크, 경구용 '오젬픽정' 미국 출시...복용 편의성 강화 - 팜뉴스",
+   "url": "https://www.pharmnews.com/news/articleView.html?idxno=303236",
+   "published_date": "2026-05-04",
    "bundles": [
     "PANCREATITIS"
    ]
   },
   {
    "queue": "excluded_random",
-   "article_id": "A48b3c5248f4c",
-   "title": "생활습관 중재 '+α' 필요 비만 환자, 선택 가능한 약물 네 가지 - 메디칼업저버",
-   "url": "https://www.monews.co.kr/news/articleView.html?idxno=316520",
-   "published_date": "2022-10-25",
+   "article_id": "A48b1172e0497",
+   "title": "美 FDA 'GLP-1 시력손상' 경고 의무화···한미약품 '에페'는?",
+   "url": "https://www.koreastocknews.com/news/articleView.html?idxno=122208",
+   "published_date": "2026-11-11",
    "bundles": [
-    "PANCREATITIS"
+    "NAION"
    ]
   },
   {
@@ -2350,30 +2250,30 @@
   },
   {
    "queue": "excluded_random",
-   "article_id": "A76fbab5b56df",
-   "title": "‘월 1회 주사’ 비만약 개발 나선 K-제약사···“순응도 기대, 초회 투여 신중”",
-   "url": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=253620",
-   "published_date": "2026-05-12",
+   "article_id": "A75d848496970",
+   "title": "FDA, ‘GLP-1’ 예비분석 “자살충동 연관성 확인못해” - 바이오스펙테이터",
+   "url": "https://www.biospectator.com:443/news/view/20792",
+   "published_date": "2024-01-12",
+   "bundles": [
+    "SUICIDALITY"
+   ]
+  },
+  {
+   "queue": "excluded_random",
+   "article_id": "Ab8db86b08009",
+   "title": "중도일보 - [독자권익위원 칼럼] 비만 주사제의 불편한 진실",
+   "url": "https://www.joongdo.co.kr/web/view.php?key=20260604010000458",
+   "published_date": "2026-06-04",
    "bundles": [
     "PANCREATITIS"
    ]
   },
   {
    "queue": "excluded_random",
-   "article_id": "Ab970ffa354cd",
-   "title": "커서스바이오, 항비만 유전자치료제 국가신약개발사업 후보물질 단계 선정 - 메디파나뉴스",
-   "url": "https://www.medipana.com/news/articleView.html?idxno=332385",
-   "published_date": "2024-10-14",
-   "bundles": [
-    "PANCREATITIS"
-   ]
-  },
-  {
-   "queue": "excluded_random",
-   "article_id": "Afc384e23e9ae",
-   "title": "정부, 비만치료제 오남용에 제동 걸었다…\"우려의약품 지정\" - 메디컬투데이",
-   "url": "http://www.mdtoday.co.kr/news/articleView.html?idxno=511752",
-   "published_date": "2025-10-28",
+   "article_id": "Afb2e544641aa",
+   "title": "기적의 약 ‘비만치료제’, 여기에 주목하라",
+   "url": "https://www.sisaweek.com/news/articleView.html?idxno=219885",
+   "published_date": "2024-11-18",
    "bundles": [
     "PANCREATITIS"
    ]
@@ -2390,10 +2290,10 @@
   },
   {
    "queue": "excluded_random",
-   "article_id": "Ad03949a60cbb",
-   "title": "한국 ’스시자로’ 열풍 속 일본에선 부작용 우려 커져",
-   "url": "https://www.yonhapnewstv.co.kr/news/AKR20261127155208wia",
-   "published_date": "2026-11-27",
+   "article_id": "Aceaf0225b2d0",
+   "title": "비만으로 인한 소화기질환, 이렇게나 많다고? - 헬스경향",
+   "url": "https://www.k-health.com/news/articleView.html?idxno=78131",
+   "published_date": "2025-02-04",
    "bundles": [
     "PANCREATITIS"
    ]
@@ -2420,21 +2320,22 @@
   },
   {
    "queue": "excluded_random",
-   "article_id": "A77e89ed917b7",
-   "title": "범죄자 알몸으로 미친 척 하자…\"쇼하네\" 女의사 간파한 까닭 | 중앙일보",
-   "url": "https://www.joongang.co.kr/article/25358665",
-   "published_date": "2025-08-13",
+   "article_id": "A776c22a07604",
+   "title": "\"비만약 쓴뒤 시력손상 의심\"…식약처에 1건 접수(종합) :: 공감언론 뉴시스 ::",
+   "url": "https://www.newsis.com/view/NISX20261013_0003824652",
+   "published_date": "2026-10-13",
    "bundles": [
-    "SUICIDALITY"
+    "NAION"
    ]
   },
   {
    "queue": "excluded_random",
-   "article_id": "Ad8e466ae75f4",
-   "title": "비만치료제 '위고비' 어린이·임신부에도 처방...남용 심각",
-   "url": "https://www.hitnews.co.kr/news/articleView.html?idxno=69660",
-   "published_date": "2025-10-13",
+   "article_id": "Ad7471312cdc6",
+   "title": "[제약·바이오+]비만치료제 오남용 징후에도 대책은 차일피일",
+   "url": "https://www.businessplus.kr/news/articleView.html?idxno=119620",
+   "published_date": "2026-11-11",
    "bundles": [
+    "NAION",
     "PANCREATITIS"
    ]
   },
@@ -2450,32 +2351,32 @@
   },
   {
    "queue": "excluded_random",
-   "article_id": "A762cb519ae02",
-   "title": "FDA, 비만약 시력 손상 경고…GLP-1 전 계열 대상",
-   "url": "https://www.ziksir.com/news/articleView.html?idxno=152634",
-   "published_date": "2026-11-10",
+   "article_id": "A7557bc12cf2a",
+   "title": "“비만치료제, 이렇게 사용하면 안전”…식약처, 안내서 배포 - 코메디닷컴",
+   "url": "https://kormedi.com/2752622/",
+   "published_date": "2025-09-29",
+   "bundles": [
+    "PANCREATITIS"
+   ]
+  },
+  {
+   "queue": "excluded_random",
+   "article_id": "Af0f74c40bd36",
+   "title": "‘GLP-1’ 비만치료제 맞고 시력 손상 의심…국내서도 1건 접수됐다 - 매일경제",
+   "url": "https://www.mk.co.kr/news/society/12174849",
+   "published_date": "2026-10-13",
    "bundles": [
     "NAION"
    ]
   },
   {
    "queue": "excluded_random",
-   "article_id": "Af261fb207627",
-   "title": "식약처 “비만주사, 누구나 맞을 수 있는 건 아닙니다” - 매일경제",
-   "url": "https://www.mk.co.kr/news/it/12164885",
-   "published_date": "2026-09-30",
+   "article_id": "Abe6f1371ff4f",
+   "title": "[약업신문][2026 국정감사] 해외는 경고, 국내는 뒤늦게…위고비 NAION 대응 국감서 질타",
+   "url": "https://www.yakup.com/news/index.html?mode=view&cat=11&nid=333670",
+   "published_date": "2026-10-13",
    "bundles": [
-    "PANCREATITIS"
-   ]
-  },
-  {
-   "queue": "excluded_random",
-   "article_id": "Abfaec9447ef7",
-   "title": "\"마운자로 맞아도 괜찮을까\"... '부작용 케어' 시장 열린다 - DIGITAL iNSIGHT 디지털 인사이트",
-   "url": "https://ditoday.com/%eb%a7%88%ec%9a%b4%ec%9e%90%eb%a1%9c-%eb%a7%9e%ec%95%84%eb%8f%84-%ea%b4%9c%ec%b0%ae%ec%9d%84%ea%b9%8c-%eb%b6%80%ec%9e%91%ec%9a%a9-%ec%bc%80%ec%96%b4-%ec%8b%9c%ec%9e%a5-%ec%97%b4%eb%a6%b0/",
-   "published_date": "2026-09-02",
-   "bundles": [
-    "PANCREATITIS"
+    "NAION"
    ]
   },
   {
@@ -2500,20 +2401,20 @@
   },
   {
    "queue": "excluded_random",
-   "article_id": "Ad6ce20d47df1",
-   "title": "오픈런에 품귀현상까지…식약처 “마운자로˙위고비 고도비만에 써야”",
-   "url": "https://www.sentv.co.kr/article/view/sentv202508250134",
-   "published_date": "2025-08-25",
+   "article_id": "Ad602e39f05ac",
+   "title": "[신성식의 시시각각] 유전무비, 무전유비 | 중앙일보",
+   "url": "https://www.joongang.co.kr/article/25481674",
+   "published_date": "2026-11-25",
    "bundles": [
     "PANCREATITIS"
    ]
   },
   {
    "queue": "excluded_random",
-   "article_id": "Af6da75629932",
-   "title": "비만치료제 ‘위고비’ 어린이 임신부도 맞았다…오남용 심각",
-   "url": "https://www.hansbiz.co.kr/news/articleView.html?idxno=782532",
-   "published_date": "2025-10-13",
+   "article_id": "Af5f274441594",
+   "title": "위고비 - 단비뉴스",
+   "url": "https://www.danbinews.com/news/articleView.html?idxno=27935",
+   "published_date": "2024-10-23",
    "bundles": [
     "PANCREATITIS"
    ]
@@ -2530,81 +2431,80 @@
   },
   {
    "queue": "excluded_random",
-   "article_id": "Af222a11caeac",
-   "title": "50대 대만男, 오젬픽 맞은 뒤 실명 주장…GLP-1 부작용 의심 첫 피해구제 신청 | 세계일보",
-   "url": "https://www.segye.com/newsView/20261114504858?OutUrl=naver",
-   "published_date": "2026-11-14",
+   "article_id": "Af0ee59f01fd4",
+   "title": "\"위고비 맞으면 실명 위험\"… 美 FDA, 경고문구 추가 [비만치료제 명암] - 파이낸셜뉴스",
+   "url": "https://www.fnnews.com/news/202611101819544015",
+   "published_date": "2026-11-10",
    "bundles": [
     "NAION"
    ]
   },
   {
    "queue": "excluded_random",
-   "article_id": "A8fb33ca47147",
-   "title": "위고비 국내 출시, \"온라인에서 불법 처방 극성, 전문가들 오남용시 치명적 부작용 경고\" - 헤럴드경제",
-   "url": "https://biz.heraldcorp.com/article/3830621",
-   "published_date": "2024-10-23",
+   "article_id": "A8ead7a083df7",
+   "title": "출시 한 달 만에 품귀…비만약 마운자로 '대란'",
+   "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008250482&plink=ORI&cooper=NAVER",
+   "published_date": "2025-09-10",
    "bundles": [
     "PANCREATITIS"
    ]
   },
   {
    "queue": "excluded_random",
-   "article_id": "A0829ff0267b1",
-   "title": "‘요기(療飢) 효과’를 통한 ‘요요(yoyo) 방지’에 매우 적합한 한의학적 체질개선 비만 관리법 - 임신·출산·육아 전문 언론ㅣ베이비뉴스",
-   "url": "https://www.ibabynews.com/news/articleView.html?idxno=136632",
-   "published_date": "2025-08-04",
-   "bundles": [
-    "NAION",
-    "PANCREATITIS"
-   ]
-  },
-  {
-   "queue": "excluded_random",
-   "article_id": "A6d26ab79b6a6",
-   "title": "약에만 의존하는 다이어트?...지방 줄이려면 `이것`부터 바꿔야 - 마이데일리",
-   "url": "https://www.mydaily.co.kr/page/view/2025120408302738772",
-   "published_date": "2025-12-04",
+   "article_id": "A084c22497ce3",
+   "title": "[기자수첩] 예상됐던 위고비 오남용…방치한 정부 - 글로벌이코노믹",
+   "url": "https://www.g-enews.com/ko-kr/news/article/news_all/2024102909504338733d7a510102_1/article.html",
+   "published_date": "2024-10-29",
    "bundles": [
     "PANCREATITIS"
    ]
   },
   {
    "queue": "excluded_random",
-   "article_id": "A137ead02e7c2",
-   "title": "마운자로 열풍 확산…위고비와 가격 경쟁에 접근성 강화 - 잡포스트(JOBPOST)",
-   "url": "https://www.job-post.co.kr/news/articleView.html?idxno=173863",
-   "published_date": "2025-09-01",
+   "article_id": "A6cc921e30b6e",
+   "title": "GLP-1 비만약 시력손상 의심사례 국내서도 1건… 식약처, 부작용 공식 반영 | 세계일보",
+   "url": "https://www.segye.com/newsView/20261013524988?OutUrl=naver",
+   "published_date": "2026-10-13",
+   "bundles": [
+    "NAION"
+   ]
+  },
+  {
+   "queue": "excluded_random",
+   "article_id": "A13825ce14861",
+   "title": "위고비·마운자로 시신경병증 위험…식약처, 허가사항 변경 검토",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3044470",
+   "published_date": "2026-11-11",
+   "bundles": [
+    "NAION"
+   ]
+  },
+  {
+   "queue": "excluded_random",
+   "article_id": "Aa8a64bec1f95",
+   "title": "[공시투데이] 펩트론, 1200억 원 유상증자 발표 후 급락…2026년 신공장 준공 목표로 650억 투입",
+   "url": "https://www.nbntv.kr/news/articleView.html?idxno=331983",
+   "published_date": "2024-08-19",
    "bundles": [
     "PANCREATITIS"
    ]
   },
   {
    "queue": "excluded_random",
-   "article_id": "Aaa1d63acb9e1",
-   "title": "\"요즘 '마운자로' 사러 일본 여행가요\"…국내 단속 피해 日 '비만약 원정' 급증",
-   "url": "https://www.sedaily.com/article/14139407?ref=naver",
-   "published_date": "2025-11-05",
+   "article_id": "Ae92d6a0f3fb7",
+   "title": "의협 \"비만약 무차별 처방 우려…비대면 진료 제한해야\"",
+   "url": "https://www.dt.co.kr/article/11621755",
+   "published_date": "2024-10-28",
    "bundles": [
     "PANCREATITIS"
    ]
   },
   {
    "queue": "excluded_random",
-   "article_id": "Ae9cecce5129d",
-   "title": "[기자의 눈] 운동보다 비만치료제로 뒤바뀐 다이어트의 진실 | 아주경제",
-   "url": "https://www.ajunews.com/view/20250406142556040",
-   "published_date": "2025-04-07",
-   "bundles": [
-    "SUICIDALITY"
-   ]
-  },
-  {
-   "queue": "excluded_random",
-   "article_id": "Ad51f1398229c",
-   "title": "‘10kg 감량’ 빠니보틀, 위고비 부작용 고백…“절반도 못 먹어” - 매일경제",
-   "url": "https://www.mk.co.kr/news/society/11401818",
-   "published_date": "2025-08-25",
+   "article_id": "Ad38e4fa873ab",
+   "title": "비만치료제 열풍에 췌장 관심↑…'침묵의 암' 췌장암, 놓치지 말아야 할 신호는? - 파이낸셜뉴스",
+   "url": "https://www.fnnews.com/news/202610291638005412",
+   "published_date": "2026-10-29",
    "bundles": [
     "PANCREATITIS"
    ]

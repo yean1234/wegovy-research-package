@@ -6,6 +6,11 @@ Papers (one document per PMID; a paper in two bundles is listed in both, criteri
   Analysis text = abstract without background/objective: structured abstracts drop BG_HEAD sections,
   unstructured abstracts drop the first `bg` sentences (human ④ answer, else the rule's estimate).
   Korean text = cached translation (translate.py) when present; otherwise the paper has English only.
+Round-3 export (2026-12-03): ../validation_codes_round3.csv (kept outside the repo: coder ids) is read when present,
+  in place of validation/round3_codes.json. Papers: task P rows (q_a/q_b/q_c/q_bg). Articles: task A rows (pilot 30),
+  derived_topic / derived_research; a field counts as human only when both coders agree, otherwise the rule decides.
+Team rule T1 (gastric motility is not gastroparesis) is applied after the human majority as an adjudication rule:
+  a GASTROPARESIS paper that collect_papers_full.motility_only() flags is not eligible, whatever the vote.
 Articles: screened set from screen_articles.py (provisional) unless human article codes exist
   (validation/round4_codes.json: {article_id: {"topic": {bundle: yes|no}, "research": yes|no}}), which override.
   Cap: at most CAP articles per bundle (Notion plan: 20-40 per bundle, cap 40), drawn with a fixed seed.
@@ -13,7 +18,8 @@ Groups for the RQs: paper_abstract (en, and ko when translated), article_body, a
 Outputs: ../corpus/corpus_internal.json (text; not distributed) and ../results/corpus_manifest.json (counts, ids).
 """
 import json,pathlib,re,random,collections,datetime,sys
-from collect_papers_full import BG_HEAD,sentences as sent_en
+from collect_papers_full import BG_HEAD,sentences as sent_en,motility_only
+import csv
 from textproc import sentences_ko,article_parts
 from label_articles import TOPIC
 ROOT=pathlib.Path(__file__).parent;REPO=ROOT.parent;CORP=REPO/'corpus';RES=REPO/'results'
@@ -27,13 +33,24 @@ def clean_title(t):
  if t!=t0:t=re.sub(r'-[가-힣]{1,4}$','',t)
  t=re.sub(r'\s+[-|]\s+[^-|]{1,25}$','',t).strip()
  return t or t0
+ROUND3_CSV=REPO.parent/'validation_codes_round3.csv'
+def _csv_rows(task):
+ if not ROUND3_CSV.exists():return []
+ return [r for r in csv.DictReader(open(ROUND3_CSV,encoding='utf-8-sig')) if r['task']==task]
 def human_paper_codes():
- p=REPO/'validation'/'round3_codes.json'
- if not p.exists():return {}
  by=collections.defaultdict(list)
- for d in json.loads(p.read_text(encoding='utf-8'))['docs']:
-  for k,a in d['answers'].items():
-   _,g,pm=k.split('-',2);by[(pm,g)].append(a)
+ rows=_csv_rows('P')
+ if rows:
+  for r in rows:
+   a={k:r['q_'+k] for k in ('a','b','c') if r['q_'+k]}
+   if r['q_bg']!='':a['bg']=int(r['q_bg'])
+   by[(r['pmid_or_article_id'],r['group'])].append(a)
+ else:
+  p=REPO/'validation'/'round3_codes.json'
+  if not p.exists():return {}
+  for d in json.loads(p.read_text(encoding='utf-8'))['docs']:
+   for k,a in d['answers'].items():
+    _,g,pm=k.split('-',2);by[(pm,g)].append(a)
  out={}
  for key,ans in by.items():
   done=[a for a in ans if a.get('a')=='no' or (a.get('b') and (a['b']!='yes' or a.get('c')))]
@@ -42,7 +59,7 @@ def human_paper_codes():
   c=collections.Counter(dec).most_common()
   if len(c)>1 and c[0][1]==c[1][1]:continue  # tie -> fall back to the rule
   bgs=[a['bg'] for a in done if isinstance(a.get('bg'),int)]
-  out[key]={'decision':c[0][0],'bg':max(set(bgs),key=bgs.count) if bgs else None,'coders':len(done)}
+  out[key]={'decision':c[0][0],'bg':max(set(bgs),key=bgs.count) if bgs else None,'coders':len(done),'votes':dict(collections.Counter(dec))}
  return out
 def paper_docs():
  P=json.loads((REPO/'paper_candidates_full.json').read_text(encoding='utf-8'))
@@ -56,6 +73,9 @@ def paper_docs():
    r=v['rule'];h=H.get((p['pmid'],g))
    rule_dec=('main' if r['c']=='yes' else 'background') if r['a']=='yes' and r['b']=='yes' else 'ineligible'
    dec=h['decision'] if h else rule_dec
+   if g=='GASTROPARESIS' and dec!='ineligible':
+    body=[t for hh,t in p['sections'] if not re.match(BG_HEAD,hh,re.I)] if any(hh for hh,_ in p['sections']) else [t for _,t in p['sections']]
+    if motility_only(p['title'],body):dec='ineligible';flow[g]['team_rule_T1_motility']+=1
    flow[g]['human_coded' if h else 'rule_only']+=1;flow[g][dec]+=1
    if h:flow[g]['rule_agrees_with_human']+=int(h['decision']==rule_dec)
    bundles[g]={'decision':dec,'source':'human_round3' if h else 'rule','bg':(h or {}).get('bg') if (h or {}).get('bg') is not None else r.get('bg')}
@@ -73,11 +93,25 @@ def paper_docs():
 def article_docs():
  S=json.loads((ROOT/'screened_internal.json').read_text(encoding='utf-8'))
  hum=json.loads((REPO/'validation'/'round4_codes.json').read_text(encoding='utf-8')) if (REPO/'validation'/'round4_codes.json').exists() else {}
+ pilot=collections.defaultdict(lambda:{'topic':collections.defaultdict(list),'research':[]})
+ for r in _csv_rows('A'):
+  if not r['derived_topic']:continue
+  pilot[r['pmid_or_article_id']]['topic'][r['group']].append(r['derived_topic'])
+  pilot[r['pmid_or_article_id']]['research'].append((r['coder'],r['derived_research']))
  bodies={r['article_id']:r for r in json.loads((ROOT/'screening_internal.json').read_text(encoding='utf-8'))}
  chosen={}
  for x in S:
-  h=hum.get(x['article_id'])
+  h=hum.get(x['article_id']);pl=pilot.get(x['article_id'])
   if h:b=[g for g,v in h['topic'].items() if v=='yes'] if h.get('research')=='yes' else [];src='human'
+  elif pl:  # round-3 pilot: a field is human only when both coders agree; otherwise the screen decides
+   res=dict(pl['research']).values();res_h=next(iter(set(res))) if len(set(res))==1 and len(res)>=2 else None
+   research=(res_h=='yes') if res_h else x['research']['pass']
+   b=[]
+   for g,bv in x['bundles'].items():
+    t=pl['topic'].get(g,[]);t_h=t[0] if len(t)>=2 and len(set(t))==1 else None
+    if (t_h=='yes') if t_h else bv['pass']:b.append(g)
+   b=b if research else []
+   src='human_round3' if res_h and all(len(set(pl['topic'].get(g,[])))==1 and len(pl['topic'].get(g,[]))>=2 for g in x['bundles']) else 'human_round3_partial'
   else:b=[g for g,v in x['bundles'].items() if v['pass']] if x['pass'] else [];src='screen'
   if b:chosen[x['article_id']]={'bundles':b,'source':src,'meta':x}
  rng=random.Random(SEED);keep=set();capped={}
