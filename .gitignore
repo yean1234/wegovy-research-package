@@ -17,3 +17,18 @@ corpus/
 validation/round3_codes.json
 validation/dictionary_check_queue.json
 results/analysis_run.log
+# analyze_rq.py output (round-3 RQ script) stays local; post-crawl results/ are committed
+results/rq_results.json
+# round 3 (2026-11-24): abstracts, article bodies and raw pages are not redistributed
+scripts/papers_v2_internal.json
+scripts/raw_html/
+scripts/news_candidates_fullperiod.json
+scripts/abstract_translations.json
+validation/sample_round3.json
+validation/index_round3.html
+# round 2 (2026-11-16)
+scripts/round2_bodies.json
+validation/sample_round2.json
+validation/index_round2.html
+# macOS
+.DS_Store
