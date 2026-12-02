@@ -305,6 +305,9 @@ def _strength_cues(s: str, lex: Lexicon) -> list[dict]:
 
     neg_after = lex.regex("negation", "after_cue")
     neg_before = lex.regex("negation", "before_cue")
+    conditional = lex.regex("conditional_after") if lex.has("conditional_after") else None
+    contrast = lex.regex("contrast_report") if lex.has("contrast_report") else None
+    none_pats = lex.patterns("claim_strength", "none")
     n_eojeol = int(lex.section("negation", "after_cue_eojeols")) if lex.has("negation", "after_cue_eojeols") else 1
     clause_final = lex.patterns("negation", "clause_final")
     non_assertion = lex.patterns("negation", "non_assertion")
@@ -338,10 +341,24 @@ def _strength_cues(s: str, lex: Lexicon) -> list[dict]:
         if inquiry is not None and inquiry.search(near2.match(scope).group()):
             cue["category"], cue["rule"] = None, "inquiry"   # '연관성을 분석했다'
             continue
+        if conditional is not None and conditional.search(near2.match(scope).group()):
+            cue["category"], cue["rule"] = None, "conditional"   # '유발한다면', '높이는 것으로 확인되면'
+            continue
 
-        negated = bool(neg_after.search(near.match(scope).group())
-                       or neg_before.search(s[c_start:cue["start"]])
-                       or _search_any(clause_final, scope))
+        near_scope = near.match(scope).group()
+        m_after = neg_after.search(near_scope)
+        final = _search_any(clause_final, scope)
+        if m_after and re.search(r"(?:것|건)(?:은|이)?\s*아니", scope[m_after.end():]):
+            # 이중 부정 '높이지 않는 것은 아니다': 관계를 부정하지 않고 약하게 인정한다 → possible
+            cue["category"], cue["rule"] = "possible", "double_negation"
+            continue
+        negated = bool(m_after or neg_before.search(s[c_start:cue["start"]]) or final)
+        if not negated and contrast is not None and contrast.search(near1.match(scope).group()):
+            # '유발한다더니...근거 없어': 옮긴 주장을 뒤 절에서 반박하면 none
+            rest = s[c_end:]
+            if _search_any(clause_final, rest) or _search_any(none_pats, rest):
+                cue["category"], cue["rule"] = "none", "contradicted"
+                continue
         if negated:
             if unsure:                                        # '유발하지 않는다고 단정할 수 없다'
                 cue["category"], cue["rule"] = "possible", "negated+non_assertion"
@@ -374,8 +391,21 @@ def _strength_cues(s: str, lex: Lexicon) -> list[dict]:
                and o["rule"] != "inherited" for o in cues):
             cue["category"], cue["rule"] = "none", "inherited"
 
+    # 표시 정보 (강도는 바꾸지 않는다): 방향과 인용·전달
+    attribution = lex.regex("attribution_after") if lex.has("attribution_after") else None
+    dec = lex.regex("direction", "decrease") if lex.has("direction", "decrease") else None
+    inc = lex.regex("direction", "increase") if lex.has("direction", "increase") else None
     for cue in cues:
         del cue["_clause"]
+        counted = cue["category"] in ("direct", "possible", "association")
+        cue["direction"] = None
+        if counted and dec is not None and dec.search(cue["text"]):
+            cue["direction"] = "decrease"
+        elif counted and inc is not None and inc.search(cue["text"]):
+            cue["direction"] = "increase"
+        # 단서 끝 2글자부터 본다: 단서가 '높인다'까지 먹으면 뒤에는 '고 밝혔다'만 남기 때문
+        window = s[max(cue["start"], cue["end"] - 2):cue["end"] + 60]
+        cue["attributed"] = bool(counted and attribution is not None and attribution.search(window))
     return cues
 
 
@@ -390,7 +420,14 @@ def find_hedges_boosters(sentence: str, lex: Lexicon | None = None) -> tuple[lis
     lex = lex or load_lexicon()
     s = normalize_text(sentence)
     hedges = lex.find(s, "hedges")
+    if lex.has("hedge_exclude_before"):                       # 능력·허용의 '수 있'('처방받을 수 있다')
+        excl = lex.regex("hedge_exclude_before")
+        hedges = [h for h in hedges
+                  if not (re.match(r"수", h["text"]) and excl.search(s[max(0, h["start"] - 12):h["start"]]))]
     boosters = lex.find(s, "boosters")
+    if lex.has("advice_boosters") and lex.has("advice_after"):  # 권고의 '반드시'('반드시 의사와 상담')
+        advice, after = set(lex.section("advice_boosters")), lex.regex("advice_after")
+        boosters = [b for b in boosters if not (b["text"] in advice and after.search(s[b["end"]:b["end"] + 20]))]
     window = int(lex.section("booster_negation", "window")) if lex.has("booster_negation", "window") else 6
     neg = lex.regex("booster_negation", "pattern")
     kept = []
@@ -433,10 +470,15 @@ def code_sentence(sentence: str, bundle: str | None = None, lex: Lexicon | None 
       has_drug, has_outcome   필터의 두 조건 각각 (broad_* 옵션을 반영한 값)
       strength    'direct' | 'possible' | 'association' | 'none' | None
                   is_claim 이 False 이거나, 주장 문장이지만 강도 단서가 없으면 None
-      cues        [{'category','text','start','end','base','rule'}] — is_claim 이 False 면 빈 목록.
-                  category 는 규칙 적용 뒤의 범주(간접 의문·탐구 서술이라 세지 않는 단서는 None),
+      cues        [{'category','text','start','end','base','rule','direction','attributed'}]
+                  — is_claim 이 False 면 빈 목록.
+                  category 는 규칙 적용 뒤의 범주(간접 의문·탐구 서술·가정이라 세지 않는 단서는 None),
                   base 는 사전 범주, rule 은 '' | 'negated' | 'non_assertion' | 'negated+non_assertion'
-                  | 'modal' | 'indirect_question' | 'inquiry' | 'inherited'
+                  | 'modal' | 'indirect_question' | 'inquiry' | 'inherited' | 'conditional'
+                  | 'double_negation' | 'contradicted'
+                  direction 은 'increase' | 'decrease' | None, attributed 는 인용·전달 표지가 뒤따르는가
+      direction   strength 를 정한 단서들의 방향: 'increase' | 'decrease' | 'mixed' | None
+      attributed  strength 를 정한 단서 중 인용·전달('~다고 밝혔다', '~다는 연구 결과')된 것이 있는가
       negated     부정 규칙이 단서를 none 으로 바꾼 적이 있는가 (사전의 none 항목에 바로 일치한 것은 False)
       question    물음표로 끝나는가 (표시만 한다. strength 는 그대로 계산)
       hedges, boosters   일치 문자열 목록 (is_claim 과 무관하게 계산)
@@ -451,6 +493,9 @@ def code_sentence(sentence: str, bundle: str | None = None, lex: Lexicon | None 
     cues = _strength_cues(s, lex) if is_claim else []
     counted = [c["category"] for c in cues if c["category"]]
     strength = max(counted, key=_RANK.get) if counted else None
+    winners = [c for c in cues if strength and c["category"] == strength]
+    dirs = {c["direction"] for c in winners if c.get("direction")}
+    direction = (dirs.pop() if len(dirs) == 1 else "mixed") if dirs else None
     hedges, boosters = find_hedges_boosters(s, lex)
     return {
         "sentence": s,
@@ -458,8 +503,10 @@ def code_sentence(sentence: str, bundle: str | None = None, lex: Lexicon | None 
         "has_drug": has_drug,
         "has_outcome": has_outcome,
         "strength": strength,
+        "direction": direction,
+        "attributed": any(c.get("attributed") for c in winners),
         "cues": cues,
-        "negated": any(c["rule"] in ("negated", "inherited") for c in cues),
+        "negated": any(c["rule"] in ("negated", "inherited", "contradicted") for c in cues),
         "question": bool(re.search(r"\?[\"'”’」』)\]\s]*$", s)),
         "hedges": hedges,
         "boosters": boosters,
@@ -482,6 +529,8 @@ def code_document(text: str, bundle: str | None = None, lex: Lexicon | None = No
       hedge_sentences, booster_sentences               hedge/booster 가 하나라도 있는 문장 수 (전체 문장)
       claim_hedge_sentences, claim_booster_sentences   위와 같되 주장 문장만
       question_claim_sentences   물음표로 끝나는 주장 문장 수
+      decrease_claim_sentences   강도 단서의 방향이 decrease(위험을 낮춘다는 주장)인 주장 문장 수
+      attributed_claim_sentences 강도 단서가 인용·전달된 주장 문장 수
     """
     lex = lex or load_lexicon()
     rows = [code_sentence(s, bundle, lex, broad_outcome=broad_outcome, broad_drug=broad_drug,
@@ -502,6 +551,8 @@ def code_document(text: str, bundle: str | None = None, lex: Lexicon | None = No
         "claim_hedge_sentences": sum(bool(r["hedges"]) for r in claims),
         "claim_booster_sentences": sum(bool(r["boosters"]) for r in claims),
         "question_claim_sentences": sum(r["question"] for r in claims),
+        "decrease_claim_sentences": sum(r["direction"] == "decrease" for r in claims),
+        "attributed_claim_sentences": sum(r["attributed"] for r in claims),
     }
     return {"sentences": rows, "summary": summary}
 

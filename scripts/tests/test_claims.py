@@ -34,6 +34,7 @@ def code(sentence, bundle=None, **kw):
 # ---------------------------------------------------------------- 사전 구조
 def test_lexicon_structure():
     assert C.DEFAULT_LEXICON == REPO / "config" / "lexicon_ko.yaml"
+    assert LEX.section("version") == 3
     assert list(LEX.section("claim_strength")) == ["direct", "possible", "association", "none"]
     assert not LEX.has("claim_strength", "ambiguous_weak") and not LEX.has("claim_strength", "ambiguous")
     assert list(LEX.section("conditions")) == ["population", "dose", "duration", "design", "limitation"]
@@ -53,7 +54,9 @@ def test_every_lexicon_entry_compiles():
             assert LEX.patterns(*keys), keys
     walk(LEX.data)
     for keys in (("modal_after",), ("indirect_question",), ("inquiry_after",), ("negation", "after_cue"),
-                 ("negation", "before_cue"), ("negation", "clause_boundary"), ("booster_negation", "pattern")):
+                 ("negation", "before_cue"), ("negation", "clause_boundary"), ("booster_negation", "pattern"),
+                 ("conditional_after",), ("contrast_report",), ("attribution_after",),
+                 ("direction", "decrease"), ("direction", "increase"), ("hedge_exclude_before",), ("advice_after",)):
         assert LEX.regex(*keys)
     # 매크로가 다 풀렸는지: {RISK} 같은 이름이 정규식에 남아 있으면 안 된다
     for cat in C.STRENGTHS:
@@ -263,9 +266,11 @@ def test_question_is_flagged_but_strength_is_kept():
     assert code('"위고비, 췌장염 유발?"', "PANCREATITIS")["question"] is True
 
 
-@pytest.mark.xfail(strict=True, reason="이중 부정('~지 않는 것은 아니다')은 처리하지 않는다: none 으로 나온다")
-def test_double_negation_known_limit():
-    assert code("위고비가 췌장염 위험을 높이지 않는 것은 아니다.", "PANCREATITIS")["strength"] != "none"
+def test_double_negation_is_possible():
+    """v3: 이중 부정은 관계를 약하게 인정하는 말이라 possible. 단일 부정('~것은 아니다')은 그대로 none."""
+    r = code("위고비가 췌장염 위험을 높이지 않는 것은 아니다.", "PANCREATITIS")
+    assert r["strength"] == "possible" and r["cues"][0]["rule"] == "double_negation" and r["negated"] is False
+    assert code("위고비가 췌장염 위험을 높이는 것은 아니다.", "PANCREATITIS")["strength"] == "none"
 
 
 @pytest.mark.xfail(strict=True, reason="단서의 주어가 약물인지 확인하지 않는다: 질환이 주어인 인과 동사도 잡힌다")
@@ -278,6 +283,78 @@ def test_causal_verb_about_the_disease_known_limit():
 def test_cue_about_another_outcome_known_limit():
     r = code("세마글루타이드는 저혈당 위험이 낮고 췌장염 사례도 드물다.", "PANCREATITIS")
     assert r["strength"] is None
+
+
+# ---------------------------------------------------------------- v3 규칙
+@pytest.mark.parametrize("sentence,bundle", [
+    ("위고비가 췌장염을 유발한다는 주장은 틀렸다.", "PANCREATITIS"),
+    ("위고비 때문에 췌장염을 우려할 필요는 없다.", "PANCREATITIS"),
+    ("위고비가 췌장염을 일으킨다는 것은 오해다.", "PANCREATITIS"),
+])
+def test_v3_negating_predicates(sentence, bundle):
+    r = code(sentence, bundle)
+    assert r["strength"] == "none" and r["negated"] is True, r["cues"]
+
+
+def test_v3_reported_then_contradicted():
+    """'~한다더니...근거 없어': 옮긴 주장을 뒤 절에서 반박하면 none. 반박이 없으면 그대로."""
+    r = code("위고비 췌장염 유발한다더니...근거 없어", "PANCREATITIS")
+    assert r["strength"] == "none" and r["cues"][0]["rule"] == "contradicted" and r["negated"] is True
+    assert code("위고비 췌장염 유발한다더니...결국 소송까지", "PANCREATITIS")["strength"] == "direct"
+
+
+def test_v3_conditional_is_not_a_claim():
+    r = code("위고비가 췌장염을 유발한다면 처방을 줄여야 한다.", "PANCREATITIS")
+    assert r["is_claim"] is True and r["strength"] is None and r["cues"][0]["rule"] == "conditional"
+    assert code("세마글루타이드가 NAION 위험을 높이는 것으로 확인되면 경고문이 바뀐다.", "NAION")["strength"] is None
+    # 약물 쪽 조건(단서 앞의 '맞으면')은 일반 진술이다
+    assert code("위고비 맞으면 췌장염 위험이 높아진다", "PANCREATITIS")["strength"] == "direct"
+    # '면서'(동시)는 조건이 아니다
+    assert code("위고비가 췌장염을 유발하면서 논란이 됐다.", "PANCREATITIS")["strength"] == "direct"
+
+
+@pytest.mark.parametrize("sentence,bundle,expected", [
+    ("위고비가 췌장염의 주범으로 지목됐다.", "PANCREATITIS", "direct"),
+    ("위고비가 췌장염의 원흉이다.", "PANCREATITIS", "direct"),
+    ("세마글루타이드는 NAION의 잠재적 위험 요인이다.", "NAION", "possible"),
+    ("위고비와 자살 충동 사이에 개연성이 있다.", "SUICIDALITY", "possible"),
+    ("세마글루타이드가 NAION의 위험 요인으로 꼽혔다.", "NAION", "association"),
+    ("세마글루타이드의 췌장염 관련 안전성이 확인됐다.", "PANCREATITIS", "none"),
+])
+def test_v3_vocabulary(sentence, bundle, expected):
+    assert code(sentence, bundle)["strength"] == expected
+
+
+def test_v3_safety_not_confirmed_is_not_none():
+    assert code("세마글루타이드의 췌장염 관련 안전성은 확인되지 않았다.", "PANCREATITIS")["strength"] != "none"
+
+
+def test_v3_direction_is_annotated_not_scored():
+    r = code("위고비가 자살 위험을 낮춘다.", "SUICIDALITY")
+    assert r["strength"] == "direct" and r["direction"] == "decrease"
+    r = code("세마글루타이드 사용자에서 자살 사고 위험이 낮았다.", "SUICIDALITY")
+    assert r["strength"] == "association" and r["direction"] == "decrease"
+    assert code("위고비가 췌장염 위험을 높인다.", "PANCREATITIS")["direction"] == "increase"
+    assert code("위고비가 췌장염을 유발할 수 있다.", "PANCREATITIS")["direction"] == "increase"
+    assert code("세마글루타이드 사용은 췌장염과 관련이 있었다.", "PANCREATITIS")["direction"] is None
+    assert code("위고비 사용자의 췌장염 위험은 대조군보다 높지 않았다.", "PANCREATITIS")["direction"] is None
+
+
+def test_v3_attribution_is_annotated_not_scored():
+    r = code("연구팀은 위고비가 췌장염 위험을 높인다고 밝혔다.", "PANCREATITIS")
+    assert r["strength"] == "direct" and r["attributed"] is True
+    assert code("위고비가 췌장염을 유발할 수 있다는 연구 결과가 나왔다.", "PANCREATITIS")["attributed"] is True
+    assert code("위고비가 췌장염 위험을 높인다.", "PANCREATITIS")["attributed"] is False
+
+
+def test_v3_capability_and_advice_are_not_hedge_or_booster():
+    assert C.find_hedges_boosters("위고비는 약국에서 처방받을 수 있다.", LEX) == ([], [])
+    assert C.find_hedges_boosters("언제 맞을 수 있나요?", LEX) == ([], [])
+    assert C.find_hedges_boosters("위고비가 췌장염을 유발할 수 있다.", LEX)[0] == ["수 있"]
+    assert C.find_hedges_boosters("또 터진 GLP-1 자살 논란", LEX)[0] == ["논란"]     # '자살'의 '살'은 제외 대상이 아니다
+    assert C.find_hedges_boosters("반드시 의사와 상담해야 한다.", LEX)[1] == []
+    assert C.find_hedges_boosters("반드시 의사 처방받아야", LEX)[1] == []
+    assert C.find_hedges_boosters("위고비는 반드시 췌장염 위험을 높인다.", LEX)[1] == ["반드시"]
 
 
 # ---------------------------------------------------------------- hedge / booster (결함 4)
@@ -381,6 +458,8 @@ def test_code_document_summary():
         "claim_hedge_sentences": 1,
         "claim_booster_sentences": 0,
         "question_claim_sentences": 0,
+        "decrease_claim_sentences": 0,
+        "attributed_claim_sentences": 1,   # '~할 수 있다는 연구 결과가 나왔다'
     }
     # 묶음이 다르면 주장 문장이 없다
     other = C.code_document(DOC, "NAION", LEX)["summary"]

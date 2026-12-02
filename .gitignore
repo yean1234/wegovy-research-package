@@ -23,3 +23,5 @@ validation/index_round3.html
 scripts/round2_bodies.json
 validation/sample_round2.json
 validation/index_round2.html
+# macOS
+.DS_Store
