@@ -117,3 +117,13 @@ def test_translate_rows_uses_cache_and_records_provider():
     assert out[0]['provider'] == 'deepl' and out[0]['translated_at'] == '2026-11-24'
     ta.translate_rows([{'text_en': 'A.'}, {'text_en': 'C.'}], 'deepl', {}, cache, translator=fake, log=lambda *a: None)
     assert calls[1] == ['C.']          # only the new sentence is sent
+
+
+def test_local_provider_is_registered_without_keys_and_records_model_name():
+    assert ta.PROVIDERS['nllb'][1] == () and ta.PROVIDERS['nllb-600m'][1] == ()
+    assert ta.endpoint_of('nllb', {}) == 'facebook/nllb-200-distilled-1.3B'
+    assert ta.endpoint_of('nllb', {'NLLB_MODEL': 'x/y'}) == 'x/y'
+    assert ta.endpoint_of('deepl', {}) == ta.ENDPOINTS['deepl']
+    cache = {}
+    rows = ta.translate_rows([{'text_en': 'A.'}], 'nllb', {}, cache, translator=lambda texts, keys: ['가.'], today='2026-12-03', log=lambda *a: None)
+    assert rows[0]['text_ko'] == '가.' and rows[0]['endpoint'] == 'facebook/nllb-200-distilled-1.3B' and rows[0]['provider'] == 'nllb'

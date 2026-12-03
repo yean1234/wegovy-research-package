@@ -25,3 +25,8 @@ validation/sample_round2.json
 validation/index_round2.html
 # macOS
 .DS_Store
+# word vectors for expand_lexicon.py / counterfit_vectors.py (download, see scripts/expand_lexicon.py)
+*.vec
+*.kv
+*.kv.vectors.npy
+scripts/opendict_dump.json

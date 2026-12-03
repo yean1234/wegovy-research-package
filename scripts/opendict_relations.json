@@ -1,0 +1,198 @@
+{
+ "source": "우리말샘 열린 API (CC BY-SA 2.0 KR)",
+ "fetched": "2026-12-04",
+ "relations": {
+  "높이다": {
+   "synonyms": [],
+   "antonyms": [
+    "낮추다"
+   ],
+   "senses": 15,
+   "sense_relations": [
+    {
+     "target_code": "334036",
+     "word": "높-이다",
+     "pos": "동사",
+     "definition": "아래에서 위까지의 길이를 길게 하다. ‘높다’의 사동사.",
+     "synonyms": [],
+     "antonyms": [
+      "낮추다"
+     ]
+    },
+    {
+     "target_code": "337412",
+     "word": "높-이다",
+     "pos": "동사",
+     "definition": "아래에서부터 위까지 벌어진 사이를 크게 하다. ‘높다’의 사동사.",
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "target_code": "338201",
+     "word": "높-이다",
+     "pos": "동사",
+     "definition": "수치로 나타낼 수 있는 온도, 습도, 압력 따위를 더 높은 수준에 있게 하다. ‘높다’의 사동사.",
+     "synonyms": [],
+     "antonyms": [
+      "낮추다"
+     ]
+    },
+    {
+     "target_code": "338469",
+     "word": "높-이다",
+     "pos": "동사",
+     "definition": "품질, 수준, 능력, 가치 따위를 더 높은 수준으로 만들다. ‘높다’의 사동사.",
+     "synonyms": [],
+     "antonyms": [
+      "낮추다"
+     ]
+    },
+    {
+     "target_code": "338649",
+     "word": "높-이다",
+     "pos": "동사",
+     "definition": "값이나 비율 따위를 더 높게 하다. ‘높다’의 사동사.",
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "target_code": "338600",
+     "word": "높-이다",
+     "pos": "동사",
+     "definition": "지위나 신분 따위를 더 위에 있게 하다. ‘높다’의 사동사.",
+     "synonyms": [],
+     "antonyms": [
+      "낮추다"
+     ]
+    },
+    {
+     "target_code": "338711",
+     "word": "높-이다",
+     "pos": "동사",
+     "definition": "소리의 음계를 위쪽으로 옮기거나 진동수를 큰 상태가 되게 하다. ‘높다’의 사동사.",
+     "synonyms": [],
+     "antonyms": [
+      "낮추다"
+     ]
+    },
+    {
+     "target_code": "338701",
+     "word": "높-이다",
+     "pos": "동사",
+     "definition": "이름이나 명성 따위를 널리 알려지게 하다. ‘높다’의 사동사.",
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "target_code": "338764",
+     "word": "높-이다",
+     "pos": "동사",
+     "definition": "기세 따위를 힘차게 만들다. ‘높다’의 사동사.",
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "target_code": "338710",
+     "word": "높-이다",
+     "pos": "동사",
+     "definition": "어떤 의견을 다른 의견보다 더 강하게 내다. ‘높다’의 사동사.",
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "target_code": "338731",
+     "word": "높-이다",
+     "pos": "동사",
+     "definition": "꿈이나 이상 따위를 크고 원대하게 하다. ‘높다’의 사동사.",
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "target_code": "338751",
+     "word": "높-이다",
+     "pos": "동사",
+     "definition": "소리의 강도를 세게 하다. ‘높다’의 사동사.",
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "target_code": "338768",
+     "word": "높-이다",
+     "pos": "동사",
+     "definition": "일어날 확률을 다른 것보다 크게 하다. ‘높다’의 사동사.",
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "target_code": "1329069",
+     "word": "높-이다",
+     "pos": "동사",
+     "definition": "존경하는 마음으로 받들어 대하다.",
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "target_code": "343787",
+     "word": "높-이다",
+     "pos": "동사",
+     "definition": "높게 대우하는 말을 쓰다.",
+     "synonyms": [],
+     "antonyms": [
+      "낮추다"
+     ]
+    }
+   ]
+  },
+  "무관하다": {
+   "synonyms": [
+    "무간하다",
+    "무관계하다",
+    "무위하다"
+   ],
+   "antonyms": [],
+   "senses": 4,
+   "sense_relations": [
+    {
+     "target_code": "420841",
+     "word": "무관-하다",
+     "pos": "형용사",
+     "definition": "벼슬이 없다.",
+     "synonyms": [
+      "무위하다"
+     ],
+     "antonyms": []
+    },
+    {
+     "target_code": "568126",
+     "word": "무관-하다",
+     "pos": "형용사",
+     "definition": "지위가 없다.",
+     "synonyms": [
+      "무위하다"
+     ],
+     "antonyms": []
+    },
+    {
+     "target_code": "6321",
+     "word": "무관-하다",
+     "pos": "형용사",
+     "definition": "관계나 상관이 없다.",
+     "synonyms": [
+      "무관계하다"
+     ],
+     "antonyms": []
+    },
+    {
+     "target_code": "40730",
+     "word": "무관-하다",
+     "pos": "형용사",
+     "definition": "서로 허물없이 가깝다.",
+     "synonyms": [
+      "무간하다"
+     ],
+     "antonyms": []
+    }
+   ]
+  }
+ }
+}
