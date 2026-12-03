@@ -3,6 +3,8 @@
 Usage
   python translate_abstracts.py --provider deepl            # key: DEEPL_API_KEY in .env
   python translate_abstracts.py --provider papago           # keys: PAPAGO_CLIENT_ID / PAPAGO_CLIENT_SECRET in .env
+  python translate_abstracts.py --provider nllb             # open-source model, runs locally (no key); see LOCAL_MODELS
+  python translate_abstracts.py --provider nllb-600m        # smaller NLLB; faster, weaker on "X but not Y" scope
   python translate_abstracts.py --provider deepl --include validation/final_papers.json   # only human-confirmed papers
   python translate_abstracts.py --dry-run                   # split sentences, translate nothing
 
@@ -14,7 +16,11 @@ background / objective (README §5). Unstructured abstracts: all sentences, each
 section_category='unlabelled'; `position` lets the analysis drop the opening sentence by rule.
 
 One provider is used for the whole study and recorded on every row (provider, endpoint, date), together
-with the English and the Korean text. Results are cached by (provider, sentence text), so a second run
+with the English and the Korean text. Local open-source models (--provider nllb / nllb-600m) need
+`pip install torch transformers sentencepiece`; the model (about 5 GB for nllb, 2.5 GB for nllb-600m) is downloaded
+from the Hugging Face Hub on first use and cached. Licence: NLLB-200 is CC-BY-NC-4.0 (research use). Quality check
+(2026-12-03, 6 test sentences): nllb (1.3B) kept negation, hedges and "semaglutide, but not liraglutide" scope;
+nllb-600m reversed that scope once; Helsinki-NLP/opus-mt-tc-big-en-ko produced unusable output and is not offered. Results are cached by (provider, sentence text), so a second run
 sends only new sentences and an interrupted run can be resumed.
 
 Input   scripts/papers_v2_internal.json   (collect_papers_v2.py)
@@ -92,7 +98,47 @@ def papago(texts, keys, post=_post):
     return out
 
 
-PROVIDERS = {'deepl': (deepl, ('DEEPL_API_KEY',)), 'papago': (papago, ('PAPAGO_CLIENT_ID', 'PAPAGO_CLIENT_SECRET'))}
+LOCAL_MODELS = {'nllb': 'facebook/nllb-200-distilled-1.3B', 'nllb-600m': 'facebook/nllb-200-distilled-600M'}
+_LOCAL = {}
+
+
+def _load_local(model_name):
+    if model_name not in _LOCAL:
+        import torch  # noqa: F401  (import error -> clear message below)
+        from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+        tok = AutoTokenizer.from_pretrained(model_name, src_lang='eng_Latn')
+        mdl = AutoModelForSeq2SeqLM.from_pretrained(model_name).eval()
+        _LOCAL[model_name] = (tok, mdl)
+    return _LOCAL[model_name]
+
+
+def local_nllb(texts, keys, model_name=None, num_beams=4, max_new_tokens=256):
+    """EN -> KO with an NLLB-200 checkpoint on the local machine (CPU is fine: ~4 s per sentence for 1.3B)."""
+    model_name = model_name or keys.get('NLLB_MODEL') or LOCAL_MODELS['nllb']
+    try:
+        tok, mdl = _load_local(model_name)
+    except ImportError as e:
+        raise SystemExit(f'local provider needs torch + transformers + sentencepiece ({e}). pip install torch transformers sentencepiece') from e
+    import torch
+    enc = tok(texts, return_tensors='pt', padding=True, truncation=True, max_length=512)
+    with torch.no_grad():
+        out = mdl.generate(**enc, num_beams=num_beams, max_new_tokens=max_new_tokens, forced_bos_token_id=tok.convert_tokens_to_ids('kor_Hang'))
+    return tok.batch_decode(out, skip_special_tokens=True)
+
+
+def _local(name):
+    return lambda texts, keys: local_nllb(texts, keys, model_name=keys.get('NLLB_MODEL') or LOCAL_MODELS[name])
+
+
+PROVIDERS = {'deepl': (deepl, ('DEEPL_API_KEY',)), 'papago': (papago, ('PAPAGO_CLIENT_ID', 'PAPAGO_CLIENT_SECRET')),
+             'nllb': (_local('nllb'), ()), 'nllb-600m': (_local('nllb-600m'), ())}
+
+
+def endpoint_of(provider, keys):
+    """What is recorded on each row: the API endpoint, or for a local model its Hub name."""
+    if provider in LOCAL_MODELS:
+        return keys.get('NLLB_MODEL') or LOCAL_MODELS[provider]
+    return keys.get(provider.upper() + '_ENDPOINT') or ENDPOINTS[provider]
 
 
 def translate_rows(rows, provider, keys, cache, translator=None, batch=20, today=None, log=print):
@@ -115,7 +161,7 @@ def translate_rows(rows, provider, keys, cache, translator=None, batch=20, today
                     raise
                 time.sleep(2 ** attempt * 2)
         for t, ko in zip(chunk, result):
-            cache[key(t)] = {'text_ko': ko, 'provider': provider, 'endpoint': keys.get(provider.upper() + '_ENDPOINT') or ENDPOINTS[provider], 'translated_at': today}
+            cache[key(t)] = {'text_ko': ko, 'provider': provider, 'endpoint': endpoint_of(provider, keys), 'translated_at': today}
         log(f'translated {min(i + batch, len(todo))}/{len(todo)}')
     for r in rows:
         r.update(cache[key(r['text_en'])])
@@ -151,7 +197,7 @@ def main(argv=None):
         sys.exit(f'{", ".join(missing)} not found in .env (see .env.example).')
     out = ROOT / 'abstract_translations.json'
     old = json.loads(out.read_text(encoding='utf-8')) if out.exists() else {'cache': {}}
-    rows = translate_rows(rows, a.provider, keys, old['cache'])
+    rows = translate_rows(rows, a.provider, keys, old['cache'], batch=8 if a.provider in LOCAL_MODELS else 20)
     out.write_text(json.dumps({'provider': a.provider, 'rows': rows, 'cache': old['cache']}, ensure_ascii=False, indent=1), encoding='utf-8')
     print('wrote', out.name, len(rows), 'sentences')
     return rows

@@ -1,0 +1,283 @@
+﻿table,lemma,assigned,status,nearest_seed,nearest_seed_sim,margin,axis,sim_direct,sim_possible,sim_association,sim_none,n_sent,n_claim,n_with_drug,p_given_drug,pmi_claim,forms,in_lexicon,rejected_before,example
+strength,경향,association,already_in_lexicon,경향(association),1.0,0.103,0.047,0.428,0.387,0.531,0.209,0,0,0,0.0,,경향을 경향과 경향 경향이 경향은 경향이다,association,,
+strength,상관관계,association,already_in_lexicon,상관관계(association),1.0,0.302,0.032,0.366,0.338,0.668,0.325,0,0,0,0.0,,상관관계에 상관관계를 상관관계는 상관관계 상관관계가,association,,
+strength,연관,association,already_in_lexicon,연관(association),0.985,0.325,0.025,0.46,0.439,0.855,0.529,23,9,13,0.0256,2.37,연관이 연관된 연관되어 연관돼 연관되고 연관되는,association,,"FDA ""위고비, 자살 충동 연관성 없다""...경고 문구 삭제 지시"
+strength,연결,association,seed,연결(association),0.983,0.243,0.115,0.378,0.276,0.621,0.326,0,0,0,0.0,,연결하여 연결하는 연결할 연결된 연결하고 연결되어,,,
+strength,관계,association,seed,관계(association),0.981,0.295,0.02,0.342,0.324,0.757,0.462,11,1,3,0.0059,0.26,관계가 관계에 관계는 관계를 관계와 관계의,,,[메디칼타임즈] 오젬픽‧위고비 자살충동 논란...유럽의약품청 인과관계 없음 결론
+strength,관련,association,seed,관련(association),0.972,0.262,-0.022,0.404,0.423,0.79,0.529,12,4,7,0.0138,2.13,관련된 관련한 관련하여 관련해서 관련해 관련이,,,"美 연구진 “오젬픽ᆞ위고비 등 비만약, 자살 충동과 관련 없다”"
+strength,상관성,association,already_in_lexicon,상관관계(association),0.711,0.22,-0.008,0.379,0.386,0.606,0.283,6,1,5,0.0099,1.13,상관성을 상관성이,association,,[약업신문]‘위고비’ ‘오젬픽’ 희귀 시력장애 NAION 상관성?
+strength,연관성,association,already_in_lexicon,연관(association),0.704,0.301,-0.074,0.353,0.418,0.719,0.411,19,9,13,0.0256,2.64,연관성이 연관성을 연관성에 연관성은,association,,"FDA ""위고비, 자살 충동 연관성 없다""...경고 문구 삭제 지시"
+strength,밀접,association,C_embedding_only,연관(association),0.676,0.328,0.014,0.263,0.251,0.655,0.326,0,0,0,0.0,,밀접하게 밀접한,,,
+strength,추세,association,C_embedding_only,경향(association),0.675,0.019,0.022,0.407,0.387,0.426,0.227,0,0,0,0.0,,추세와 추세를 추세이다 추세라고 추세가 추세,,,
+strength,관련성,association,already_in_lexicon,연관(association),0.664,0.244,-0.101,0.363,0.452,0.696,0.345,1,1,1,0.002,3.72,관련성이 관련성에 관련성을,association,,'오젬픽' 희귀 안구질환 NAION 관련성 지적 - 메디파나뉴스
+strength,밀접히,association,C_embedding_only,연관(association),0.651,0.288,-0.019,0.206,0.223,0.575,0.287,0,0,0,0.0,,밀접히,,,
+strength,관계일,association,seed,관계(association),0.619,0.141,-0.088,0.211,0.288,0.458,0.317,0,0,0,0.0,,관계일,,,
+strength,문제,association,A_embedding+claim_sentence,관련(association),0.607,0.207,-0.01,0.292,0.301,0.588,0.381,7,2,4,0.0079,1.91,문제와 문제와도,,,"세마글루타이드, 자살 충동 등 정신과적 문제 다시금 불거지나 - 메디칼업저버"
+strength,연관관계,association,already_in_lexicon,상관관계(association),0.606,0.237,-0.072,0.321,0.385,0.622,0.334,0,0,0,0.0,,연관관계가 연관관계를,association,,
+strength,소원,association,C_embedding_only,관계(association),0.603,0.129,-0.054,0.241,0.289,0.471,0.342,0,0,0,0.0,,소원한,,,
+strength,유의성,association,C_embedding_only,상관관계(association),0.597,0.028,0.037,0.379,0.346,0.407,0.215,0,0,0,0.0,,유의성 유의성을,,,
+strength,동지적,association,C_embedding_only,관계(association),0.594,0.109,-0.101,0.096,0.184,0.419,0.31,0,0,0,0.0,,동지적,,,
+strength,불가분,association,C_embedding_only,관계(association),0.587,0.153,-0.071,0.128,0.191,0.485,0.333,0,0,0,0.0,,불가분의,,,
+strength,관련짓,association,seed,연관(association),0.586,0.272,0.023,0.282,0.261,0.575,0.303,0,0,0,0.0,,관련지어,,,
+strength,인과관계,association,A_embedding+claim_sentence,상관관계(association),0.585,0.134,-0.008,0.31,0.318,0.516,0.381,10,1,3,0.0059,0.4,인과관계가 인과관계와 인과관계는,,,[메디칼타임즈] 오젬픽‧위고비 자살충동 논란...유럽의약품청 인과관계 없음 결론
+strength,사안,association,C_embedding_only,관련(association),0.584,0.102,-0.143,0.144,0.27,0.487,0.386,0,0,0,0.0,,사안과,,,
+strength,더불,association,C_embedding_only,관련(association),0.571,0.107,0.036,0.215,0.183,0.443,0.336,0,0,0,0.0,,더불어,,,
+strength,연계,association,rejected_in_v2,관련(association),0.557,0.226,0.003,0.234,0.232,0.544,0.318,0,0,0,0.0,,연계된,,'병원과 연계'처럼 관계 표현이 아닌 쓰임이 많다,
+strength,결부,association,C_embedding_only,연관(association),0.55,0.196,0.037,0.276,0.243,0.538,0.342,0,0,0,0.0,,결부된,,,
+strength,유의적,association,C_embedding_only,상관관계(association),0.548,0.107,0.037,0.312,0.28,0.419,0.294,0,0,0,0.0,,유의적인,,,
+strength,영향관계,association,seed,상관관계(association),0.546,0.147,0.029,0.306,0.281,0.453,0.128,0,0,0,0.0,,영향관계를,,,
+strength,조절효과,association,C_embedding_only,상관관계(association),0.546,0.1,0.059,0.336,0.285,0.437,0.214,0,0,0,0.0,,조절효과를 조절효과,,,
+strength,성향,association,C_embedding_only,경향(association),0.544,0.057,-0.008,0.312,0.319,0.376,0.24,0,0,0,0.0,,성향이 성향을,,,
+strength,상관계수,association,C_embedding_only,상관관계(association),0.54,0.178,0.01,0.196,0.187,0.373,0.171,0,0,0,0.0,,상관계수,,,
+strength,유의,association,C_embedding_only,상관관계(association),0.538,0.095,0.042,0.278,0.242,0.373,0.257,0,0,0,0.0,,유의한,,,
+strength,매개효과,association,C_embedding_only,상관관계(association),0.509,0.127,-0.004,0.234,0.238,0.365,0.132,0,0,0,0.0,,매개효과,,,
+strength,상관분석,association,C_embedding_only,상관관계(association),0.509,0.142,0.088,0.24,0.163,0.382,0.192,0,0,0,0.0,,상관분석,,,
+strength,결정요인,association,C_embedding_only,상관관계(association),0.504,0.082,0.138,0.362,0.241,0.444,0.235,0,0,0,0.0,,결정요인과,,,
+strength,상호관계,association,C_embedding_only,상관관계(association),0.488,0.223,0.07,0.267,0.205,0.489,0.207,0,0,0,0.0,,상호관계에,,,
+strength,복고적,association,C_embedding_only,경향(association),0.47,0.039,0.037,0.112,0.08,0.151,0.095,0,0,0,0.0,,복고적,,,
+strength,영향,direct,seed,영향(direct),0.993,0.071,0.115,0.575,0.474,0.505,0.298,1,0,0,0.0,,영향과 영향을 영향이 영향도 영향에 영향은,,,"""살 빼려다 성장·임신에 영향""...식약처, 비만약 안전사용 경고 - 머니투데이"
+strength,원인,direct,seed,원인(direct),0.993,0.126,0.144,0.634,0.508,0.453,0.22,0,0,0,0.0,,원인이 원인은 원인으로 원인이라고 원인을 원인인,,,
+strength,초래,direct,seed,초래(direct),0.993,0.352,0.402,0.84,0.488,0.391,0.2,0,0,0,0.0,,초래할 초래하며 초래하고 초래해 초래하는 초래하게,,,
+strength,늘리,direct,seed,늘리(direct),0.989,0.289,0.33,0.613,0.323,0.256,0.226,6,6,6,0.0118,3.72,늘리고 늘리는 늘리려고 늘릴 늘리며 늘리게,,,"[위고비 쇼크] 세마글루타이드, 자살 충동 부작용 늘렸다 - 조선비즈"
+strength,일으키,direct,seed,일으키(direct),0.988,0.344,0.391,0.772,0.428,0.344,0.207,2,1,2,0.0039,2.72,일으키는 일으키고 일으킬 일으키게 일으켜 일으켰다,,,"위고비 부작용 우려한 식약처 ′′두통, 변비, 급성췌장염 일으킬 수 있다′′"
+strength,야기,direct,seed,야기(direct),0.982,0.291,0.332,0.854,0.563,0.455,0.186,0,0,0,0.0,,야기하는 야기시키고 야기하게 야기할 야기하고 야기시킬,,,
+strength,유발,direct,seed,유발(direct),0.97,0.374,0.426,0.852,0.478,0.423,0.184,20,2,14,0.0276,0.4,유발할 유발하는 유발한다 유발시킬 유발시키고 유발하고,,,"비만약 위고비가 자살충동 유발?...""인과성 못찾아"" 결론 :: 공감언론 뉴시스 ::"
+strength,증가,direct,B_embedding+corpus,증가시키(direct),0.968,0.393,0.47,0.784,0.372,0.392,0.181,6,0,2,0.0039,,증가시키며 증가시키고 증가시키는 증가시키거나 증가시키면 증가시키는데,,,"GLP-1 약물, 희귀 실명 질환 증가 위험 우려 - 약사공론"
+strength,높이,direct,seed,높이(direct),0.941,0.238,0.271,0.584,0.346,0.305,0.194,22,1,13,0.0256,-0.74,높이는 높이고 높이를 높이로 높이기 높이며,,,[메디칼타임즈] 세마글루타이드 자살 위험 높인다? 오히려 더 낮아
+strength,감소,direct,B_embedding+corpus,증가시키(direct),0.826,0.405,0.473,0.742,0.326,0.337,0.104,6,0,2,0.0039,,감소시키는 감소시키거나 감소시키고 감소시키는데 감소시키며 감소시킨다,,,"“비만약 부작용, 시간 지나면 대부분 감소... 무작정 치료 포기 말아야” - 헬스조선"
+strength,줄이,direct,B_embedding+corpus,늘리(direct),0.81,0.337,0.383,0.67,0.334,0.286,0.194,8,0,4,0.0079,,줄이고 줄이는 줄였고 줄이겠다는 줄임으로써,,,"위고비·마운자로, 암 줄이는 열쇠 될까? “10년 장기추적 해보자” - 코메디닷컴"
+strength,미치,direct,C_embedding_only,영향(direct),0.774,0.055,0.062,0.571,0.516,0.441,0.291,0,0,0,0.0,,미치는 미치면서 미쳤던 미쳤다는 미쳤지만 미칠,,,
+strength,증대,direct,C_embedding_only,증가시키(direct),0.736,0.334,0.4,0.718,0.367,0.384,0.106,0,0,0,0.0,,증대시킬 증대시킨다 증대시키는 증대시키고,,,
+strength,늘이,direct,C_embedding_only,늘리(direct),0.695,0.239,0.273,0.417,0.178,0.117,0.053,0,0,0,0.0,,늘이고,,,
+strength,가중,direct,C_embedding_only,초래(direct),0.687,0.106,0.121,0.679,0.573,0.324,0.193,0,0,0,0.0,,가중시키는 가중될 가중시킬,,,
+strength,끼치,direct,C_embedding_only,영향(direct),0.687,0.11,0.126,0.573,0.463,0.413,0.248,0,0,0,0.0,,끼치는 끼친 끼쳤다는 끼쳤던 끼칠,,,
+strength,악영향,direct,C_embedding_only,영향(direct),0.67,0.123,0.141,0.556,0.432,0.368,0.265,0,0,0,0.0,,악영향을 악영향,,,
+strength,조장,direct,C_embedding_only,유발(direct),0.659,0.236,0.268,0.686,0.45,0.322,0.158,0,0,0,0.0,,조장할 조장하여,,,
+strength,저하,direct,B_embedding+corpus,증가시키(direct),0.656,0.375,0.428,0.716,0.341,0.338,0.169,2,0,2,0.0039,,저하시키고 저하시키는 저하시킨다,,,"세마글루타이드, 인지 저하 위험 낮추고 니코틴 갈망 줄이는 효과 - 메디컬투데이"
+strength,부추기,direct,already_in_lexicon,유발(direct),0.654,0.087,0.1,0.679,0.592,0.337,0.186,2,0,0,0.0,,부추길 부추긴다는,direct,,"비만치료제, 자살 충동 부추긴다는데...혼재 연구 잇따라"
+strength,발생,direct,rejected_in_v2,초래(direct),0.635,0.26,0.296,0.562,0.302,0.23,0.08,11,1,8,0.0158,0.26,발생케,,ambiguous_weak 삭제 — 과거형 사건 보고('췌장염이 발생했다')는 주장이 아니다; 서술어 형태만 direct 규칙에 남겼다,‘급성 췌장염’ 사망 사례 발생한 위고비... “국내 오남용 수준도 심각” - 헬스조선
+strength,원인들,direct,seed,원인(direct),0.633,0.012,0.05,0.342,0.298,0.33,0.06,0,0,0,0.0,,원인들,,,
+strength,야기하,direct,seed,야기(direct),0.62,0.314,0.387,0.614,0.274,0.3,0.126,0,0,0,0.0,,야기하며,,,
+strength,상승,direct,B_embedding+corpus,증가시키(direct),0.603,0.297,0.343,0.529,0.228,0.232,0.11,2,0,0,0.0,,상승시키고,,,"미국 뉴욕증시, 고용 둔화에 금리 하락 나스닥-S&P 최고치 랠리 다우-반도체도 동반 상승"
+strength,경감,direct,C_embedding_only,유발(direct),0.601,0.265,0.302,0.626,0.361,0.3,0.061,0,0,0,0.0,,경감시키는,,,
+strength,발병,direct,B_embedding+corpus,원인(direct),0.585,0.062,0.071,0.403,0.341,0.324,0.162,4,0,4,0.0079,,발병의,,,"'꿈의 비만약' 위고비·오젬픽, 실명 질환 발병 위험 높인다 - 헬스조선"
+strength,원인중,direct,seed,원인(direct),0.581,0.024,0.028,0.349,0.325,0.256,0.107,0,0,0,0.0,,원인중,,,
+strength,탈모,direct,A_embedding+claim_sentence,원인(direct),0.58,0.082,0.121,0.352,0.246,0.269,0.212,6,1,2,0.0039,1.13,탈모의,,,"꿈의 비만 치료제 '위고비' 출시...탈모, 급성췌장염 등 부작용도"
+strength,낮추,direct,A_embedding+claim_sentence,높이(direct),0.578,0.214,0.244,0.439,0.225,0.183,0.178,5,1,2,0.0039,1.4,낮추고,,,"위고비 등 살빼는약, 청소년 자살 위험 확 낮춘다? - 코메디닷컴"
+strength,높혀,direct,C_embedding_only,높이(direct),0.577,0.157,0.179,0.389,0.232,0.21,0.158,0,0,0,0.0,,높혀,,,
+strength,경향성,direct,already_in_lexicon,경향(association),0.573,0.002,0.017,0.411,0.396,0.409,0.197,0,0,0,0.0,,경향성이 경향성을,association,,
+strength,위축,direct,C_embedding_only,우려(possible),0.565,0.111,0.126,0.639,0.528,0.347,0.186,0,0,0,0.0,,위축시키는 위축시킬,,,
+strength,심화,direct,C_embedding_only,초래(direct),0.555,0.257,0.293,0.654,0.397,0.397,0.137,0,0,0,0.0,,심화시키는,,,
+strength,영향들,direct,seed,영향(direct),0.552,0.065,0.111,0.377,0.28,0.312,0.112,0,0,0,0.0,,영향들을,,,
+strength,함축,direct,C_embedding_only,시사(possible),0.519,0.013,0.015,0.399,0.386,0.373,0.191,0,0,0,0.0,,함축한다,,,
+strength,보수화,direct,C_embedding_only,경향(association),0.507,0.045,0.051,0.287,0.242,0.232,0.126,0,0,0,0.0,,보수화,,,
+strength,양상,direct,C_embedding_only,경향(association),0.478,0.014,0.079,0.404,0.335,0.39,0.156,0,0,0,0.0,,양상을,,,
+strength,상관없,none,already_in_lexicon,상관없(none),0.996,0.515,0.027,0.223,0.199,0.358,0.873,0,0,0,0.0,,상관없어요 상관없습니다 상관없고 상관없다 상관없지만 상관없다고,none,,
+strength,무관,none,already_in_lexicon,무관(none),0.904,0.227,-0.057,0.31,0.36,0.616,0.843,6,3,5,0.0099,2.72,무관합니다 무관한 무관하다는 무관하며 무관할 무관하고,none,,"FDA “위고비 등 비만 치료제, 자살충동과 무관”"
+strength,무관하,none,already_in_lexicon,무관(none),0.867,0.18,-0.07,0.313,0.374,0.631,0.81,1,0,0,0.0,,무관하게 무관하다 무관하다고 무관하지만 무관치 무관하지,none,,[약업신문]“GLP-1 수용체 작용제 자살충동ᆞ행동 무관하다”
+strength,상관,none,A_embedding+claim_sentence,상관없(none),0.696,0.271,0.006,0.227,0.221,0.449,0.72,6,1,5,0.0099,1.13,상관이 상관 상관은,,,[약업신문]‘위고비’ ‘오젬픽’ 희귀 시력장애 NAION 상관성?
+strength,관계없,none,already_in_lexicon,무관(none),0.638,0.166,0.009,0.242,0.234,0.518,0.684,3,1,1,0.002,2.13,관계없다 관계없는,none,,[메디칼타임즈] 오젬픽‧위고비 자살충동 논란...유럽의약품청 인과관계 없음 결론
+strength,상관없이,none,already_in_lexicon,상관없(none),0.632,0.26,0.094,0.222,0.14,0.405,0.665,0,0,0,0.0,,상관없이,none,,
+strength,괜찮,none,A_embedding+claim_sentence,상관없(none),0.62,0.318,0.038,0.173,0.14,0.131,0.491,4,1,4,0.0079,1.72,괜찮으니 괜찮겠지만,,,'위고비' 자살 충동 부작용...'삭센다'는 괜찮을까? - 약사공론
+strength,다르,none,B_embedding+corpus,무관(none),0.618,0.191,-0.026,0.218,0.241,0.472,0.663,5,0,5,0.0099,,다르지 다를게 다를바 다릅니다 다를바가,,,국산 비만신약 ‘에페’ 허가...위고비·마운자로와 뭐가 다를까
+strength,무방하,none,C_embedding_only,상관없(none),0.6,0.315,0.083,0.229,0.155,0.198,0.544,0,0,0,0.0,,무방하지만 무방합니다,,,
+strength,정치,none,C_embedding_only,무관(none),0.572,0.186,-0.072,0.079,0.142,0.363,0.55,0,0,0,0.0,,정치와는,,,
+strength,달리,none,C_embedding_only,무관(none),0.549,0.078,0.051,0.197,0.152,0.403,0.481,0,0,0,0.0,,달리,,,
+strength,비슷,none,C_embedding_only,상관없(none),0.545,0.093,0.026,0.231,0.208,0.488,0.581,0,0,0,0.0,,비슷하다면 비슷합니다,,,
+strength,별개,none,C_embedding_only,무관(none),0.541,0.098,-0.044,0.191,0.23,0.435,0.533,0,0,0,0.0,,별개로,,,
+strength,관계없이,none,already_in_lexicon,상관없(none),0.538,0.188,0.082,0.234,0.162,0.417,0.605,0,0,0,0.0,,관계없이,none,,
+strength,사건,none,B_embedding+corpus,무관(none),0.532,0.098,-0.174,0.074,0.226,0.392,0.49,4,0,1,0.002,,사건과는,,,첫 GMP 인증 취소‧리베이트‧구조조정까지···2023년 제약업계 사건사고 - 메디컬투데이
+strength,하등,none,C_embedding_only,무관(none),0.529,0.121,-0.061,0.265,0.319,0.439,0.56,0,0,0,0.0,,하등 하등의,,,
+strength,선택,none,B_embedding+corpus,상관없(none),0.515,0.193,0.086,0.229,0.154,0.192,0.423,5,0,3,0.0059,,선택해도,,,"위고비 처방, 내과 전문의가 있는 병원 선택이 핵심... 부작용 관리와 맞춤형 치료 중요"
+strength,의사,none,A_embedding+claim_sentence,무관(none),0.513,0.226,-0.035,0.107,0.138,0.291,0.517,13,1,8,0.0158,0.02,의사와는,,,"'기적의 비만약' 위고비 곧 출시···""급성췌장염 부작용, 의사 처방 필요해"" - 뉴스웨이"
+strength,입장,none,A_embedding+claim_sentence,무관(none),0.513,0.086,-0.152,0.128,0.261,0.351,0.437,2,1,1,0.002,2.72,입장과는,,,"FDA, 다이어트약 '위고비' 자살충동과 연관성 적다는 입장 밝혀 - 키즈맘"
+strength,별반,none,C_embedding_only,무관(none),0.498,0.141,-0.098,0.143,0.23,0.348,0.489,0,0,0,0.0,,별반,,,
+strength,승패,none,C_embedding_only,무관(none),0.476,0.135,-0.028,0.154,0.179,0.361,0.496,0,0,0,0.0,,승패와,,,
+strength,선거,none,C_embedding_only,무관(none),0.474,0.152,-0.105,0.095,0.187,0.33,0.481,0,0,0,0.0,,선거와는,,,
+strength,전혀,none,C_embedding_only,무관(none),0.472,0.145,-0.112,0.228,0.326,0.349,0.493,0,0,0,0.0,,전혀,,,
+strength,여부,none,B_embedding+corpus,무관(none),0.468,0.136,-0.165,0.102,0.247,0.348,0.484,1,0,1,0.002,,여부와는,,,"국감 달군 ‘위고비’ 불법유통·오남용...""비대면 처방 여부 검토"" - ZDNet korea"
+strength,의지,none,C_embedding_only,무관(none),0.461,0.223,-0.026,0.105,0.128,0.261,0.484,0,0,0,0.0,,의지와는,,,
+strength,가능성,possible,already_in_lexicon,가능성(possible),1.0,0.314,-0.357,0.417,0.73,0.328,0.189,5,2,5,0.0099,2.4,가능성 가능성을 가능성이 가능성은 가능성도 가능성에,"possible,hedges",,"[영상] 비만치료제 '위고비', 자살충동 가능성 높아...10월 韓 출시"
+strength,의혹,possible,already_in_lexicon,의혹(possible),1.0,0.342,-0.426,0.297,0.671,0.329,0.22,1,0,0,0.0,,의혹이 의혹을 의혹과 의혹도 의혹은 의혹,possible,,비만치료제 복용으로 ‘실명’ 의혹 제기... 글로벌 제약사 상대로 소송 확산 - 매일일보
+strength,우려,possible,already_in_lexicon,우려(possible),0.981,0.196,-0.224,0.585,0.781,0.35,0.237,56,7,42,0.0828,0.72,우려가 우려도 우려하고 우려하는 우려 우려된다,possible,,‘위고비’ 자살 충동 부작용 우려에 노보노디스크 “명확한 증거 없다”
+strength,추정,possible,already_in_lexicon,추정(possible),0.977,0.17,-0.194,0.421,0.591,0.326,0.195,0,0,0,0.0,,추정된다 추정하고 추정되고 추정한다 추정했다 추정할,hedges,,
+strength,의심,possible,already_in_lexicon,의심(possible),0.965,0.301,-0.343,0.438,0.739,0.352,0.276,1,0,0,0.0,,의심을 의심할 의심 의심이 의심하고 의심해,possible,,비만치료제 맞고 시작된 구토와 소화불량... “계속되면 ‘위마비’ 의심” - 하이닥
+strength,시사,possible,seed,시사(possible),0.944,0.203,-0.232,0.502,0.706,0.438,0.196,0,0,0,0.0,,시사하고 시사해 시사한 시사하는 시사했다 시사했습니다,,,
+strength,의혹들,possible,already_in_lexicon,의혹(possible),0.738,0.186,-0.317,0.253,0.531,0.345,0.171,0,0,0,0.0,,의혹들이 의혹들을,possible,,
+strength,추측,possible,C_embedding_only,추정(possible),0.706,0.152,-0.173,0.322,0.474,0.273,0.184,0,0,0,0.0,,추측된다 추측하고,,,
+strength,암시,possible,C_embedding_only,시사(possible),0.705,0.123,-0.141,0.467,0.59,0.428,0.189,0,0,0,0.0,,암시했다 암시하고 암시한다 암시하는,,,
+strength,밝히,possible,A_embedding+claim_sentence,시사(possible),0.68,0.197,-0.225,0.37,0.568,0.364,0.24,3,1,3,0.0059,2.13,밝혔다는 밝혀둔다 밝힌,,,"FDA, 다이어트약 '위고비' 자살충동과 연관성 적다는 입장 밝혀 - 키즈맘"
+strength,추산,possible,C_embedding_only,추정(possible),0.649,0.089,-0.101,0.344,0.433,0.187,0.078,0,0,0,0.0,,추산했다 추산하고,,,
+strength,내비치,possible,C_embedding_only,시사(possible),0.632,0.242,-0.276,0.357,0.599,0.275,0.223,0,0,0,0.0,,내비쳤습니다 내비친,,,
+strength,우려감,possible,already_in_lexicon,우려(possible),0.628,0.182,-0.207,0.367,0.549,0.263,0.195,0,0,0,0.0,,우려감이,possible,,
+strength,판단,possible,B_embedding+corpus,추정(possible),0.613,0.104,-0.119,0.313,0.418,0.258,0.2,3,0,1,0.002,,판단된다,,,"GLP-1 췌장염, ‘7건’만으로 위험 판단할 수 있을까 - 바이오타임즈"
+strength,뒷거래,possible,B_embedding+corpus,의혹(possible),0.613,0.106,-0.21,0.183,0.367,0.261,0.12,1,0,0,0.0,,뒷거래,,,주사형 비만치료제의 은밀한 온라인 뒷거래 - 메디컬투데이
+strength,특혜채용,possible,C_embedding_only,의혹(possible),0.6,0.202,-0.231,0.178,0.381,0.165,0.115,0,0,0,0.0,,특혜채용,,,
+strength,확률,possible,B_embedding+corpus,가능성(possible),0.599,0.151,-0.173,0.29,0.442,0.171,0.174,1,0,0,0.0,,확률이 확률도 확률은,,,"[상보]미국 뉴욕증시, 9월 금리인하 확률 80% 육박 기술주 급등 나스닥-S&P 이틀 연속 최고치"
+strength,위험성,possible,A_embedding+claim_sentence,가능성(possible),0.594,0.086,-0.098,0.482,0.569,0.277,0.125,6,1,5,0.0099,1.13,위험성도 위험성을,,,"세마글루타이드 기반 비만 치료제, 자살 사고 위험성과 관련 있다? 논란 분분 - 메디컬투데이"
+strength,방증,possible,C_embedding_only,시사(possible),0.589,0.093,-0.106,0.449,0.542,0.331,0.188,0,0,0,0.0,,방증하는 방증한다,,,
+strength,국정개입,possible,C_embedding_only,의혹(possible),0.583,0.159,-0.215,0.24,0.428,0.27,0.194,0,0,0,0.0,,국정개입,,,
+strength,여지,possible,already_in_lexicon,가능성(possible),0.575,0.214,-0.244,0.339,0.553,0.246,0.23,0,0,0,0.0,,여지가 여지는,hedges,,
+strength,개연성,possible,already_in_lexicon,가능성(possible),0.57,0.284,-0.323,0.319,0.603,0.305,0.249,0,0,0,0.0,,개연성도 개연성이,possible,,
+strength,특혜의혹,possible,already_in_lexicon,의혹(possible),0.569,0.107,-0.217,0.118,0.309,0.176,0.201,0,0,0,0.0,,특혜의혹,possible,,
+strength,논문표절,possible,C_embedding_only,의혹(possible),0.562,0.138,-0.254,0.122,0.345,0.198,0.207,0,0,0,0.0,,논문표절,,,
+strength,염려,possible,C_embedding_only,우려(possible),0.556,0.182,-0.208,0.287,0.469,0.164,0.13,0,0,0,0.0,,염려가,,,
+strength,희박하,possible,C_embedding_only,가능성(possible),0.553,0.223,-0.255,0.349,0.572,0.273,0.211,0,0,0,0.0,,희박하다고,,,
+strength,혐의,possible,B_embedding+corpus,의혹(possible),0.551,0.184,-0.277,0.142,0.385,0.201,0.151,1,0,1,0.002,,혐의에,,,"[약업신문]대한약사회 위고비 택배 판매한 약국, 약사법 위반 혐의 고발"
+strength,불거지,possible,A_embedding+claim_sentence,우려(possible),0.543,0.172,-0.196,0.399,0.571,0.31,0.215,2,1,2,0.0039,2.72,불거지고 불거질,,,"세마글루타이드, 자살 충동 등 정신과적 문제 다시금 불거지나 - 메디칼업저버"
+strength,소문들,possible,C_embedding_only,의혹(possible),0.54,0.101,-0.269,0.184,0.421,0.32,0.218,0,0,0,0.0,,소문들이,,,
+strength,전관예우,possible,C_embedding_only,의혹(possible),0.537,0.154,-0.175,0.152,0.306,0.146,0.152,0,0,0,0.0,,전관예우,,,
+strength,연루,possible,C_embedding_only,의혹(possible),0.536,0.14,-0.282,0.201,0.449,0.309,0.181,0,0,0,0.0,,연루,,,
+strength,금품수수,possible,C_embedding_only,의혹(possible),0.536,0.126,-0.238,0.154,0.363,0.237,0.228,0,0,0,0.0,,금품수수,,,
+strength,외압,possible,C_embedding_only,의혹(possible),0.534,0.161,-0.217,0.208,0.398,0.237,0.209,0,0,0,0.0,,외압,,,
+strength,희박,possible,C_embedding_only,가능성(possible),0.534,0.229,-0.26,0.333,0.562,0.3,0.179,0,0,0,0.0,,희박하다는,,,
+strength,부정입학,possible,C_embedding_only,의혹(possible),0.532,0.123,-0.161,0.212,0.353,0.231,0.222,0,0,0,0.0,,부정입학,,,
+strength,조작,possible,C_embedding_only,의혹(possible),0.53,0.117,-0.133,0.384,0.5,0.237,0.168,0,0,0,0.0,,조작했다는,,,
+strength,확인,possible,A_embedding+claim_sentence,시사(possible),0.53,0.128,-0.146,0.286,0.414,0.223,0.116,9,1,4,0.0079,0.55,확인시켜,,,"2형 당뇨병 치료제 세마글루타이드, 자살 사고 부작용 없는 것으로 확인 - 메디컬투데이"
+strength,주가조작,possible,C_embedding_only,의혹(possible),0.53,0.114,-0.212,0.134,0.32,0.207,0.164,0,0,0,0.0,,주가조작,,,
+strength,점치,possible,C_embedding_only,가능성(possible),0.53,0.204,-0.233,0.352,0.557,0.232,0.128,0,0,0,0.0,,점쳐지고,,,
+strength,논란,possible,already_in_lexicon,의혹(possible),0.529,0.137,-0.156,0.287,0.424,0.262,0.209,32,7,18,0.0355,1.53,논란도,hedges,,[메디칼타임즈] 또 터진 GLP-1 자살 논란...세마글루타이드만 덜미
+strength,현실화,possible,B_embedding+corpus,가능성(possible),0.529,0.208,-0.237,0.283,0.491,0.18,0.124,8,0,7,0.0138,,현실화될,,,위고비 오남용 현실화에...비만학회 “단속·모니터링 강화” 주문:후생신보
+strength,의구심,possible,C_embedding_only,의심(possible),0.528,0.204,-0.232,0.306,0.509,0.208,0.112,0,0,0,0.0,,의구심을,,,
+strength,모색,possible,C_embedding_only,시사(possible),0.528,0.088,-0.1,0.397,0.485,0.335,0.114,0,0,0,0.0,,모색할,,,
+strength,의심받,possible,already_in_lexicon,의심(possible),0.524,0.156,-0.178,0.366,0.521,0.283,0.252,0,0,0,0.0,,의심받을,possible,,
+strength,제기,possible,B_embedding+corpus,우려(possible),0.523,0.248,-0.283,0.404,0.652,0.331,0.184,9,0,6,0.0118,,제기되고 제기될 제기됐지만,,,"당뇨병 치료제 오젬픽, 시신경 손상 연관성 제기 - 하이뉴스"
+strength,휘말리,possible,C_embedding_only,우려(possible),0.522,0.152,-0.173,0.377,0.529,0.273,0.232,0,0,0,0.0,,휘말릴,,,
+strength,위험,possible,rejected_in_v2,가능성(possible),0.516,0.075,-0.085,0.385,0.459,0.243,0.129,106,11,67,0.1321,0.45,위험이,,ambiguous_weak 삭제 — 관계를 말하는 표현이 아니다 ('위고비 부작용 사례가 보고됐다'가 주장이 됐다),"세마글루타이드 '위마비' 위험, DPP-4 억제제와 차이 없다? - 메디칼업저버"
+strength,촉구,possible,C_embedding_only,시사(possible),0.516,0.079,-0.091,0.355,0.435,0.178,0.072,0,0,0,0.0,,촉구했다고,,,
+strength,둔화,possible,B_embedding+corpus,우려(possible),0.511,0.107,-0.122,0.425,0.532,0.319,0.241,2,0,0,0.0,,둔화될,,,"미국 뉴욕증시, 고용 둔화에 금리 하락 나스닥-S&P 최고치 랠리 다우-반도체도 동반 상승"
+strength,가망성,possible,C_embedding_only,가능성(possible),0.509,0.166,-0.189,0.311,0.478,0.26,0.281,0,0,0,0.0,,가망성이,,,
+strength,언급,possible,C_embedding_only,시사(possible),0.509,0.133,-0.152,0.302,0.435,0.265,0.12,0,0,0,0.0,,언급했다,,,
+strength,강조,possible,B_embedding+corpus,시사(possible),0.505,0.116,-0.133,0.36,0.476,0.323,0.18,1,0,0,0.0,,강조했다는,,,"""주사 맞으면 돼"" 쉽게 살 빼려다 병 얻는다...""의사 상담"" 강조한 이유 - 머니투데이"
+strength,공산,possible,C_embedding_only,가능성(possible),0.501,0.155,-0.177,0.331,0.486,0.186,0.192,0,0,0,0.0,,공산이,,,
+strength,모르,possible,B_embedding+corpus,우려(possible),0.492,0.186,-0.211,0.35,0.536,0.241,0.217,1,0,1,0.002,,모른다는,,,"위고비·마운자로, 임신 사실 모르고 맞았다면?...전문의가 전하는 대처법 2 - 하이닥"
+strength,일축,possible,C_embedding_only,시사(possible),0.485,0.221,-0.252,0.308,0.53,0.234,0.185,0,0,0,0.0,,일축했습니다,,,
+strength,증폭,possible,C_embedding_only,우려(possible),0.478,0.127,-0.144,0.425,0.552,0.304,0.196,0,0,0,0.0,,증폭될,,,
+strength,배제,possible,C_embedding_only,가능성(possible),0.459,0.068,-0.078,0.462,0.53,0.328,0.258,0,0,0,0.0,,배제할,,,
+strength,드러나,possible,B_embedding+corpus,시사(possible),0.441,0.185,-0.211,0.351,0.536,0.316,0.268,3,0,1,0.002,,드러났다는,,,처방 후 드러난 GLP-1 안전성 문제...인과관계 있나? - 메디칼업저버
+strength,작용,possible,B_embedding+corpus,의혹(possible),0.439,0.107,-0.122,0.417,0.525,0.348,0.209,6,0,4,0.0079,,작용했다는,,,"위고비 열풍, GLP-1 수용체 작용제의 효과는 어디까지? - 약사공론"
+hedge_booster,결정적,boosters,already_in_lexicon,결정적(boosters),1.0,0.205,,,,,,0,0,0,0.0,,결정적인 결정적 결정적으로 결정적이었다,boosters,,
+hedge_booster,입증,boosters,already_in_lexicon,입증(boosters),0.988,0.331,,,,,,3,0,3,0.0059,,입증한 입증할 입증하는 입증하고 입증 입증됐다,boosters,,"위고비, 심혈관 혜택 입증한 '최초' 비만약 등극 - 메디칼업저버"
+hedge_booster,분명,boosters,already_in_lexicon,분명(boosters),0.987,0.194,,,,,,1,0,1,0.002,,분명하다 분명한 분명합니다 분명하지만 분명했다 분명하다는,boosters,,위고비·마운자로 사용 후 실명?...의료계 “인과관계 불분명”
+hedge_booster,증명,boosters,already_in_lexicon,증명(boosters),0.967,0.355,,,,,,0,0,0,0.0,,증명할 증명하는 증명한 증명했다 증명하지 증명하고,boosters,,
+hedge_booster,확인,boosters,seed,확인(boosters),0.947,0.261,,,,,,9,1,4,0.0079,0.55,확인할 확인한 확인하고 확인하는 확인했다 확인해,,,"2형 당뇨병 치료제 세마글루타이드, 자살 사고 부작용 없는 것으로 확인 - 메디컬투데이"
+hedge_booster,명백하,boosters,already_in_lexicon,명백(boosters),0.943,0.202,,,,,,0,0,0,0.0,,명백하다고 명백하고 명백하다 명백한 명백해 명백하게,boosters,,
+hedge_booster,확실,boosters,already_in_lexicon,확실(boosters),0.938,0.144,,,,,,1,0,1,0.002,,확실한 확실하지 확실하다는 확실치 확실해 확실하며,boosters,,"""확실하게 살 빼준다"" 위고비 출시 한달...묻지마 처방·불법 판매 얼룩만 - 파이낸셜뉴스"
+hedge_booster,확실하,boosters,already_in_lexicon,확실(boosters),0.937,0.21,,,,,,1,0,1,0.002,,확실하다 확실합니다 확실하지만 확실하게 확실하다고 확실하고,boosters,,"""확실하게 살 빼준다"" 위고비 출시 한달...묻지마 처방·불법 판매 얼룩만 - 파이낸셜뉴스"
+hedge_booster,명백,boosters,already_in_lexicon,명백(boosters),0.913,0.217,,,,,,0,0,0,0.0,,명백합니다 명백했다 명백하므로 명백 명백해졌다 명백하지,boosters,,
+hedge_booster,명확하,boosters,C_embedding_only,불분명(hedges),0.691,0.013,,,,,,0,0,0,0.0,,명확하지 명확하다 명확치 명확하지는,,,
+hedge_booster,분명하,boosters,already_in_lexicon,분명(boosters),0.68,0.17,,,,,,0,0,0,0.0,,분명할 분명하며,boosters,,
+hedge_booster,사실,boosters,B_embedding+corpus,분명(boosters),0.667,0.149,,,,,,3,0,2,0.0039,,사실임이 사실이다 사실이 사실인지는,,,"위고비·마운자로, 임신 사실 모르고 맞았다면?...전문의가 전하는 대처법 2 - 하이닥"
+hedge_booster,분명히,boosters,already_in_lexicon,분명(boosters),0.634,0.144,,,,,,0,0,0,0.0,,분명히,boosters,,
+hedge_booster,명백히,boosters,already_in_lexicon,명백(boosters),0.625,0.177,,,,,,0,0,0,0.0,,명백히,boosters,,
+hedge_booster,확실히,boosters,already_in_lexicon,확실(boosters),0.601,0.17,,,,,,0,0,0,0.0,,확실히,boosters,,
+hedge_booster,중요,boosters,B_embedding+corpus,결정적(boosters),0.584,0.187,,,,,,3,0,2,0.0039,,중요한 중요했던,,,"위고비 처방, 내과 전문의가 있는 병원 선택이 핵심... 부작용 관리와 맞춤형 치료 중요"
+hedge_booster,자명,boosters,C_embedding_only,분명(boosters),0.579,0.077,,,,,,0,0,0,0.0,,자명합니다,,,
+hedge_booster,요인,boosters,already_in_lexicon,결정적(boosters),0.569,0.007,,,,,,0,0,0,0.0,,요인이라는 요인이 요인이었다 요인이다 요인이라고 요인이라,association,,
+hedge_booster,틀림없,boosters,C_embedding_only,분명(boosters),0.566,0.119,,,,,,0,0,0,0.0,,틀림없다,,,
+hedge_booster,시인,boosters,C_embedding_only,입증(boosters),0.563,0.221,,,,,,0,0,0,0.0,,시인한,,,
+hedge_booster,거짓,boosters,C_embedding_only,명백(boosters),0.563,0.14,,,,,,0,0,0,0.0,,거짓임이,,,
+hedge_booster,검토,boosters,B_embedding+corpus,확인(boosters),0.562,0.121,,,,,,5,0,4,0.0079,,검토합니다,,,위고비·삭센다 치료 중 '시력 손실' 부작용...안전성 검토 필요 - 약사공론
+hedge_booster,검사,boosters,C_embedding_only,확인(boosters),0.56,0.153,,,,,,0,0,0,0.0,,검사합니다,,,
+hedge_booster,점검,boosters,B_embedding+corpus,확인(boosters),0.556,0.09,,,,,,1,0,1,0.002,,점검할,,,"[국감2025] ‘위고비 열풍’에 제동···복지부, 위고비 처방 실태 점검 착수"
+hedge_booster,중대,boosters,C_embedding_only,명백(boosters),0.551,0.096,,,,,,0,0,0,0.0,,중대하고 중대한,,,
+hedge_booster,반증,boosters,C_embedding_only,입증(boosters),0.543,0.221,,,,,,0,0,0,0.0,,반증한다,,,
+hedge_booster,위법성,boosters,C_embedding_only,명백(boosters),0.539,0.039,,,,,,0,0,0,0.0,,위법성이,,,
+hedge_booster,작용,boosters,B_embedding+corpus,결정적(boosters),0.538,0.089,,,,,,6,0,4,0.0079,,작용했던 작용했다는 작용했다 작용하였다,,,"위고비 열풍, GLP-1 수용체 작용제의 효과는 어디까지? - 약사공론"
+hedge_booster,희박,boosters,C_embedding_only,가능성(hedges),0.534,0.031,,,,,,0,0,0,0.0,,희박하다는,,,
+hedge_booster,존재,boosters,C_embedding_only,증명(boosters),0.527,0.146,,,,,,0,0,0,0.0,,존재한다는,,,
+hedge_booster,확신,boosters,C_embedding_only,확실(boosters),0.525,0.041,,,,,,0,0,0,0.0,,확신할,,,
+hedge_booster,허위,boosters,C_embedding_only,명백(boosters),0.523,0.155,,,,,,0,0,0,0.0,,허위라는,,,
+hedge_booster,나오,boosters,B_embedding+corpus,확실(boosters),0.516,0.04,,,,,,9,0,5,0.0099,,나와봐야,,,"""1분이면 처방전 나와요"" 위고비 성지의 위험한 유혹...부작용 생기면 누구 책임일까 - 로톡뉴스"
+hedge_booster,유효,boosters,C_embedding_only,입증(boosters),0.512,0.154,,,,,,0,0,0,0.0,,유효하다는,,,
+hedge_booster,계기,boosters,C_embedding_only,결정적(boosters),0.5,0.095,,,,,,0,0,0,0.0,,계기였다 계기가,,,
+hedge_booster,승리,boosters,C_embedding_only,결정적(boosters),0.493,0.11,,,,,,0,0,0,0.0,,승리하는데,,,
+hedge_booster,드러나,boosters,B_embedding+corpus,입증(boosters),0.491,0.115,,,,,,3,0,1,0.002,,드러났다는,,,처방 후 드러난 GLP-1 안전성 문제...인과관계 있나? - 메디칼업저버
+hedge_booster,정확,boosters,C_embedding_only,확실(boosters),0.491,0.224,,,,,,0,0,0,0.0,,정확하다는,,,
+hedge_booster,불충분,boosters,C_embedding_only,입증(boosters),0.49,0.115,,,,,,0,0,0,0.0,,불충분하다는,,,
+hedge_booster,이끌,boosters,C_embedding_only,결정적(boosters),0.473,0.095,,,,,,0,0,0,0.0,,이끌어내는데,,,
+hedge_booster,역할,boosters,B_embedding+corpus,결정적(boosters),0.455,0.099,,,,,,2,0,1,0.002,,역할을,,,위고비 비대면진료 논란 속 약사의 역할은? - 약사공론
+hedge_booster,요소,boosters,C_embedding_only,결정적(boosters),0.452,0.057,,,,,,0,0,0,0.0,,요소였다,,,
+hedge_booster,미치,boosters,C_embedding_only,결정적(boosters),0.442,0.069,,,,,,0,0,0,0.0,,미쳤습니다,,,
+hedge_booster,핵심적,boosters,C_embedding_only,결정적(boosters),0.441,0.065,,,,,,0,0,0,0.0,,핵심적인,,,
+hedge_booster,전환점,boosters,B_embedding+corpus,결정적(boosters),0.437,0.051,,,,,,1,0,1,0.002,,전환점이,,,"“위고비 출시 비만시장 전환점, 접근성은 숙제”"
+hedge_booster,순간,boosters,C_embedding_only,결정적(boosters),0.43,0.076,,,,,,0,0,0,0.0,,순간에,,,
+hedge_booster,결정짓,boosters,C_embedding_only,결정적(boosters),0.427,0.12,,,,,,0,0,0,0.0,,결정짓는,,,
+hedge_booster,기여,boosters,C_embedding_only,결정적(boosters),0.425,0.062,,,,,,0,0,0,0.0,,기여했다,,,
+hedge_booster,불확실,hedges,already_in_lexicon,불확실(hedges),1.0,0.211,,,,,,0,0,0,0.0,,불확실하다 불확실하고 불확실하며 불확실하다고 불확실하지만 불확실하나,"hedges,boosters",,
+hedge_booster,논란,hedges,already_in_lexicon,논란(hedges),1.0,0.296,,,,,,32,7,18,0.0355,1.53,논란과 논란이 논란은 논란도 논란에 논란,hedges,,[메디칼타임즈] 또 터진 GLP-1 자살 논란...세마글루타이드만 덜미
+hedge_booster,회의적,hedges,already_in_lexicon,회의적(hedges),1.0,0.265,,,,,,0,0,0,0.0,,회의적이다 회의적인 회의적이었다 회의적 회의적입니다 회의적으로,hedges,,
+hedge_booster,가능성,hedges,already_in_lexicon,가능성(hedges),1.0,0.287,,,,,,5,2,5,0.0099,2.4,가능성 가능성을 가능성이 가능성은 가능성도 가능성에,"possible,hedges",,"[영상] 비만치료제 '위고비', 자살충동 가능성 높아...10월 韓 출시"
+hedge_booster,불분명하,hedges,already_in_lexicon,불분명(hedges),0.98,0.124,,,,,,0,0,0,0.0,,불분명하여 불분명하고 불분명하다 불분명하거나 불분명하게 불분명하지만,"hedges,boosters",,
+hedge_booster,추정,hedges,already_in_lexicon,추정(hedges),0.977,0.063,,,,,,0,0,0,0.0,,추정된다 추정하고 추정되고 추정한다 추정했다 추정할,hedges,,
+hedge_booster,여지,hedges,already_in_lexicon,여지(hedges),0.936,0.282,,,,,,0,0,0,0.0,,여지는 여지가 여지 여지도 여지를,hedges,,
+hedge_booster,불분명,hedges,already_in_lexicon,불분명(hedges),0.865,0.141,,,,,,1,0,1,0.002,,불분명하며 불분명 불분명할,"hedges,boosters",,위고비·마운자로 사용 후 실명?...의료계 “인과관계 불분명”
+hedge_booster,불명확하,hedges,C_embedding_only,불분명(hedges),0.747,0.11,,,,,,0,0,0,0.0,,불명확하고 불명확하다 불명확한,,,
+hedge_booster,추측,hedges,C_embedding_only,추정(hedges),0.706,0.1,,,,,,0,0,0,0.0,,추측된다 추측하고,,,
+hedge_booster,불거지,hedges,A_embedding+claim_sentence,논란(hedges),0.693,0.116,,,,,,2,1,2,0.0039,2.72,불거졌던 불거지고 불거지는 불거진 불거지면서,,,"세마글루타이드, 자살 충동 등 정신과적 문제 다시금 불거지나 - 메디칼업저버"
+hedge_booster,여지없,hedges,already_in_lexicon,여지(hedges),0.69,0.043,,,,,,0,0,0,0.0,,여지없는,hedges,,
+hedge_booster,변명,hedges,C_embedding_only,여지(hedges),0.688,0.072,,,,,,0,0,0,0.0,,변명의 변명할,,,
+hedge_booster,모호,hedges,C_embedding_only,불분명(hedges),0.685,0.06,,,,,,0,0,0,0.0,,모호하다 모호하거나,,,
+hedge_booster,부정적,hedges,C_embedding_only,회의적(hedges),0.668,0.189,,,,,,0,0,0,0.0,,부정적입니다 부정적이었다 부정적이다,,,
+hedge_booster,비판적,hedges,C_embedding_only,회의적(hedges),0.653,0.161,,,,,,0,0,0,0.0,,비판적이다 비판적이었다 비판적인,,,
+hedge_booster,반론,hedges,C_embedding_only,여지(hedges),0.653,0.117,,,,,,0,0,0,0.0,,반론의 반론할,,,
+hedge_booster,추산,hedges,C_embedding_only,추정(hedges),0.649,0.054,,,,,,0,0,0,0.0,,추산했다 추산하고,,,
+hedge_booster,논쟁,hedges,B_embedding+corpus,논란(hedges),0.64,0.22,,,,,,1,0,0,0.0,,논쟁이 논쟁,,,비만 치료제 안전성 논쟁 확산... ‘기적의 다이어트 약’ 부작용 잇따라 - 바이오타임즈
+hedge_booster,모호하,hedges,C_embedding_only,불분명(hedges),0.633,0.108,,,,,,0,0,0,0.0,,모호하여 모호하고,,,
+hedge_booster,의심,hedges,already_in_lexicon,여지(hedges),0.628,0.048,,,,,,1,0,0,0.0,,의심의 의심할 의심스럽다는,possible,,비만치료제 맞고 시작된 구토와 소화불량... “계속되면 ‘위마비’ 의심” - 하이닥
+hedge_booster,의혹,hedges,already_in_lexicon,논란(hedges),0.619,0.109,,,,,,1,0,0,0.0,,의혹까지 의혹이,possible,,비만치료제 복용으로 ‘실명’ 의혹 제기... 글로벌 제약사 상대로 소송 확산 - 매일일보
+hedge_booster,판단,hedges,B_embedding+corpus,추정(hedges),0.613,0.01,,,,,,3,0,1,0.002,,판단된다,,,"GLP-1 췌장염, ‘7건’만으로 위험 판단할 수 있을까 - 바이오타임즈"
+hedge_booster,여지없이,hedges,already_in_lexicon,여지(hedges),0.608,0.031,,,,,,0,0,0,0.0,,여지없이,hedges,,
+hedge_booster,소지,hedges,C_embedding_only,여지(hedges),0.607,0.244,,,,,,0,0,0,0.0,,소지가 소지도 소지는,,,
+hedge_booster,확률,hedges,B_embedding+corpus,가능성(hedges),0.599,0.151,,,,,,1,0,0,0.0,,확률이 확률도 확률은,,,"[상보]미국 뉴욕증시, 9월 금리인하 확률 80% 육박 기술주 급등 나스닥-S&P 이틀 연속 최고치"
+hedge_booster,위험성,hedges,A_embedding+claim_sentence,가능성(hedges),0.594,0.171,,,,,,6,1,5,0.0099,1.13,위험성도 위험성을,,,"세마글루타이드 기반 비만 치료제, 자살 사고 위험성과 관련 있다? 논란 분분 - 메디컬투데이"
+hedge_booster,개연성,hedges,already_in_lexicon,가능성(hedges),0.589,0.178,,,,,,0,0,0,0.0,,개연성은 개연성이 개연성도,possible,,
+hedge_booster,반박,hedges,B_embedding+corpus,여지(hedges),0.583,0.177,,,,,,1,0,0,0.0,,반박의,,,우울증·자살 부작용 제기된 'GLP-1'...반박 연구 등장 주목 - 메디파나뉴스
+hedge_booster,대하,hedges,B_embedding+corpus,회의적(hedges),0.577,0.075,,,,,,3,0,1,0.002,,대해선 대해서 대해서는 대해서도 대해서만큼은 대해,,,[민영일의 건강제안] 살 빼는 약 ‘위고비(Wegovy)’에 대하여 - 건강다이제스트
+hedge_booster,생각,hedges,B_embedding+corpus,회의적(hedges),0.565,0.162,,,,,,3,0,0,0.0,,생각하느냐는 생각할지,,,[이런생각]인류는 비만을 정복할 수 있을까
+hedge_booster,진위,hedges,C_embedding_only,불분명(hedges),0.56,0.03,,,,,,0,0,0,0.0,,진위가,,,
+hedge_booster,찬반논쟁,hedges,C_embedding_only,논란(hedges),0.555,0.162,,,,,,0,0,0,0.0,,찬반논쟁,,,
+hedge_booster,희박하,hedges,C_embedding_only,가능성(hedges),0.553,0.172,,,,,,0,0,0,0.0,,희박하다고,,,
+hedge_booster,갑론을박,hedges,C_embedding_only,논란(hedges),0.551,0.21,,,,,,0,0,0,0.0,,갑론을박이,,,
+hedge_booster,긍정적,hedges,C_embedding_only,회의적(hedges),0.549,0.016,,,,,,0,0,0,0.0,,긍정적이라고 긍정적이라는,,,
+hedge_booster,점치,hedges,C_embedding_only,가능성(hedges),0.53,0.132,,,,,,0,0,0,0.0,,점쳐지고,,,
+hedge_booster,현실화,hedges,B_embedding+corpus,가능성(hedges),0.529,0.146,,,,,,8,0,7,0.0138,,현실화될,,,위고비 오남용 현실화에...비만학회 “단속·모니터링 강화” 주문:후생신보
+hedge_booster,불투명,hedges,C_embedding_only,불확실(hedges),0.527,0.131,,,,,,0,0,0,0.0,,불투명하다,,,
+hedge_booster,불명확,hedges,C_embedding_only,불분명(hedges),0.527,0.104,,,,,,0,0,0,0.0,,불명확,,,
+hedge_booster,개입,hedges,C_embedding_only,여지(hedges),0.527,0.111,,,,,,0,0,0,0.0,,개입될,,,
+hedge_booster,설전,hedges,C_embedding_only,논란(hedges),0.525,0.098,,,,,,0,0,0,0.0,,설전이,,,
+hedge_booster,제기,hedges,B_embedding+corpus,논란(hedges),0.524,0.156,,,,,,9,0,6,0.0118,,제기되고 제기돼 제기됐지만,,,"당뇨병 치료제 오젬픽, 시신경 손상 연관성 제기 - 하이뉴스"
+hedge_booster,유보적,hedges,C_embedding_only,회의적(hedges),0.523,0.108,,,,,,0,0,0,0.0,,유보적인,,,
+hedge_booster,의문,hedges,C_embedding_only,회의적(hedges),0.519,0.101,,,,,,0,0,0,0.0,,의문스럽다 의문이다,,,
+hedge_booster,끼어들,hedges,C_embedding_only,여지(hedges),0.517,0.056,,,,,,0,0,0,0.0,,끼어들,,,
+hedge_booster,위험,hedges,rejected_in_v2,가능성(hedges),0.516,0.127,,,,,,106,11,67,0.1321,0.45,위험이,,ambiguous_weak 삭제 — 관계를 말하는 표현이 아니다 ('위고비 부작용 사례가 보고됐다'가 주장이 됐다),"세마글루타이드 '위마비' 위험, DPP-4 억제제와 차이 없다? - 메디칼업저버"
+hedge_booster,선정성,hedges,C_embedding_only,논란(hedges),0.514,0.19,,,,,,0,0,0,0.0,,선정성,,,
+hedge_booster,책임론,hedges,C_embedding_only,논란(hedges),0.511,0.127,,,,,,0,0,0,0.0,,책임론이,,,
+hedge_booster,가망성,hedges,C_embedding_only,가능성(hedges),0.509,0.052,,,,,,0,0,0,0.0,,가망성이,,,
+hedge_booster,우려,hedges,already_in_lexicon,가능성(hedges),0.509,0.177,,,,,,56,7,42,0.0828,0.72,우려가,possible,,‘위고비’ 자살 충동 부작용 우려에 노보노디스크 “명확한 증거 없다”
+hedge_booster,여부,hedges,B_embedding+corpus,가능성(hedges),0.502,0.143,,,,,,1,0,1,0.002,,여부에 여부다 여부가,,,"국감 달군 ‘위고비’ 불법유통·오남용...""비대면 처방 여부 검토"" - ZDNet korea"
+hedge_booster,공산,hedges,C_embedding_only,가능성(hedges),0.501,0.142,,,,,,0,0,0,0.0,,공산이,,,
+hedge_booster,불명,hedges,C_embedding_only,불분명(hedges),0.494,0.044,,,,,,0,0,0,0.0,,불명이다,,,
+hedge_booster,실효성,hedges,C_embedding_only,회의적(hedges),0.49,0.228,,,,,,0,0,0,0.0,,실효성에,,,
+hedge_booster,실망,hedges,C_embedding_only,회의적(hedges),0.486,0.019,,,,,,0,0,0,0.0,,실망하였다,,,
+hedge_booster,비관적,hedges,C_embedding_only,회의적(hedges),0.482,0.125,,,,,,0,0,0,0.0,,비관적인,,,
+hedge_booster,미지수,hedges,C_embedding_only,불확실(hedges),0.478,0.077,,,,,,0,0,0,0.0,,미지수이다,,,
+hedge_booster,비판받,hedges,C_embedding_only,여지(hedges),0.476,0.06,,,,,,0,0,0,0.0,,비판받을,,,
+hedge_booster,가치,hedges,C_embedding_only,여지(hedges),0.474,0.176,,,,,,0,0,0,0.0,,가치조차,,,
+hedge_booster,시각들,hedges,C_embedding_only,회의적(hedges),0.473,0.161,,,,,,0,0,0,0.0,,시각들이,,,
+hedge_booster,시큰둥하,hedges,C_embedding_only,회의적(hedges),0.472,0.107,,,,,,0,0,0,0.0,,시큰둥한,,,
+hedge_booster,오해,hedges,C_embedding_only,여지(hedges),0.471,0.151,,,,,,0,0,0,0.0,,오해될,,,
+hedge_booster,낙관적,hedges,C_embedding_only,회의적(hedges),0.47,0.149,,,,,,0,0,0,0.0,,낙관적으로,,,
+hedge_booster,파고들,hedges,C_embedding_only,여지(hedges),0.465,0.056,,,,,,0,0,0,0.0,,파고들,,,
+hedge_booster,다분,hedges,C_embedding_only,분명(boosters),0.462,0.145,,,,,,0,0,0,0.0,,다분하다,,,
+hedge_booster,증폭,hedges,C_embedding_only,가능성(hedges),0.462,0.125,,,,,,0,0,0,0.0,,증폭될,,,
+hedge_booster,다툼,hedges,C_embedding_only,여지(hedges),0.46,0.146,,,,,,0,0,0,0.0,,다툼의,,,
+hedge_booster,몰아가,hedges,C_embedding_only,여지(hedges),0.459,0.098,,,,,,0,0,0,0.0,,몰아갈,,,
+hedge_booster,거짓일,hedges,C_embedding_only,가능성(hedges),0.453,0.043,,,,,,0,0,0,0.0,,거짓일,,,
+hedge_booster,예단,hedges,C_embedding_only,여지(hedges),0.438,0.02,,,,,,0,0,0,0.0,,예단할,,,
+hedge_booster,엇갈리,hedges,B_embedding+corpus,분명(boosters),0.436,0.11,,,,,,1,0,0,0.0,,엇갈릴,,,[송년특집] 명암 엇갈린 약물들 - 메디칼업저버
+hedge_booster,의문시,hedges,C_embedding_only,불분명(hedges),0.427,0.119,,,,,,0,0,0,0.0,,의문시,,,
+hedge_booster,상존,hedges,C_embedding_only,가능성(hedges),0.426,0.137,,,,,,0,0,0,0.0,,상존하고,,,
+hedge_booster,기폭제,hedges,C_embedding_only,결정적(boosters),0.423,0.006,,,,,,0,0,0,0.0,,기폭제,,,
+hedge_booster,가중,hedges,C_embedding_only,여지(hedges),0.401,0.151,,,,,,0,0,0,0.0,,가중될,,,
+hedge_booster,이뤄지,hedges,C_embedding_only,불확실(hedges),0.384,0.092,,,,,,0,0,0,0.0,,이뤄질지,,,
