@@ -192,3 +192,35 @@ main은 성분·주제상 주 분석 후보, conditional은 추가 확인 필요
 
 - 제목에는 약 이름과 진단명이 함께 나오는 경우가 적다. 좁은 주장 문장 필터로는 제목 49개 가운데 11개만 남는다. 넓은 용어 목록('비만약', '실명' 등)을 쓴 민감도 분석을 세 집단 모두에 함께 낸다.
 - 본문 군집은 대부분 부작용 묶음을 그대로 따라간다. 그래서 부작용 단어를 뺀 군집화를 함께 낸다.
+
+## 12. 사전 v3 이후: 분석 연결과 4차 검증 준비 (2026-12-03)
+
+사전 v3(`docs/lexicon_changes.md` 6절)까지 규칙을 세 번 고쳤다. 사전의 정확도는 아직 한 번도 재지 않았고, v3가 붙이는 방향·인용 표시는 분석 코드가 읽지 않았다. 이번에는 규칙을 더 넣지 않고 아래 세 가지를 했다. 자세한 내용과 숫자는 `docs/lexicon_changes.md` 7절에 있다.
+
+| 한 일 | 스크립트 | 산출물 | 이 저장소에 포함 |
+|---|---|---|---|
+| v2와 v3를 같은 문장에 돌려 비교 | `compare_lexicon_versions.py --base ad461d7^` | `results/lexicon_diff.json` | 아니오 (`results/`) |
+| 방향·인용·물음표 문장을 뺀 RQ1 비율 | `analyze_rq.py` (`rq1_annotation_sensitivity`) | `results/rq_results.json` | 확정 목록으로 돌린 결과만 |
+| 4차 검증 표본 | `make_lexicon_validation_sample.py` | `validation/sample_lexicon.json` | 아니오 (기사 문장) |
+| 4차 검증 페이지 | `validation/build_site_lexicon.py` | `validation/index_lexicon.html` | 템플릿만 |
+| 4차 채점 | `score_lexicon_validation.py <CSV>` | `lexicon_validation.json` | 예 (문장 없음) |
+
+### 2026-12-03에 실제로 돌린 것
+
+- **본문 재수집:** 컴퓨터가 통과시킨 98건을 `RESPECT_AI_RULES=1`로 다시 받았다. 본문 추출 56건, robots.txt로 받지 않음 40건, 실패 2건이다.
+- **v2 → v3 비교:** 제목 845개에서 강도가 바뀐 것은 0개, 본문 909문장에서 8개다. 8개 모두 새 어휘 '잠재적 위험' 때문이다. v3에서 더한 부정·반박·가정·이중 부정 규칙은 이 자료에서 한 번도 쓰이지 않았다.
+- **분석 시험 실행:** 위 56건으로 `analyze_rq.py`를 돌렸다. 사람이 확정한 목록이 아니고 초록 번역이 없으므로 결과로 쓰지 않는다.
+- **4차 검증 도구:** 같은 자료로 표본 148문장을 만들고, 페이지를 브라우저에서 모의 답으로 채운 뒤 CSV를 채점해 끝까지 도는지 확인했다. 사람 코딩은 아직 없다.
+
+### 시험 실행에서 보인 것 (결과 아님, 설계 참고용)
+
+- 본문의 강도 붙은 주장 문장 114개 가운데 31개가 남의 말을 옮긴 문장이다("~다는 연구 결과가 나왔다"). 이를 빼면 본문의 direct 비율이 0.114에서 0.072로 내려간다. 논문 초록과 비교할 때 옮긴 말을 뺀 비율을 함께 내야 한다.
+- 기본 필터에서 제목의 direct는 1개이고 그것은 위험이 줄어든다는 주장이다. 제목 집단은 방향을 나눠 보지 않으면 해석이 뒤집힐 수 있다.
+
+### 남은 일 (팀 PC 또는 키가 필요한 것)
+
+1. 3차 검증 판정을 정리해 `validation/final_papers.json`과 확정 기사 목록을 만든다 (§11).
+2. 초록을 번역한다 (`translate_abstracts.py`, 번역 API 키 필요).
+3. 본문 전체가 있는 PC에서 `make_lexicon_validation_sample.py` → `build_site_lexicon.py`로 4차 페이지를 만들고 코딩한다. 번역이 끝난 뒤에 만들어야 초록 문장이 표본에 들어간다.
+4. `score_lexicon_validation.py`의 결과를 보고 사전을 고칠지 정한다. 고칠 후보는 `docs/lexicon_changes.md` 7.4절에 적어 두었다.
+5. 확정 목록으로 `analyze_rq.py`를 돌린다.

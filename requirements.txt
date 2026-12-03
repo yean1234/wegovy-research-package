@@ -9,6 +9,6 @@ numpy>=1.24
 matplotlib>=3.7         # optional: figures in analyze_rq.py
 # English abstract preprocessing (preprocess_abstracts.py)
 beautifulsoup4>=4.9
-nltk>=3.9               # PunktTokenizer; also run once: python -m nltk.downloader punkt_tab
+nltk>=3.9               # PunktTokenizer + stop words; also run once: python -m nltk.downloader punkt_tab stopwords
 # Tests
 pytest>=7.4
