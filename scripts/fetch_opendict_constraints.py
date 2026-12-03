@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """우리말샘(국립국어원) 열린 API 에서 유의어·반대말을 받아 counter-fitting 제약 후보를 만든다.
 
-상태: **키 없이 작성했고 실제 응답으로 검증하지 못했다.** 응답 JSON 의 필드 이름(relation_info / type / word)은
-우리말샘 API 문서 기준이며, 바뀌었으면 --dump 로 원 응답을 저장해 보고 _walk_relations 를 고치면 된다.
+상태: 2026-12-04 실제 응답으로 확인했다(높이다, 무관하다). view 응답은 channel.item.senseInfo.relation_info[]
+에 {type, word, link} 가 있고 type 은 '비슷한말'·'반대말'·'방언'·'참고 어휘' 등이다. word 에는 붙임표와 동형어 번호가
+붙어 온다('낮-추다001'). 필드가 바뀌면 --dump 로 원 응답을 저장해 보고 _walk_relations / _sense_info 를 고친다.
 
 키: https://opendict.korean.go.kr 에 로그인 → 열린 API → 키 발급. .env 에 OPENDICT_KEY=... 로 둔다.
 라이선스: 우리말샘 자료는 CC BY-SA 2.0 KR. 제약 파일에 출처를 남긴다.
@@ -18,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import re
 import sys
 import time
 import urllib.parse
@@ -38,7 +40,7 @@ def env_key() -> str | None:
         return None
     for line in p.read_text(encoding="utf-8-sig").splitlines():
         k, _, v = line.partition("=")
-        if k.strip() == "OPENDICT_KEY":
+        if k.strip() in ("OPENDICT_KEY", "URIMALSAEM_API_KEY"):  # 두 이름 모두 받는다 (.env.example 참고)
             return v.strip().strip("\"'")
     return None
 
@@ -49,7 +51,7 @@ def _get(url: str, timeout: int = 30):
 
 
 def search_url(key: str, word: str) -> str:
-    return SEARCH + "?" + urllib.parse.urlencode({"key": key, "q": word, "req_type": "json", "advanced": "y", "method": "exact", "num": 20})
+    return SEARCH + "?" + urllib.parse.urlencode({"key": key, "q": word, "req_type": "json", "advanced": "y", "method": "exact", "num": 100})  # num 은 10~100
 
 
 def view_url(key: str, target_code: str) -> str:
@@ -68,12 +70,29 @@ def _walk_relations(obj, out: list[tuple[str, str]]):
             _walk_relations(v, out)
 
 
+def norm_word(w: str) -> str:
+    """'낮-추다001' → '낮추다'. 우리말샘 표제어의 붙임표·띄어쓰기 표시(^)와 동형어 번호(뒤 3자리)를 지운다."""
+    return re.sub(r"\d{3}$", "", w.replace("-", "").replace("^", "").strip())
+
+
+def _sense_info(view) -> dict:
+    item = ((view or {}).get("channel") or {}).get("item") or {}
+    if isinstance(item, list):
+        item = item[0] if item else {}
+    s = item.get("senseInfo") or item.get("sense_info") or {}
+    w = item.get("wordInfo") or item.get("word_info") or {}
+    return {"word": w.get("word", ""), "pos": s.get("pos", ""), "definition": s.get("definition", "")}
+
+
 def relations_for(key: str, word: str, get=_get, sleep: float = 0.2, dump: dict | None = None) -> dict:
+    """뜻(target_code)마다 비슷한말·반대말을 따로 남긴다. 동음이의어('무관하다' 無關/無官/無間)가 섞이므로
+    synonyms/antonyms 합집합은 참고용이고, 제약에 옮길 때는 sense_relations 의 definition 을 보고 고른다."""
     res = get(search_url(key, word))
     if dump is not None:
         dump[f"search:{word}"] = res
     items = (res.get("channel") or {}).get("item") or []
-    syn, ant, senses = set(), set(), 0
+    self_word = norm_word(word)
+    syn, ant, detail = set(), set(), []
     for it in items:
         code = it.get("target_code") or (it.get("sense") or [{}])[0].get("target_code")
         if not code:
@@ -82,16 +101,21 @@ def relations_for(key: str, word: str, get=_get, sleep: float = 0.2, dump: dict 
         view = get(view_url(key, str(code)))
         if dump is not None:
             dump[f"view:{word}:{code}"] = view
-        senses += 1
         rel: list[tuple[str, str]] = []
         _walk_relations(view, rel)
+        s_syn, s_ant = set(), set()
         for t, w in rel:
-            w = w.replace("-", "").replace("^", "").strip()
+            w = norm_word(w)
+            if not w or w == self_word:  # 같은 표제어의 다른 동형어를 가리키는 항목은 버린다
+                continue
             if any(x in t for x in SYN_TYPES):
-                syn.add(w)
+                s_syn.add(w)
             elif any(x in t for x in ANT_TYPES):
-                ant.add(w)
-    return {"synonyms": sorted(syn), "antonyms": sorted(ant), "senses": senses}
+                s_ant.add(w)
+        syn |= s_syn
+        ant |= s_ant
+        detail.append({"target_code": str(code), **_sense_info(view), "synonyms": sorted(s_syn), "antonyms": sorted(s_ant)})
+    return {"synonyms": sorted(syn), "antonyms": sorted(ant), "senses": len(detail), "sense_relations": detail}
 
 
 def main(argv=None):
@@ -115,7 +139,7 @@ def main(argv=None):
         for w in words:
             print(search_url(key, w))
         if key == "KEY":
-            print("OPENDICT_KEY 가 .env 에 없다. 위 URL 은 KEY 자리만 채우면 된다.", file=sys.stderr)
+            print("OPENDICT_KEY (또는 URIMALSAEM_API_KEY) 가 .env 에 없다. 위 URL 은 KEY 자리만 채우면 된다.", file=sys.stderr)
         return
     dump = {} if a.dump else None
     out = {}
