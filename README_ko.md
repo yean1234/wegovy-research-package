@@ -172,6 +172,7 @@ main은 성분·주제상 주 분석 후보, conditional은 추가 확인 필요
 | 규칙 대 분류기 비교 | `compare_classifiers.py <판정 CSV>` | `classifier_comparison.json` | 예 |
 | 초록 번역 | `translate_abstracts.py --provider deepl --include validation/final_papers.json` (키 없이 오픈소스 모델로: `--provider nllb`) | `scripts/abstract_translations.json` | 아니오 |
 | 사전 확장 후보 | `expand_lexicon.py --vectors <cc.ko.300.top400k.kv> [--bodies scripts/raw_news --abstracts scripts/abstract_translations.json]` | `docs/lexicon_expansion/` (후보표·요약·덴드로그램) | 예 (제목만으로 돌린 결과) |
+| 벡터 counter-fitting (선택) | `counterfit_vectors.py --vectors <.kv> --out <cf.kv>`; 제약은 `config/counterfit_constraints.yaml`, 우리말샘에서 받으려면 `fetch_opendict_constraints.py` (키 필요) | `docs/lexicon_expansion/counterfit_report.md` | 예 |
 | RQ1~3 | `analyze_rq.py --articles <확정 목록>` | `results/rq_results.json`, 그림 2장 | 확정 목록으로 돌린 결과만 |
 
 수집 코드의 검토 내용과 바뀐 점은 `docs/crawling_review.md`, 논문 선별 절차와 근거는 `docs/paper_selection_sources.md`, 사전의 수정 내역은 `docs/lexicon_changes.md`, 사전 확장 방법(임베딩·공출현·사람 검토)은 `docs/lexicon_expansion_method.md`에 있다. 필요한 패키지는 `requirements.txt`다. 테스트는 `python -m pytest scripts/tests -q`로 돌린다(네트워크 불필요).
