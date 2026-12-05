@@ -7,7 +7,9 @@ is translation shift, counted over TWO passes (ko->en and en->ko); it is an uppe
 the analysis uses. Round-trip agreement as a meaning check: Moon, Cho & Park 2020 (EAMT); Zhuo et al. 2023
 (Findings of ACL). The back-translation is a diagnostic only; nothing in the analysis reads it.
 
-Usage:  python roundtrip_check.py --models /path/to/models
+Usage:  python roundtrip_check.py --models /path/to/models [--all]
+        Default scope: titles + body sentences that pass the broad claim filter in the source or the translation
+        (the strength comparison only needs these). --all adds every sentence and the condition comparison.
 Input   scripts/article_translations.json   Output  adds `text_ko_roundtrip` to each row (same file, NOT committed)
         results/roundtrip_results.json (numbers only)
 """
@@ -15,7 +17,7 @@ import argparse, collections, json, pathlib, sys
 
 from sklearn.metrics import cohen_kappa_score
 
-import claims
+import claims, claims_en
 
 ROOT = pathlib.Path(__file__).parent
 F = ROOT / 'article_translations.json'
@@ -27,6 +29,7 @@ def back_translate(rows, models, threads, chunk=32):
     tr = ctranslate2.Translator(str(models / 'madlad3b-ct2'), device='cpu', intra_threads=threads)
     tok = transformers.T5Tokenizer.from_pretrained(str(models / 'madlad3b'))
     todo = [r for r in rows if r.get('roundtrip_of') != r['text_en']]
+    todo.sort(key=lambda r: len(r['text_en']))        # similar lengths in one batch
     for i in range(0, len(todo), chunk):
         part = todo[i:i + chunk]
         src = [tok.convert_ids_to_tokens(tok.encode('<2ko> ' + r['text_en'])) for r in part]
@@ -37,8 +40,17 @@ def back_translate(rows, models, threads, chunk=32):
         yield min(i + chunk, len(todo)), len(todo)
 
 
+def relevant(rows):
+    """Titles, and body sentences that the broad claim filter accepts in the source or in the translation."""
+    lex = claims.load_lexicon()
+    return [r for r in rows if r['unit'] == 'title' or claims.code_sentence(r['text_ko'], None, lex, broad_drug=True, broad_outcome=True)['is_claim']
+            or claims_en.is_claim(r['text_en'], True, True)]
+
+
 def compare(rows):
     lex = claims.load_lexicon()
+    complete = all('text_ko_roundtrip' in r for r in rows)
+    rows = [r for r in rows if 'text_ko_roundtrip' in r]
     out = {}
     for unit in ('body', 'title', 'all'):
         rs = [r for r in rows if unit == 'all' or r['unit'] == unit]
@@ -59,6 +71,9 @@ def compare(rows):
                                           'roundtrip_weaker': sum(1 for x, y in both if 'uncoded' not in (x, y) and rank[y] > rank[x])},
             'strength_all_units': {'n': len(allu), 'agree': sum(x == y for x, y in allu), 'kappa': kap(allu)},
         }
+    out['scope'] = 'all units' if complete else 'titles + body sentences passing the broad claim filter in source or translation'
+    if not complete:
+        return out
     byart = collections.defaultdict(list)
     for r in rows:
         if r['unit'] == 'body':
@@ -77,9 +92,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--models', required=True)
     ap.add_argument('--threads', type=int, default=4)
+    ap.add_argument('--all', action='store_true', help='back-translate every unit (needed for the condition comparison); default: claim-relevant units and titles')
     a = ap.parse_args(argv)
     data = json.loads(F.read_text(encoding='utf-8'))
-    for done, n in back_translate(data['rows'], pathlib.Path(a.models), a.threads):
+    for done, n in back_translate(data['rows'] if a.all else relevant(data['rows']), pathlib.Path(a.models), a.threads):
         F.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
         print(done, '/', n, flush=True)
     res = compare(data['rows'])

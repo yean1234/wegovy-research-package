@@ -115,6 +115,22 @@ def boot_ci(coded_docs, key, rng, B=2000):
     return [round(vals[int(.025 * B)], 3), round(vals[int(.975 * B) - 1], 3)]
 
 
+def _per_doc(coded_docs, key):
+    per = [(sum(1 for c in d['coded'] if c['is_claim'] and ((c['strength'] or 'uncoded') == key if key != 'hedge' else bool(c['hedges']))),
+            sum(c['is_claim'] for c in d['coded'])) for d in coded_docs]
+    return [p for p in per if p[1]]
+
+
+def boot_diff(a_docs, b_docs, key, rng, B=2000):
+    """Share in b minus share in a, with a document-level bootstrap interval (each group resampled on its own)."""
+    a, b = _per_doc(a_docs, key), _per_doc(b_docs, key)
+    if not a or not b:
+        return None
+    share = lambda s: sum(x for x, _ in s) / sum(n for _, n in s)
+    vals = sorted(share([b[rng.randrange(len(b))] for _ in b]) - share([a[rng.randrange(len(a))] for _ in a]) for _ in range(B))
+    return {'diff': round(share(b) - share(a), 3), 'ci': [round(vals[int(.025 * B)], 3), round(vals[int(.975 * B) - 1], 3)]}
+
+
 def chi2(table):
     """Pearson chi-square on a 2 x k table of counts, columns with zero total dropped. -> (chi2, df, p)."""
     from scipy.stats import chi2_contingency
@@ -137,6 +153,8 @@ def rq1(docs, rng):
         row = lambda grp: [res[grp][k] for k in S4 + ['uncoded']]
         res['tests'] = {'abstract_vs_body': chi2([row('abstract'), row('body')]), 'body_vs_title': chi2([row('body'), row('title')]),
                         'abstract_vs_title': chi2([row('abstract'), row('title')])}
+        res['body_minus_abstract'] = {k: boot_diff(g['abstract'], g['body'], k, rng) for k in S4 + ['uncoded', 'hedge']}
+        res['title_minus_body'] = {k: boot_diff(g['body'], g['title'], k, rng) for k in S4 + ['uncoded', 'hedge']}
         rank = {'direct': 4, 'possible': 3, 'association': 2, 'none': 1}
         strongest = lambda d: max((rank[c['strength']] for c in d['coded'] if c['is_claim'] and c['strength']), default=0)
         tb = {d['doc_id']: strongest(d) for d in g['body']}
@@ -190,7 +208,7 @@ def cramers_v(table):
     return round(float(math.sqrt(c / (t.sum() * (min(t.shape) - 1)))), 2)
 
 
-def rq3(docs):
+def rq3(docs, field='conditions'):
     body = [d for d in code(docs) if d['group'] == 'body']
     primary = [d['bundles'][0] if len(d['bundles']) == 1 else '+'.join(sorted(d['bundles'])) for d in body]
     out = {'n': len(body), 'bundle_labels': dict(collections.Counter(primary))}
@@ -215,7 +233,7 @@ def rq3(docs):
             clusters.append({'cluster': c, 'n': len(members), 'top_terms': terms[np.argsort(-km.cluster_centers_[c])[:10]].tolist(),
                              'bundles': dict(collections.Counter(p for p, l in zip(primary, km.labels_) if l == c)),
                              'claims': len(cl), **{s: cnt.get(s, 0) for s in S4 + ['uncoded']},
-                             'conditions_docs': {kk: sum(any(x['conditions'].get(kk) for x in d['coded']) for d in members) for kk in CONDS}})
+                             'conditions_docs': {kk: sum(any(x[field].get(kk) for x in d['coded']) for d in members) for kk in CONDS}})
         cv = CountVectorizer(stop_words='english', min_df=2, max_df=0.9, token_pattern=r'(?u)\b[a-zA-Z][a-zA-Z-]{2,}\b')
         C = cv.fit_transform(texts)
         lda = LatentDirichletAllocation(n_components=min(4, len(body)), random_state=SEED, max_iter=50).fit(C)
@@ -284,7 +302,18 @@ def main():
     rng = random.Random(SEED)
     docs, meta, tr = load()
     pres, examples = preservation(tr)
-    res = {'meta': meta, 'rq1': rq1(docs, rng), 'rq2': rq2(docs), 'rq3': rq3(docs), 'preservation': pres}
+    # Rule fixed before the article results were seen (docs/translation_method.md section 4): the English condition
+    # lexicon that agrees better (document-level kappa) with the Korean lexicon on the Korean source is the main one.
+    cd = pres['conditions_doc_level']
+    wins = sum((cd[k]['conditions_ext']['kappa'] or 0) > (cd[k]['conditions']['kappa'] or 0) for k in cd if k != 'n_docs') - \
+        sum((cd[k]['conditions_ext']['kappa'] or 0) < (cd[k]['conditions']['kappa'] or 0) for k in cd if k != 'n_docs')
+    field = 'conditions_ext' if wins > 0 else 'conditions'
+    # Sensitivity: the first MADLAD beam instead of the LaBSE-selected candidate.
+    first_beam = [d if d['group'] == 'abstract' else {**d, 'sentences': [r['text_en_baseline'] for r in d['rows']]} for d in docs]
+    fb = rq1(first_beam, rng)
+    res = {'meta': meta, 'main_condition_lexicon': field, 'rq1': rq1(docs, rng), 'rq2': rq2(docs), 'rq3': rq3(docs, field), 'preservation': pres,
+           'sensitivity_first_beam': {'rq1': {f: {g: {k: v for k, v in fb[f][g].items() if k != 'ci'} for g in ('body', 'title')} | {'tests': fb[f]['tests'], 'body_minus_abstract': fb[f]['body_minus_abstract']} for f in fb},
+                                      'rq2': {f: rq2(first_beam)[f]['overall'] for f in ('conditions', 'conditions_ext')}}}
     out = REPO / 'results'
     out.mkdir(exist_ok=True)
     (out / 'rq_en_results.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')

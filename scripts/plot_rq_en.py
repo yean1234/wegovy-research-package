@@ -25,7 +25,7 @@ plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10, 'text.color'
 
 
 def rq1(res):
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.8), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.6), sharey=True)
     for ax, (name, title) in zip(axes, (('narrow', 'Narrow filter (main): drug name + diagnosis name'), ('broad', 'Broad filter (sensitivity): + "GLP-1", "obesity drug", "blindness"'))):
         r = res['rq1'][name]
         h = 0.26
@@ -34,22 +34,23 @@ def rq1(res):
             if not n:
                 ax.barh(0, 0, height=h, color=color, label=f'{label}, n=0 claim sentences')
                 continue
-            for i, (k, _) in enumerate(STRENGTH):
-                y = i + (j - 1) * (h + 0.02)
+            for i, (k, _) in enumerate(STRENGTH + [('hedge', '')]):
+                y = i + (0.25 if k == 'hedge' else 0) + (j - 1) * (h + 0.02)
                 v = 100 * r[g][k] / n if n else 0
                 ax.barh(y, v, height=h, color=color, label=f'{label}, n={n} claim sentences' if i == 0 else None, zorder=2)
                 lo, hi = r[g]['ci'][k]
                 if lo is not None:
                     ax.plot([100 * lo, 100 * hi], [y, y], color=INK, lw=0.9, zorder=3, solid_capstyle='butt')
                 ax.text((100 * hi if hi is not None else v) + 1.2, y, f'{v:.0f}%', va='center', ha='left', fontsize=8, color=INK)
-        ax.set_yticks(range(len(STRENGTH)), [s for _, s in STRENGTH])
-        ax.set_ylim(len(STRENGTH) - 0.5, -0.5)
+        ax.set_yticks(list(range(len(STRENGTH))) + [len(STRENGTH) + 0.25], [s for _, s in STRENGTH] + ['Hedge word present\n(counted separately)'])
+        ax.axhline(len(STRENGTH) - 0.38, color=MUTED, lw=0.8, ls=(0, (3, 3)))
+        ax.set_ylim(len(STRENGTH) + 0.8, -0.5)
         ax.set_xlim(0, 100)
         ax.set_xlabel('% of claim sentences (line = 95% bootstrap CI over documents)')
         ax.xaxis.grid(True, color=GRID, lw=0.8, zorder=0)
         ax.tick_params(length=0)
         ax.set_title(title, loc='left', fontsize=10.5, color=INK)
-        ax.legend(loc='upper left', bbox_to_anchor=(0, -0.14), frameon=False, fontsize=8.5)
+        ax.legend(loc='upper left', bbox_to_anchor=(0, -0.12), frameon=False, fontsize=8.5)
     fig.suptitle('RQ1. Claim strength with one English lexicon', x=0.01, ha='left', fontsize=13, fontweight='bold')
     fig.tight_layout()
     fig.savefig(OUT / 'en_rq1_strength.png')
@@ -84,30 +85,25 @@ def rq2(res, field):
 
 def preservation(res, rt):
     p = res['preservation']['by_unit']['all']
-    rows = [('Korean lexicon on source vs\nEnglish lexicon on translation', p['selected'], '#257de0')]
+    rows = [('Korean lexicon on source  vs  English lexicon on translation\n(translation + lexicon difference)', p['selected']['strength_on_shared_claims'], '#257de0'),
+            ('Same, with the first MADLAD beam instead of the LaBSE-selected candidate', p['first_beam']['strength_on_shared_claims'], '#00b894')]
     if rt:
-        rows.append(('Korean lexicon on source vs\nKorean lexicon on round trip (KO→EN→KO)', rt['all'], '#f47230'))
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.2), gridspec_kw={'width_ratios': [1.15, 1]})
+        rows.append(('Korean lexicon on source  vs  Korean lexicon on round trip KO→EN→KO\n(translation only, two passes)', rt['all']['strength_on_shared_claims'], '#f47230'))
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.4), gridspec_kw={'width_ratios': [1.15, 1]})
     ax = axes[0]
-    metrics = [('Same claim-filter decision\n(all sentences)', lambda x: (x['n_all'] - x['claim_filter'].get('ko_only', x['claim_filter'].get('source_only')) - x['claim_filter'].get('en_only', x['claim_filter'].get('roundtrip_only')), x['n_all'])),
-               ('Same strength category\n(sentences both sides call a claim)', lambda x: (x['strength_on_shared_claims']['agree'], x['strength_on_shared_claims']['n']))]
-    h = 0.34
     for j, (label, d, color) in enumerate(rows):
-        d = {**d, 'n_all': d['strength_all_units']['n']}
-        for i, (_, f) in enumerate(metrics):
-            a, n = f(d)
-            y = i + (j - (len(rows) - 1) / 2) * (h + 0.03)
-            ax.barh(y, 100 * a / n, height=h, color=color, label=label if i == 0 else None, zorder=2)
-            ax.text(100 * a / n + 1.2, y, f'{100 * a / n:.0f}%  ({a}/{n})', va='center', fontsize=8.5)
-    ax.set_yticks(range(len(metrics)), [m for m, _ in metrics])
-    ax.invert_yaxis()
-    ax.set_xlim(0, 118)
+        v = 100 * d['agree'] / d['n']
+        ax.barh(j, v, height=0.5, color=color, label=label, zorder=2)
+        ax.text(v + 1.2, j, f"{v:.0f}%  ({d['agree']}/{d['n']}, kappa {d['kappa']:.2f})", va='center', fontsize=8.5)
+    ax.set_yticks([])
+    ax.set_ylim(len(rows) - 0.4, -0.6)
+    ax.set_xlim(0, 125)
     ax.set_xticks(range(0, 101, 20))
-    ax.set_xlabel('% agreement')
+    ax.set_xlabel('% of claim sentences with the same strength category')
     ax.xaxis.grid(True, color=GRID, lw=0.8, zorder=0)
     ax.tick_params(length=0)
-    ax.legend(loc='upper center', bbox_to_anchor=(0.45, -0.2), frameon=False, fontsize=8.5, ncol=1)
-    ax.set_title('How often do the two measurements agree?', loc='left', fontsize=10.5)
+    ax.legend(loc='upper left', bbox_to_anchor=(0, -0.2), frameon=False, fontsize=8.5, ncol=1)
+    ax.set_title('Same strength label on both sides?', loc='left', fontsize=10.5)
     ax = axes[1]
     s = p['selected']['strength_on_shared_claims']
     m = np.array(s['rows_ko_cols_en'])
