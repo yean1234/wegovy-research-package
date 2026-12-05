@@ -339,3 +339,8 @@ python scripts/score_lexicon_validation.py validation/validation_codes_lexicon.c
 - `requirements.txt`: 영어 초록 전처리 테스트에는 NLTK의 `punkt_tab`과 `stopwords`가 모두 필요하다.
 - 테스트: `scripts/tests/test_lexicon_validation.py` 12개(표본, 채점, 버전 비교, 분석 연결)와 `test_claims.py` 1개를 더했다. `python -m pytest scripts/tests -q`는 129개 통과, xfail 2개다.
 
+## 8. v4 준비: 확장 방법을 바꿈 (2026-12-03)
+
+v2·v3에서 '프로젝트 확장'·'프로젝트 추가'로 넣은 항목은 근거가 판단뿐이었다. v4부터 후보는 `scripts/expand_lexicon.py`로 만든다: 사전학습 한국어 단어 벡터(fastText cc.ko.300)에서 씨앗 항목과 뜻이 가까운 어간을 모으고(분포 의미론, 코사인 유사도), 프로젝트 말뭉치에서 약물 단서·주장 문장과의 공출현을 세고, 사람이 예문을 읽고 범주를 정한다. 방법·근거·한계는 `docs/lexicon_expansion_method.md`, 제목 843개로 돌린 후보표는 `docs/lexicon_expansion/summary.md`에 있다. **사전 자체(`config/lexicon_ko.yaml`)는 이 커밋에서 바뀌지 않았다.**
+
+같은 잣대로 기존 프로젝트 추가 항목을 재점검한 결과(요약 6절): 촉발·불러일으키·주범·원흉·잠재적·개연성·요인·관찰·괴담·사실무근은 제목 말뭉치에 0건이고, 괴담·누명·사실무근·안전은 임베딩이 none 이 아니라 possible 쪽을 가리킨다(부정 뜻을 임베딩이 못 잡는 예). 본문·초록 말뭉치로 다시 돌린 뒤 0건인 항목은 빼는 것을 제안한다.

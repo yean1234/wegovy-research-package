@@ -170,10 +170,12 @@ main은 성분·주제상 주 분석 후보, conditional은 추가 확인 필요
 | 3차 검증 표본·사이트 | `make_validation_sample_round3.py` → `validation/build_site_round3.py` | `validation/index_round3.html` | 아니오 |
 | 논문 판정 정리 | `summarize_paper_screening.py <판정 CSV>` | `validation/final_papers.json`, `paper_screening_validation.json` | 뒤의 것만 |
 | 규칙 대 분류기 비교 | `compare_classifiers.py <판정 CSV>` | `classifier_comparison.json` | 예 |
-| 초록 번역 | `translate_abstracts.py --provider deepl --include validation/final_papers.json` | `scripts/abstract_translations.json` | 아니오 |
+| 초록 번역 | `translate_abstracts.py --provider deepl --include validation/final_papers.json` (키 없이 오픈소스 모델로: `--provider nllb`) | `scripts/abstract_translations.json` | 아니오 |
+| 사전 확장 후보 | `expand_lexicon.py --vectors <cc.ko.300.top400k.kv> [--bodies scripts/raw_news --abstracts scripts/abstract_translations.json]` | `docs/lexicon_expansion/` (후보표·요약·덴드로그램) | 예 (제목만으로 돌린 결과) |
+| 벡터 counter-fitting (선택) | `counterfit_vectors.py --vectors <.kv> --out <cf.kv>`; 제약은 `config/counterfit_constraints.yaml`, 우리말샘에서 받으려면 `fetch_opendict_constraints.py` (키 필요) | `docs/lexicon_expansion/counterfit_report.md` | 예 |
 | RQ1~3 | `analyze_rq.py --articles <확정 목록>` | `results/rq_results.json`, 그림 2장 | 확정 목록으로 돌린 결과만 |
 
-수집 코드의 검토 내용과 바뀐 점은 `docs/crawling_review.md`, 논문 선별 절차와 근거는 `docs/paper_selection_sources.md`, 사전의 수정 내역은 `docs/lexicon_changes.md`에 있다. 필요한 패키지는 `requirements.txt`다. 테스트는 `python -m pytest scripts/tests -q`로 돌린다(네트워크 불필요).
+수집 코드의 검토 내용과 바뀐 점은 `docs/crawling_review.md`, 논문 선별 절차와 근거는 `docs/paper_selection_sources.md`, 사전의 수정 내역은 `docs/lexicon_changes.md`, 사전 확장 방법(임베딩·공출현·사람 검토)은 `docs/lexicon_expansion_method.md`에 있다. 필요한 패키지는 `requirements.txt`다. 테스트는 `python -m pytest scripts/tests -q`로 돌린다(네트워크 불필요).
 
 ### 2026-11-24에 실제로 돌린 것
 
@@ -185,7 +187,7 @@ main은 성분·주제상 주 분석 후보, conditional은 추가 확인 필요
 ### 돌리지 못한 것
 
 - 네이버 검색 API를 쓰는 `collect_fullperiod.py`: 이 환경에 API 키가 없다.
-- `translate_abstracts.py`의 실제 번역: 번역 API 키가 없다. 문장 분리까지만 돌렸다(사람 검증 대상 91편 기준 971문장, 약 14만 6천 자. 실제 번역 대상은 사람이 적격으로 판정한 논문뿐이다).
+- `translate_abstracts.py`의 실제 번역: 번역 API 키가 없다. 문장 분리까지만 돌렸다(사람 검증 대상 91편 기준 971문장, 약 14만 6천 자. 실제 번역 대상은 사람이 적격으로 판정한 논문뿐이다). 2026-12-03에 키가 필요 없는 오픈소스 모델 경로(`--provider nllb`, NLLB-200 1.3B)를 추가하고 시험 문장 6개로만 확인했다. 초록 파일이 이 환경에 없어 실제 번역은 아직이다.
 - `compare_classifiers.py`: 1차 사람 판정 파일(`validation_codes.csv`)이 저장소에 없어 모의 판정으로 실행 여부만 확인했다.
 
 ### 시험 실행에서 보인 것 (결과 아님, 설계 참고용)

@@ -7,6 +7,11 @@ kiwipiepy>=0.17         # Korean morphological analysis; scripts degrade to simp
 scikit-learn>=1.3
 numpy>=1.24
 matplotlib>=3.7         # optional: figures in analyze_rq.py
+# Lexicon expansion candidates (expand_lexicon.py): pretrained Korean vectors via gensim; scipy for the dendrogram
+gensim>=4.3
+scipy>=1.10
+# Local open-source translation (translate_abstracts.py --provider nllb): optional, about 5 GB of model weights
+# pip install torch transformers sentencepiece   (CPU wheel: pip install torch --index-url https://download.pytorch.org/whl/cpu)
 # English abstract preprocessing (preprocess_abstracts.py)
 beautifulsoup4>=4.9
 nltk>=3.9               # PunktTokenizer + stop words; also run once: python -m nltk.downloader punkt_tab stopwords

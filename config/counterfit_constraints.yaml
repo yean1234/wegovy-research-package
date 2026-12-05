@@ -1,0 +1,44 @@
+# =====================================================================
+# counter-fitting (Mrkšić et al. 2016, NAACL) 제약 쌍 — scripts/counterfit_vectors.py 가 읽는다.
+#
+# 유의어(synonyms) 묶음 안의 어간끼리는 당기고, 반의어(antonyms) 묶음 사이의 어간은 밀어낸다.
+# 어간은 벡터 어휘의 활용형(유발·유발하는·유발할 …)으로 펼쳐서 쌍을 만든다 (expand_lexicon.seed_forms).
+#
+# 출처 열(source):
+#   lexicon   — config/lexicon_ko.yaml 의 같은 범주 항목. 우리말샘 유의어·반대말로 바꿔 넣을 수 있다
+#               (scripts/fetch_opendict_constraints.py, 키 필요).
+#   project   — 사전에 없는 관계. '단정 ↔ 가능'은 국어사전의 반의 관계가 아니므로 프로젝트 판단이다.
+#               include_project_antonyms: false 로 두면 쓰지 않는다.
+#
+# 시험용(held_out)은 제약에 넣지 않고, 전후 비교에만 쓴다.
+# =====================================================================
+version: 1
+
+synonyms:
+  - {name: cause,      source: lexicon, stems: [유발, 초래, 야기, 일으키, 촉발, 불러일으키]}
+  - {name: increase,   source: lexicon, stems: [높이, 늘리, 증가시키, 증가, 상승, 증대]}
+  - {name: decrease,   source: lexicon, stems: [낮추, 줄이, 감소시키, 감소, 저하, 억제]}
+  - {name: related,    source: lexicon, stems: [연관, 관련, 상관관계, 연결, 관계있]}
+  - {name: unrelated,  source: lexicon, stems: [무관, 상관없, 관계없, 관련없, 별개]}
+  - {name: possible,   source: lexicon, stems: [가능성, 우려, 의심, 의혹, 추정, 추측]}
+  - {name: hedge,      source: lexicon, stems: [불분명, 불확실, 논란, 여지, 회의적, 모호]}
+  - {name: booster,    source: lexicon, stems: [입증, 증명, 확실, 명백, 분명, 확인]}
+
+antonyms:
+  - {a: increase, b: decrease, source: lexicon}      # 높이다 ↔ 낮추다 (국어사전 반대말)
+  - {a: related,  b: unrelated, source: lexicon}     # 관련 ↔ 무관
+  - {a: hedge,    b: booster, source: lexicon}       # 불확실 ↔ 확실
+  - {a: cause,    b: possible, source: project}      # 유발한다 ↔ 가능성이 있다 (반의 관계가 아니라 확신의 차이)
+
+include_project_antonyms: true
+
+# 제약에 넣지 않은 시험 단어. 축·실루엣·이웃 변화를 전후로 비교한다.
+held_out:
+  increase: [악화, 가중, 높아지]
+  decrease: [하락, 경감, 완화, 예방]
+  related:  [밀접, 연계]
+  unrelated: [무방하, 상관없이]
+  cause:    [주범, 원흉]
+  possible: [개연성, 염려, 잠재적, 시사]
+  hedge:    [미지수, 불투명, 의문]
+  booster:  [자명, 틀림없, 확정]
