@@ -206,6 +206,9 @@ main은 성분·주제상 주 분석 후보, conditional은 추가 확인 필요
 | 4차 검증 표본 | `make_lexicon_validation_sample.py` | `validation/sample_lexicon.json` | 아니오 (기사 문장) |
 | 4차 검증 페이지 | `validation/build_site_lexicon.py` | `validation/index_lexicon.html` | 템플릿만 |
 | 4차 채점 | `score_lexicon_validation.py <CSV>` | `lexicon_validation.json` | 예 (문장 없음) |
+| 강도 사전 검증 표본 (짧은 양식) | `make_strength_validation_sample.py` → `validation/build_site_strength.py` | `validation/sample_strength.json`, `index_strength.html` | 아니오 (문장 포함) |
+| 강도 사전 검증 채점 | `score_strength_validation.py <CSV>` | `strength_validation.json` | 예 (문장 없음) |
+| 외부 말뭉치 대조 (Yu 외 2019) | `benchmark_yu2019.py --corpus <CSV>` | `results/yu2019_benchmark.json` | 아니오 (results/) |
 
 ### 2026-12-03에 실제로 돌린 것
 
