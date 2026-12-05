@@ -81,7 +81,8 @@ def test_build_assigns_and_weights():
 # ---------------------------------------------------------------- scorer
 HEAD = ['round', 'task', 'item_id', 'group', 'lang', 'doc_id', 'stratum', 'stratum_pool', 'stratum_n', 'assign', 'coder', 'coder_slot', 'q_rel', 'q_strength',
         'low_confidence', 'note', 'human_label', 'ko_is_claim', 'ko_strength', 'ko_broad_is_claim', 'ko_broad_strength', 'ko_question',
-        'en_is_claim', 'en_strength', 'en_broad_is_claim', 'en_broad_strength', 'en_effect_measure', 'en_strength_with_rule']
+        'en_is_claim', 'en_strength', 'en_broad_is_claim', 'en_broad_strength', 'en_effect_measure', 'en_strength_with_rule',
+        'doc_ids', 'lead_ko_strength', 'lead_en_strength']
 
 
 def row(item, group, stratum, coder, rel, st='', ko=None, en=('yes', ''), em='', pool=10):
@@ -128,6 +129,58 @@ def test_scorer(tmp_path):
     assert '"sentence"' not in (tmp_path / 'out.json').read_text(encoding='utf-8')     # numbers and ids only
 
 
+def title_row(item, coder, rel, st='', ko=('no', ''), docs='A1', lead='none_found'):
+    r = row(item, 'title', '', coder, rel, st, ko=ko, en=('no', ''), pool='')
+    r.update(task='T', doc_ids=docs, lead_ko_strength=lead, lead_en_strength=lead)
+    return r
+
+
+def test_title_census(tmp_path):
+    rows = [
+        title_row('t1', 'c1', 'yes', 'direct', ko=('yes', 'direct')), title_row('t1', 'c2', 'yes', 'direct', ko=('yes', 'direct')),
+        title_row('t2', 'c1', 'yes', 'association'), title_row('t2', 'c2', 'yes', 'association'),                    # people read a strength, the lexicon does not
+        title_row('t3', 'c1', 'juxt', docs='A3;A4', lead='possible;none_found'), title_row('t3', 'c2', 'juxt', docs='A3;A4', lead='possible;none_found'),
+        title_row('t4', 'c1', 'norel'), title_row('t4', 'c2', 'off'),                                                # tie -> left out
+        row('b1', 'body', 'direct', 'c1', 'yes', 'direct', ko=('yes', 'direct'), en=('yes', 'direct')),
+    ]
+    p = tmp_path / 'codes.csv'
+    with open(p, 'w', encoding='utf-8-sig', newline='') as f:
+        w = csv.DictWriter(f, HEAD)
+        w.writeheader()
+        w.writerows(rows)
+    res = S.main([str(p), '--out', str(tmp_path / 'out.json')])
+    assert res['sentences'] == 1                                   # title-census rows do not enter the sample scoring
+    t = res['title_census']
+    assert t['titles'] == 4 and t['ties_left_out'] == 1
+    assert t['majority_value'] == {'direct': 1, 'possible': 0, 'association': 1, 'none': 0, 'juxt': 1, 'norel': 0, 'off': 0}
+    assert t['direct_causal_titles']['k'] == 1 and t['direct_causal_titles']['n'] == 3
+    assert t['juxtaposition_only']['k'] == 1
+    assert t['lexicon_on_titles']['ko_broad'] == {'titles_people_read_a_strength_into': 2, 'lexicon_codes_a_strength': 1, 'same_strength': 1,
+                                                  'lexicon_codes_a_strength_where_people_see_none': 0}
+    m = t['article_main_statement_headline_first']                  # t3 covers two articles: one gets its lead's label, one nothing
+    assert m['label'] == {'direct': 1, 'association': 1, 'possible': 1, 'no_statement': 1}
+    assert m['from'] == {'title': 2, 'lead (Korean lexicon)': 1, 'none': 1}
+    assert t['reliability']['direct causal or not']['alpha'] == 1.0
+
+
+def test_title_census_sampler():
+    M = pytest.importorskip('make_strength_validation_sample')
+    body = lambda ko, en: {'text_ko': ko, 'text_en': en}
+    docs = [{'group': 'title', 'doc_id': 'A1', 'bundles': ['PANCREATITIS'], 'rows': [body('체중 감량 주사 경고등…췌장염 위험 3배', 'Weight-loss injection alert: pancreatitis risk 3 times')]},
+            {'group': 'body', 'doc_id': 'A1', 'bundles': ['PANCREATITIS'], 'rows': [body('위고비는 췌장염 위험을 높일 수 있다.', 'Wegovy may increase the risk of pancreatitis.'),
+                                                                                  body('연구는 학술지에 실렸다.', 'The study was published in a journal.'),
+                                                                                  body('위고비는 췌장염을 유발한다.', 'Wegovy causes pancreatitis.')]},
+            {'group': 'title', 'doc_id': 'A2', 'bundles': ['PANCREATITIS'], 'rows': [body('체중 감량 주사 경고등…췌장염 위험 3배', 'Weight-loss injection alert: pancreatitis risk 3 times')]},
+            {'group': 'body', 'doc_id': 'A2', 'bundles': ['PANCREATITIS'], 'rows': []},
+            {'group': 'abstract', 'doc_id': 'P1', 'bundles': ['PANCREATITIS'], 'sentences': ['x']}]
+    known = M.item_id('title', 'A1', '체중 감량 주사 경고등…췌장염 위험 3배')
+    ts = M.title_census(docs, LEX, [known])
+    assert len(ts) == 1 and ts[0]['id'] == known and ts[0]['doc_ids'] == ['A1', 'A2'] and ts[0]['task'] == 'T'
+    assert ts[0]['lead']['A1']['ko'] == 'possible' and ts[0]['lead']['A1']['en'] == 'possible'     # only the first two body sentences
+    assert ts[0]['lead']['A2'] == {'ko': '', 'en': ''}
+    assert ts[0]['bundles'][0]['code'] == 'PANCREATITIS'
+
+
 # ---------------------------------------------------------------- page template
 def test_template_matches_the_sampler_and_scorer():
     t = (REPO / 'validation' / 'site_template_strength.html').read_text(encoding='utf-8')
@@ -137,5 +190,28 @@ def test_template_matches_the_sampler_and_scorer():
     for v in ('direct', 'possible', 'association', 'none'):
         assert f"['{v}'," in t
     assert not re.search(r'\balert\(|\bconfirm\(', t)
+    assert "['juxt'," in t and 'D.titles' in t
     ids = re.findall(r"\{id:'(X\d+)'", t)
     assert len(ids) == len(set(ids)) >= 10
+
+
+# ---------------------------------------------------------------- exploratory scripts
+def test_headline_first_rule():
+    M = pytest.importorskip('main_statement')
+    assert M.article_main('direct', ['association']) == ('direct', 'title')
+    assert M.article_main('not_claim', ['association', 'possible']) == ('possible', 'lead')       # the title has no claim: the lead decides
+    assert M.article_main('not_claim', ['not_claim']) == ('not_claim', 'none')
+    assert M.strongest(['association', 'direct', 'not_claim']) == 'direct'
+    t = M.tables({'a': ('direct', 'title'), 'b': ('association', 'lead'), 'c': ('not_claim', 'none')}, {'p': 'association', 'q': 'possible'})
+    assert t['direct_among_documents_with_a_claim']['articles'] == '1/2' and t['papers_correlational_only'] == 1
+
+
+def test_log_odds_and_mesh_relation():
+    import collections
+    K = pytest.importorskip('title_keyness')
+    y1, y2 = collections.Counter({'실명': 12, '위험': 14, 'naion': 2}), collections.Counter({'실명': 31, '위험': 112, 'naion': 140, '환자': 176})
+    z = K.log_odds(y1, y2, y1 + y2, sum(y1.values()))
+    assert z['실명'] > 1.96 and z['naion'] < 0 and z['실명'] > z['위험']
+    assert K.relation(['C06.405'], ['C06.405.748.240'], False) == 'broader'
+    assert K.relation(['C10.597.751.941.162'], ['C10.292.700.225.750'], False) == 'other'
+    assert K.relation(['X'], ['X'], True) == 'same'

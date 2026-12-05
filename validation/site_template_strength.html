@@ -161,6 +161,10 @@ const RULERS=[['ko','한국어 사전 (기사 원문)'],['en','영어 사전 (�
 const REL=[['yes','예 — 관계가 어떻다고 말함','일으킨다 · 일으킬 수 있다 · 관련이 있다 · 관련이 없다 가운데 하나. "관련이 없다"도 관계를 말한 것이므로 "예"','y'],
  ['norel','아니오 — 함께 나오지만 관계를 말하지 않음','연구 목적("~인지 조사했다"), 가정("~한다면"), 연구 방법 설명, 규제 조치, 소송, 사례 건수만 전함','n'],
  ['off','아니오 — 이 약 또는 이 부작용에 대한 문장이 아님','다른 약만의 이야기, 질환 설명, 낱말이 다른 뜻으로 쓰임, 앞뒤를 봐도 이 약을 가리키지 않음','n']];
+const REL_T=[REL[0],['juxt','아니오 — 나란히 놓기만 함 (관계는 독자가 짐작)','"맞고 췌장염으로 사망", "A와 B"처럼 시간 순서나 나열만 있고 위험·유발·연관·우려 같은 관계 표현이 없음','n'],
+ ['norel','아니오 — 관계를 말하지 않음','연구가 나왔다는 사실, 규제·소송·시장 소식만 전함','n'],REL[2]];
+const relOf=it=>it.group==='title'?REL_T:REL;
+const TITLES=D.titles||[];
 const ST=[['direct','직접 인과 — 약이 부작용을 일으킨다고 조건 없이 말함','약이 주어: "유발한다", "위험을 높인다", "~ 때문이다", "원인이다" · causes, increases the risk, leads to'],
  ['possible','가능성 — 일으킬 수 있다 (인과 표현 + 누그러뜨리는 말)','"유발할 수 있다", "위험을 높일 가능성", "일으키는 것으로 추정" · may cause, could increase, appears to increase'],
  ['association','연관 — 함께 나타났다, 더 많았다 (원인이라고는 안 함)','"연관·관련이 있다", "위험이 높았다", "위험 4배", "위험비 2.3" · associated with, linked to, higher risk, HR 2.3'],
@@ -193,9 +197,15 @@ const PRACTICE=[
   why:'주어가 "위험"입니다(위험이 증가했다). 약이 주어인 "위험을 증가시켰다"와 다릅니다. 관찰한 결과를 전하므로 연관입니다.'},
  {id:'X12',group:'title',lang:'ko',bundles:[NA],sentence:'"위고비, 실명 유발?"…연구 결과 보니',key:{rel:'yes',st:'direct'},
   why:'물음표 제목은 물음표를 뗀 내용으로 답합니다("실명 유발" → 직접 인과). 물음표가 있다는 사실은 컴퓨터가 따로 셉니다.'},
+ {id:'X13',group:'title',lang:'ko',bundles:[PA],sentence:'체중 감량 주사 경고등…췌장염 위험 3배',key:{rel:'yes',st:'association'},
+  why:'서술어가 없지만 "위험 3배"는 위험의 크기를 비교한 표현입니다. 약이 위험을 "높인다"는 동사가 없으므로 연관입니다.'},
+ {id:'X14',group:'title',lang:'ko',bundles:[NA],sentence:'당뇨병 치료제, 시신경 손상 우려 제기',key:{rel:'yes',st:'possible'},
+  why:'"우려", "가능성", "위험"(크기 비교 없이)처럼 일어날 수 있다는 뜻의 명사만 있으면 가능성입니다.'},
+ {id:'X15',group:'title',lang:'ko',bundles:[PA],sentence:"'기적의 비만약'이라더니…주사 맞고 췌장염으로 입원",key:{rel:'juxt'},
+  why:'약을 맞은 일과 췌장염을 시간 순서로 나란히 놓았을 뿐, 위험·유발·연관 같은 관계 표현이 없습니다. 독자는 인과를 짐작하지만 제목이 말한 것은 아닙니다. 제목에만 있는 선택지입니다.'},
 ];
 
-let state={tab:'guide',idx:{S:0,X:0},answers:{},practice:{},slot:0,others:{},uid:null,isOwner:false,db:null,mode:'local',names:{}};
+let state={tab:'guide',idx:{S:0,X:0,T:0},answers:{},practice:{},slot:0,others:{},uid:null,isOwner:false,db:null,mode:'local',names:{}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -263,16 +273,17 @@ function der(a){if(!done(a))return null;const yes=a.rel==='yes';return{on:a.rel!
 function rl(it,r,broad){
  if(r==='ko'){if(!it.ko)return null;const c=broad?it.ko.broad_is_claim:it.ko.is_claim,s=broad?it.ko.broad_strength:it.ko.strength;return c&&s?s:'no_statement'}
  const e=it.en,c=broad?e.broad_is_claim:e.is_claim;let s=broad?e.broad_strength:e.strength;if(r==='en_rule'&&!s&&e.effect_measure)s='association';return c&&s?s:'no_statement'}
-const doneCount=()=>mine().filter(it=>done(ans(it.id))).length;
+const listOf=t=>t==='X'?PRACTICE:t==='T'?TITLES:mine();
+const doneCount=(t='S')=>listOf(t).filter(it=>done(ans(it.id))).length;
 
 /* ---------- rendering ---------- */
 function renderTabs(){
- const tabs=[['guide','안내',''],['X','연습',`${PRACTICE.filter(p=>(state.practice[p.id]||{}).checked).length}/${PRACTICE.length}`],['S','판정',state.slot?`${doneCount()}/${mine().length}`:''],['results','결과','']];
+ const tabs=[['guide','안내',''],['X','연습',`${PRACTICE.filter(p=>(state.practice[p.id]||{}).checked).length}/${PRACTICE.length}`],['S','판정',state.slot?`${doneCount()}/${mine().length}`:''],['T','제목',state.slot&&TITLES.length?`${doneCount('T')}/${TITLES.length}`:''],['results','결과','']];
  $('#tabs').innerHTML=tabs.map(([k,l,n])=>`<button role="tab" aria-selected="${state.tab===k}" data-tab="${k}">${esc(l)}${n?`<span class="cnt">${n}</span>`:''}</button>`).join('');
 }
 function render(){
  renderTabs();store(LS+'-ui',{tab:state.tab,idx:state.idx,practice:state.practice});
- $('#view').innerHTML=state.tab==='guide'?guide():state.tab==='results'?results():state.tab==='X'?practiceView():itemView();
+ $('#view').innerHTML=state.tab==='guide'?guide():state.tab==='results'?results():state.tab==='X'?practiceView():itemView(state.tab);
 }
 function opt(field,val,label,sub,cur,cls,key){return `<button class="opt ${cls||''}" data-field="${field}" data-val="${val}" aria-pressed="${cur===val}"><span>${key?`<span class="k">${key}</span>`:''}${esc(label)}</span>${sub?`<small>${esc(sub)}</small>`:''}</button>`}
 function slotPicker(){
@@ -296,17 +307,19 @@ function hardCases(){return `<ol>
  <li><b>물음표 제목</b>은 물음표를 떼고 판정합니다.</li>
  <li>위험이 <b>줄었다</b>는 내용도 같은 방식입니다. "위험이 낮았다"는 연관, "위험을 낮춘다"는 직접 인과.</li>
  <li>문장의 내용이 <b>사실인지는 묻지 않습니다.</b> 문장이 어떻게 말하는지만 답합니다.</li>
+ <li><b>서술어가 없는 제목</b>: "위험 N배 / 위험↑ / 위험 커"는 연관, "유발 / 부른다 / 위험 높여"는 직접 인과, "우려 / 가능성 / 위험"(크기 비교 없이) / "~할 수도"는 가능성, 시간 순서·나열뿐이면 "나란히 놓기만 함".</li>
  <li>기준에 없는 경우는 더 가까운 쪽을 고르고 <b>"확신 낮음"</b>을 체크한 뒤 메모를 남깁니다.</li></ol>`}
 function guide(){
  const m=D.meta,ov=Math.round(m.overlap_share*100);
  return `<section class="card"><h2>사전이 문장을 사람처럼 읽는지 확인합니다</h2>
- <p>문장 하나를 읽고 <b>두 가지</b>만 답합니다. ① 약과 부작용의 관계를 말하는가 ② 말한다면 얼마나 강하게. 컴퓨터(사전)의 답은 화면에 나오지 않습니다. 한 사람 몫은 약 70–85문장이고 30–40분쯤 걸립니다.</p>
+ <p>문장 하나를 읽고 <b>두 가지</b>만 답합니다. ① 약과 부작용의 관계를 말하는가 ② 말한다면 얼마나 강하게. 컴퓨터(사전)의 답은 화면에 나오지 않습니다. 한 사람 몫은 문장 약 70–85개와 기사 제목 ${TITLES.length}개이고 40–50분쯤 걸립니다.</p>
  <ol class="steps"><li><span><b>코더 번호를 고릅니다.</b> 전체의 약 ${ov}%는 모두가 판정하고(일치도 계산용), 나머지는 번호별로 나눠 판정합니다. 번호는 도중에 바꾸지 않습니다.</span></li>
  <li><span><b>'연습' 탭의 ${PRACTICE.length}문항</b>을 먼저 풉니다. 답을 고르면 기준에 따른 답과 이유가 나옵니다.</span></li>
  <li><span><b>'판정' 탭</b>에서 내 몫을 판정합니다. 판정하는 동안 서로 상의하지 않습니다.</span></li>
+ <li><span><b>'제목' 탭</b>에서 기사 제목 ${TITLES.length}개를 판정합니다. 제목은 수가 적어서 모든 코더가 전부 판정합니다.</span></li>
  <li><span>모두 끝나면 <b>'결과' 탭</b>에서 일치도를 확인하고 CSV를 내보냅니다.</span></li></ol>
  ${slotPicker()}
- ${state.slot?`<p class="note">내 몫: 문장 ${mine().length}개 (전체 ${m.n}개)</p>`:'<div class="warnbox">번호를 골라야 판정 문항이 열립니다.</div>'}
+ ${state.slot?`<p class="note">내 몫: 문장 ${mine().length}개 (전체 ${m.n}개) + 제목 ${TITLES.length}개</p>`:'<div class="warnbox">번호를 골라야 판정 문항이 열립니다.</div>'}
  <p class="note">${state.mode==='db'?'판정은 팀 공유 저장소에 사람별로 저장됩니다.':'지금은 이 브라우저에만 저장됩니다. 팀 공유 저장은 claude.ai에서 내 계정으로 이 페이지를 열 때 켜집니다.'}</p></section>
  <section class="card"><h3>무엇을 보고 답하나</h3><ul class="plain">
   <li><b>테두리 안의 문장 하나</b>만 판정합니다. 회색으로 나오는 앞뒤 문장과 기사 제목은 "이 약", "해당 질환"이 무엇을 가리키는지 알아보는 데만 씁니다.</li>
@@ -329,25 +342,27 @@ function itemBody(it,a,field){
  ${it.prev?`<div class="ctx">${hl(it.prev)}</div>`:''}<div class="sent" lang="${it.lang==='en'?'en':'ko'}">${hl(it.sentence)}</div>${it.next?`<div class="ctx">${hl(it.next)}</div>`:''}
  <p class="legend"><mark class="d" style="padding:0 4px;border-radius:3px;background:var(--accent-soft)">파랑</mark> 약 · <mark style="padding:0 4px;border-radius:3px;background:var(--warn-soft)">노랑</mark> 부작용. 색은 위치만 알려 줍니다. 정답 힌트가 아닙니다.</p>
  <div class="q"><label class="qt"><span class="step">①</span>이 문장이 약과 표시된 부작용의 관계를 말하나요?</label>
-  <div class="optcol">${REL.map(([v,l,s,c],i)=>opt(field+'rel',v,l,s,a.rel,c,q1?i+1:'')).join('')}</div></div>
+  <div class="optcol">${relOf(it).map(([v,l,s,c],i)=>opt(field+'rel',v,l,s,a.rel,c,q1?i+1:'')).join('')}</div></div>
  ${a.rel==='yes'?`<div class="q"><label class="qt"><span class="step">②</span>관계를 얼마나 강하게 말하나요?</label>
   <div class="hint">표현이 여럿이면 더 강한 쪽: 직접 인과 &gt; 가능성 &gt; 연관 &gt; 무관</div>
   <div class="optcol">${ST.map(([v,l,s],i)=>opt(field+'st',v,l,s,a.st,'',q2?i+1:'')).join('')}</div></div>`:''}
  <details class="sheet"><summary>헷갈릴 때 보는 기준</summary>${hardCases()}</details>
- ${d?`<div class="derived">내 답: ${esc(LABEL_KO[d.label])}${d.on==='no'?' (대상이 아님)':''}</div>`:''}`;
+ ${d?`<div class="derived">내 답: ${esc(LABEL_KO[d.label])}${d.on==='no'?' (대상이 아님)':a.rel==='juxt'?' (나란히 놓기만 함)':''}</div>`:''}`;
 }
-function itemView(){
- if(!state.slot)return `<section class="card"><h2>판정</h2><div class="warnbox">먼저 '안내' 탭에서 코더 번호를 고르세요.</div></section>`;
- const items=mine();if(!items.length)return `<section class="card"><h2>판정</h2><p>이 번호에 배정된 문장이 없습니다.</p></section>`;
- const i=Math.min(state.idx.S,items.length-1),it=items[i],a=ans(it.id),dc=doneCount();
+function itemView(tab){
+ const T=tab==='T',name=T?'제목':'판정';
+ if(!state.slot)return `<section class="card"><h2>${name}</h2><div class="warnbox">먼저 '안내' 탭에서 코더 번호를 고르세요.</div></section>`;
+ const items=listOf(tab);if(!items.length)return `<section class="card"><h2>${name}</h2><p>배정된 문항이 없습니다.</p></section>`;
+ const i=Math.min(state.idx[tab],items.length-1),it=items[i],a=ans(it.id),dc=doneCount(tab);
+ const head=T&&i===0?`<section class="card"><h3>기사 제목 ${items.length}개 전부를 모든 코더가 판정합니다</h3><p class="muted">제목은 서술어가 없는 경우가 많습니다. 낱말을 보충해 읽되(예: "A, B 위험 3배" = A 사용자에서 B 위험이 3배였다), 제목에 없는 내용을 본문에서 가져오지는 않습니다. '판정' 탭에서 이미 답한 제목은 답이 채워져 있습니다.</p></section>`:'';
  const nav=`<div class="navrow"><button class="btn" data-act="prev" ${i===0?'disabled':''}>← 이전</button><span class="pos">${i+1} / ${items.length}</span>
   <div class="progress"><i style="width:${dc/items.length*100}%"></i></div><span class="pos">완료 ${dc}</span><button class="btn" data-act="jump">다음 미완료</button>
   <button class="btn primary" data-act="next" ${i===items.length-1?'disabled':''}>다음 →</button></div>`;
  const extra=`<div class="q"><label class="check"><input type="checkbox" id="low" data-flag="low" ${a.low?'checked':''}>확신 낮음 — 나중에 함께 볼 문장으로 표시</label>
   <textarea id="note" placeholder="${a.low?'어느 쪽과 헷갈렸는지 한 줄 적어 주세요':'메모 (선택)'}">${esc(a.note||'')}</textarea>
   ${a.low&&!(a.note||'').trim()?'<div class="warnbox">확신이 낮을 때는 이유를 한 줄 남겨 주세요. 답이 갈린 문장을 볼 때 씁니다.</div>':''}</div>`;
- const fin=dc===items.length?'<div class="fb ok"><b>내 몫을 모두 판정했습니다.</b><p>\'결과\' 탭에서 일치도를 확인할 수 있습니다.</p></div>':'';
- return `${nav}${fin}<section class="card">${itemBody(it,a,'')}${extra}</section>${nav}`;
+ const fin=dc===items.length?`<div class="fb ok"><b>${T?'제목을 모두 판정했습니다.':'내 몫을 모두 판정했습니다.'}</b><p>${T||!TITLES.length||doneCount('T')===TITLES.length?"'결과' 탭에서 일치도를 확인할 수 있습니다.":"다음은 '제목' 탭입니다."}</p></div>`:'';
+ return `${head}${nav}${fin}<section class="card">${itemBody(it,a,'')}${extra}</section>${nav}`;
 }
 function practiceView(){
  const i=Math.min(state.idx.X,PRACTICE.length-1),it=PRACTICE[i],p=state.practice[it.id]||{},a=p.a||{};
@@ -356,7 +371,7 @@ function practiceView(){
  let fb='';
  if(p.checked){
   const k=it.key,diff=[];[['rel','①'],['st','②']].forEach(([f,n])=>{if((k[f]||'')!==(a[f]||''))diff.push(n)});
-  const key=k.rel==='yes'?LABEL_KO[k.st]:k.rel==='norel'?'아니오 — 관계를 말하지 않음':'아니오 — 대상이 아님';
+  const key=k.rel==='yes'?LABEL_KO[k.st]:k.rel==='norel'?'아니오 — 관계를 말하지 않음':k.rel==='juxt'?'아니오 — 나란히 놓기만 함':'아니오 — 대상이 아님';
   fb=`<div class="fb ${diff.length?'bad':'ok'}"><b>${diff.length?'기준에 따른 답은 "'+esc(key)+'"입니다':'기준과 같은 답입니다 ("'+esc(key)+'")'}</b><p>${esc(it.why)}</p></div>`;
  }
  return `<section class="card"><h2>연습 (지어낸 예시)</h2><p class="muted">실제 기사·논문 문장이 아니라 기준을 익히려고 만든 예시입니다. 답은 저장되지 않습니다.</p></section>${nav}
@@ -371,8 +386,8 @@ function results(){
  const C=coders(),ids=Object.keys(C);
  const prog=id=>{const s=C[id].slot,its=D.items.filter(it=>it.assign===0||it.assign===s);return `${its.filter(it=>done(C[id].answers[it.id]||{})).length}/${its.length}`};
  const D4=(id,it)=>der(C[id].answers[it.id]||{});
- let h=`<section class="card"><h2>결과</h2><div class="tbl"><table><thead><tr><th>코더</th><th>번호</th><th>완료</th></tr></thead><tbody>
-  ${ids.map(id=>`<tr><td>${esc(nameOf(id))}</td><td class="num">${C[id].slot||'–'}</td><td class="num">${prog(id)}</td></tr>`).join('')}</tbody></table></div>
+ let h=`<section class="card"><h2>결과</h2><div class="tbl"><table><thead><tr><th>코더</th><th>번호</th><th>판정</th><th>제목</th></tr></thead><tbody>
+  ${ids.map(id=>`<tr><td>${esc(nameOf(id))}</td><td class="num">${C[id].slot||'–'}</td><td class="num">${prog(id)}</td><td class="num">${TITLES.filter(it=>done(C[id].answers[it.id]||{})).length}/${TITLES.length}</td></tr>`).join('')}</tbody></table></div>
   <p class="note">일치도는 두 명 이상이 판정한 문장으로 계산합니다(Krippendorff α: .800 이상 채택, .667–.800 잠정, 그 아래는 기준을 고쳐 다시). 사전과의 비교는 내 몫을 다 끝내면 열립니다. 여기 숫자는 가중하지 않은 값이고, 보고용 숫자는 CSV를 내보내 <code>scripts/score_strength_validation.py</code>로 계산합니다.</p></section>`;
  h+=`<section class="card"><h3>코더끼리 얼마나 같은가</h3>`;
  [['① 관계를 말하는가 (세 답)',(id,it)=>{const a=C[id].answers[it.id]||{};return done(a)?a.rel:null}],['①+② 다섯 값 (직접 인과·가능성·연관·무관·관계 서술 없음)',(id,it)=>(D4(id,it)||{}).label],
@@ -407,29 +422,49 @@ function results(){
    <td>${RULERS.map(([r,name])=>rl(it,r)===null?'':esc(name.split(' (')[0])+': '+esc(LABEL_KO[rl(it,r)])).filter(Boolean).join('<br>')}</td>
    <td>${per.map(([id,d,a])=>a.note?esc(nameOf(id))+': '+esc(a.note):'').filter(Boolean).join('<br>')}</td></tr>`).join('')}</tbody></table></div></details>`;
  }
- h+=`</section><section class="card"><h3>내보내기</h3><p class="muted">모든 코더의 답과 사전의 값을 CSV로 저장합니다(문장 본문은 넣지 않습니다). 이 파일을 <code>python scripts/score_strength_validation.py &lt;CSV&gt;</code>에 넣습니다.</p><div class="navrow"><button class="btn primary" data-act="export">CSV 내보내기</button></div><textarea id="exportbox" hidden readonly style="min-height:160px;font-family:var(--mono);font-size:12px"></textarea></section>`;
+ h+='</section>';
+ if(TITLES.length){
+  const KT=['direct','possible','association','none','juxt','norel','off'],KTN={direct:'직접 인과',possible:'가능성',association:'연관',none:'무관',juxt:'나란히 놓기만 함',norel:'관계를 말하지 않음',off:'대상이 아님'};
+  const t7=(id,it)=>{const a=C[id].answers[it.id]||{};return done(a)?(a.rel==='yes'?a.st:a.rel):null};
+  h+=`<section class="card"><h3>제목 전수 판정 (${TITLES.length}개)</h3>`;
+  [['일곱 값 (네 강도 · 나란히 놓기만 함 · 관계를 말하지 않음 · 대상이 아님)',t7],['직접 인과인가 아닌가',(id,it)=>{const v=t7(id,it);return v?(v==='direct'?'direct':'other'):null}]].forEach(([label,f])=>{
+   const units=TITLES.map(it=>ids.map(id=>f(id,it)).filter(Boolean));const k=krippAlpha(units);
+   h+=`<p>${esc(label)}: α = <b>${f3(k.alpha)}</b> ${k.units?verdictAlpha(k.alpha):''} · 단순 일치율 ${pct(pairAgree(units.filter(u=>u.length>=2)))} · 제목 ${k.units}개</p>`;
+  });
+  if(state.slot&&doneCount('T')===TITLES.length||state.isOwner){
+   const maj={};TITLES.forEach(it=>{const v=ids.map(id=>t7(id,it)).filter(Boolean);if(!v.length)return;const c={};v.forEach(x=>c[x]=(c[x]||0)+1);const top=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(top.length>1&&top[0][1]===top[1][1])return;maj[it.id]=top[0][0]});
+   const n=Object.keys(maj).length,cnt=k=>Object.values(maj).filter(v=>v===k).length;
+   const lexHas=r=>TITLES.filter(it=>maj[it.id]&&rl(it,r,true)!=='no_statement').length;
+   h+=`<p class="muted">코더 다수의 답(동률 제외) ${n}개 기준. 사전은 넓은 필터.</p><div class="tbl"><table><thead><tr><th>사람이 읽은 값</th><th>제목 수</th><th>비율</th><th>이 가운데 한국어 사전도 같은 값</th></tr></thead><tbody>
+   ${KT.map(k=>{const its=TITLES.filter(it=>maj[it.id]===k),same=its.filter(it=>rl(it,'ko',true)===(['juxt','norel','off'].includes(k)?'no_statement':k)).length;return `<tr><td>${KTN[k]}</td><td class="num">${its.length}</td><td class="num">${pct(its.length/n)}${k==='direct'?' ('+ci(wilson(its.length,n))+')':''}</td><td class="num">${its.length?same+'/'+its.length:'–'}</td></tr>`}).join('')}
+   </tbody></table></div><p class="note">사람이 강도를 준 제목 ${cnt('direct')+cnt('possible')+cnt('association')+cnt('none')}개 · 한국어 사전이 강도를 준 제목 ${lexHas('ko')}개 · 영어 사전(번역문) ${lexHas('en')}개.</p>`;
+  }else h+=`<p class="note">제목을 다 끝내면(${state.slot?doneCount('T')+'/'+TITLES.length:'번호 미선택'}) 분포와 사전 비교가 열립니다.</p>`;
+  h+='</section>';
+ }
+ h+=`<section class="card"><h3>내보내기</h3><p class="muted">모든 코더의 답과 사전의 값을 CSV로 저장합니다(문장 본문은 넣지 않습니다). 이 파일을 <code>python scripts/score_strength_validation.py &lt;CSV&gt;</code>에 넣습니다.</p><div class="navrow"><button class="btn primary" data-act="export">CSV 내보내기</button></div><textarea id="exportbox" hidden readonly style="min-height:160px;font-family:var(--mono);font-size:12px"></textarea></section>`;
  return h;
 }
 function csv(){
  const C=coders(),yn=x=>x===null||x===undefined?'':x?'yes':'no',v=x=>x||'';
  const rows=[['round','task','item_id','group','lang','doc_id','stratum','stratum_pool','stratum_n','assign','coder','coder_slot','q_rel','q_strength','low_confidence','note','human_label',
-  'ko_is_claim','ko_strength','ko_broad_is_claim','ko_broad_strength','ko_question','en_is_claim','en_strength','en_broad_is_claim','en_broad_strength','en_effect_measure','en_strength_with_rule']];
- Object.entries(C).forEach(([cid,c])=>D.items.forEach(it=>{const a=c.answers[it.id];if(!a||!done(a))return;const d=der(a),k=it.ko,e=it.en;
-  rows.push(['4s','S',it.id,it.group,it.lang,it.doc_id,it.stratum,it.stratum_pool,it.stratum_n,it.assign,cid,c.slot,a.rel,d.strength,a.low?1:'',a.note||'',d.label,
+  'ko_is_claim','ko_strength','ko_broad_is_claim','ko_broad_strength','ko_question','en_is_claim','en_strength','en_broad_is_claim','en_broad_strength','en_effect_measure','en_strength_with_rule','doc_ids','lead_ko_strength','lead_en_strength']];
+ const lead=(it,r)=>(it.doc_ids||[]).map(x=>((it.lead||{})[x]||{})[r]||'none_found').join(';');
+ Object.entries(C).forEach(([cid,c])=>[['S',D.items],['T',TITLES]].forEach(([task,list])=>list.forEach(it=>{const a=c.answers[it.id];if(!a||!done(a))return;const d=der(a),k=it.ko,e=it.en,T=task==='T';
+  rows.push(['4s',task,it.id,it.group,it.lang,it.doc_id,T?'':it.stratum,T?'':it.stratum_pool,T?'':it.stratum_n,T?0:it.assign,cid,c.slot,a.rel,d.strength,a.low?1:'',a.note||'',d.label,
    k?yn(k.is_claim):'',k?v(k.strength):'',k?yn(k.broad_is_claim):'',k?v(k.broad_strength):'',k?yn(k.question):'',
-   yn(e.is_claim),v(e.strength),yn(e.broad_is_claim),v(e.broad_strength),v(e.effect_measure),v(e.strength_with_rule)])}));
+   yn(e.is_claim),v(e.strength),yn(e.broad_is_claim),v(e.broad_strength),v(e.effect_measure),v(e.strength_with_rule),T?it.doc_ids.join(';'):'',T?lead(it,'ko'):'',T?lead(it,'en'):''])})));
  return '\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
 }
 
 /* ---------- events ---------- */
-function current(){if(state.tab==='X')return{it:PRACTICE[Math.min(state.idx.X,PRACTICE.length-1)],practice:true};const items=mine();return{it:items[Math.min(state.idx.S,items.length-1)]}}
+function current(){if(state.tab==='X')return{it:PRACTICE[Math.min(state.idx.X,PRACTICE.length-1)],practice:true};const t=state.tab==='T'?'T':'S',items=listOf(t);return{it:items[Math.min(state.idx[t],items.length-1)]}}
 function applyField(a,field,val){a[field]=val;if(field==='rel'&&val!=='yes')delete a.st;return a}
 function setAnswer(field,val){
  const {it,practice}=current();if(!it)return;
  if(practice){const p=state.practice[it.id]||{};state.practice[it.id]={a:applyField({...(p.a||{})},field,val),checked:false};render()}
  else{state.answers[it.id]=applyField({...ans(it.id)},field,val);scheduleSave();render()}
 }
-function jump(){const items=mine(),n=items.length;for(let k=1;k<=n;k++){const j=(state.idx.S+k)%n;if(!done(ans(items[j].id))){state.idx.S=j;break}}render();scrollTo(0,0)}
+function jump(){const t=state.tab==='T'?'T':'S',items=listOf(t),n=items.length;for(let k=1;k<=n;k++){const j=(state.idx[t]+k)%n;if(!done(ans(items[j].id))){state.idx[t]=j;break}}render();scrollTo(0,0)}
 document.addEventListener('click',async e=>{
  const tab=e.target.closest('[data-tab]');if(tab){state.tab=tab.dataset.tab;render();scrollTo(0,0);return}
  const sl=e.target.closest('[data-slot]');if(sl){state.slot=+sl.dataset.slot;state.idx.S=0;scheduleSave();render();return}
@@ -449,15 +484,15 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.flag;if(!f||state.tab==='X')return;const {it}=current();state.answers[it.id]={...ans(it.id),[f]:e.target.checked};scheduleSave();render()});
 let noteTimer;document.addEventListener('input',e=>{if(e.target.id==='note'&&state.tab!=='X'){const {it}=current();state.answers[it.id]={...ans(it.id),note:e.target.value};clearTimeout(noteTimer);noteTimer=setTimeout(scheduleSave,400)}});
 document.addEventListener('keydown',e=>{
- if(!['S','X'].includes(state.tab)||/TEXTAREA|SELECT|INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
- if(state.tab==='S'&&!state.slot)return;
- const t=state.tab,n=t==='X'?PRACTICE.length:mine().length;
+ if(!['S','X','T'].includes(state.tab)||/TEXTAREA|SELECT|INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(state.tab!=='X'&&!state.slot)return;
+ const t=state.tab,n=listOf(t).length;
  if(e.key==='ArrowRight'&&state.idx[t]<n-1){state.idx[t]++;render();scrollTo(0,0)}
  else if(e.key==='ArrowLeft'&&state.idx[t]>0){state.idx[t]--;render();scrollTo(0,0)}
- else if(e.key==='Enter'&&t==='S'){e.preventDefault();jump()}
+ else if(e.key==='Enter'&&t!=='X'){e.preventDefault();jump()}
  else if(/^[1-4]$/.test(e.key)){
   const {it,practice}=current();if(!it)return;const a=practice?((state.practice[it.id]||{}).a||{}):ans(it.id),k=+e.key-1;
-  if(!a.rel){if(REL[k])setAnswer('rel',REL[k][0])}
+  if(!a.rel){const R=relOf(it);if(R[k])setAnswer('rel',R[k][0])}
   else if(a.rel==='yes'&&!a.st){if(ST[k])setAnswer('st',ST[k][0])}
  }
 });

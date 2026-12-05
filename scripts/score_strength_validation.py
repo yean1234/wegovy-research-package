@@ -21,6 +21,14 @@ Reported
                 'association' decides whether the rule can move from sensitivity analysis to main analysis.
   en vs en_rule on the same sentences, so the change the rule makes is visible.
 
+  title_census  every article title, coded by every coder (rows with task T). Seven values: the four
+                strengths, juxt (drug and event only placed side by side: the reader has to guess the relation),
+                norel, off. Reported: reliability, the distribution of the majority value, the share of
+                direct-causal titles with a Wilson interval, how many of the titles people read a strength
+                into the lexicons also code, and the main statement per article with the headline-first rule
+                of Yu et al. (2020, Fig. 2): the title's human label if it has a strength, otherwise the
+                lexicon label of the first two body sentences.
+
 Raw and weighted numbers (weights = stratum pool / scored sentences of the stratum; a stratified random
 sample gives unbiased weighted estimates for every ruler, whichever ruler defined the strata). Weighted
 intervals: bootstrap inside strata. Recall is recall within the pool: sentences that name one of the four
@@ -30,11 +38,19 @@ Output: strength_validation.json (numbers and item ids only, no sentence text).
 """
 import argparse, collections, csv, json, pathlib
 
-from score_lexicon_validation import (LABELS, STRENGTHS, binary, bootstrap_weighted, human_label, kripp_alpha, label_metrics, majority,
+from score_lexicon_validation import (LABELS, STRENGTHS, binary, bootstrap_weighted, kripp_alpha, label_metrics, majority,
                                       pair_agreement, ratio, verdict, wilson)
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 RULERS = ('ko', 'en', 'en_rule')
+NO_STATEMENT = ('norel', 'off', 'juxt')          # juxt is offered for titles only
+SEVEN = STRENGTHS + ['juxt', 'norel', 'off']
+
+
+def human_label(row):
+    if row.get('q_rel') == 'yes':
+        return row.get('q_strength') if row.get('q_strength') in STRENGTHS else None
+    return 'no_statement' if row.get('q_rel') in NO_STATEMENT else None
 
 
 def ruler_views(r):
@@ -53,16 +69,19 @@ def ruler_views(r):
     return v
 
 
-def read_codes(paths):
+def read_codes(paths, task='S'):
     items = {}
     for p in paths:
         with open(p, encoding='utf-8-sig', newline='') as f:
             for r in csv.DictReader(f):
-                if r.get('task') != 'S' or not r.get('q_rel') or human_label(r) is None:
+                if r.get('task') != task or not r.get('q_rel') or human_label(r) is None:
                     continue
                 it = items.setdefault(r['item_id'], {'group': r['group'], 'stratum': r['stratum'], 'pool': int(r['stratum_pool'] or 0), 'coders': {},
-                                                     'effect_measure': r.get('en_effect_measure') or None, **ruler_views(r)})
-                it['coders'][r['coder']] = {'rel': r['q_rel'], 'on': 'yes' if r['q_rel'] != 'off' else 'no', 'label': human_label(r),
+                                                     'effect_measure': r.get('en_effect_measure') or None, **ruler_views(r),
+                                                     'doc_ids': [x for x in (r.get('doc_ids') or '').split(';') if x],
+                                                     'lead': {k: (r.get(f'lead_{k}_strength') or '').split(';') for k in ('ko', 'en')}})
+                it['coders'][r['coder']] = {'rel': r['q_rel'], 'seven': r['q_strength'] if r['q_rel'] == 'yes' else r['q_rel'],
+                                            'on': 'yes' if r['q_rel'] != 'off' else 'no', 'label': human_label(r),
                                             'strength': r['q_strength'] if r['q_rel'] == 'yes' else None, 'low': bool(r.get('low_confidence'))}
     return items
 
@@ -116,14 +135,52 @@ def effect_measure_rule(items):
     return out
 
 
+def title_census(items):
+    if not items:
+        return None
+    vals = list(items.values())
+    seven = [[c['seven'] for c in it['coders'].values()] for it in vals]
+    rel = {}
+    for name, units in (('seven values', seven), ('direct causal or not', [['direct' if v == 'direct' else 'other' for v in u] for u in seven])):
+        k = kripp_alpha(units)
+        rel[name] = {**k, 'verdict': verdict(k['alpha']) if k['units'] else 'no title coded by two or more coders', 'simple_agreement': pair_agreement([u for u in units if len(u) >= 2])}
+    maj = {i: majority(c['seven'] for c in it['coders'].values()) for i, it in items.items()}
+    scored = {i: v for i, v in maj.items() if v}
+    n, dist = len(scored), collections.Counter(scored.values())
+    human_strength = [i for i, v in scored.items() if v in STRENGTHS]
+    lex = {}
+    for r in ('ko_broad', 'en_broad'):
+        has = [i for i in human_strength if items[i][r] and items[i][r]['label'] != 'no_statement']
+        lex[r] = {'titles_people_read_a_strength_into': len(human_strength), 'lexicon_codes_a_strength': len(has), 'same_strength': sum(items[i][r]['label'] == scored[i] for i in has),
+                  'lexicon_codes_a_strength_where_people_see_none': sum(1 for i, v in scored.items() if v not in STRENGTHS and items[i][r] and items[i][r]['label'] != 'no_statement')}
+    main_, src = collections.Counter(), collections.Counter()
+    for i, v in scored.items():
+        it = items[i]
+        for k, doc in enumerate(it['doc_ids'] or [i]):
+            lead = it['lead']['ko'][k] if k < len(it['lead']['ko']) else ''
+            if v in STRENGTHS:
+                main_[v] += 1; src['title'] += 1
+            elif lead in STRENGTHS:
+                main_[lead] += 1; src['lead (Korean lexicon)'] += 1
+            else:
+                main_['no_statement'] += 1; src['none'] += 1
+    return {'titles': len(items), 'coders_per_title': dict(sorted(collections.Counter(len(it['coders']) for it in vals).items())), 'ties_left_out': len(items) - n,
+            'reliability': rel, 'majority_value': {k: dist.get(k, 0) for k in SEVEN},
+            'direct_causal_titles': {'k': dist.get('direct', 0), 'n': n, 'share': ratio(dist.get('direct', 0), n), 'ci95': wilson(dist.get('direct', 0), n)},
+            'titles_with_a_stated_relation': {'k': len(human_strength), 'n': n, 'share': ratio(len(human_strength), n), 'ci95': wilson(len(human_strength), n)},
+            'juxtaposition_only': {'k': dist.get('juxt', 0), 'n': n, 'share': ratio(dist.get('juxt', 0), n), 'ci95': wilson(dist.get('juxt', 0), n)},
+            'reader_based_three_categories_adams2017': {'direct': dist.get('direct', 0), 'moderate (possible + association)': dist.get('possible', 0) + dist.get('association', 0), 'none': dist.get('none', 0)},
+            'lexicon_on_titles': lex, 'article_main_statement_headline_first': {'label': dict(main_), 'from': dict(src)}}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('csv', nargs='+')
     ap.add_argument('--out', default=str(REPO / 'strength_validation.json'))
     a = ap.parse_args(argv)
-    items = read_codes(a.csv)
-    if not items:
-        raise SystemExit('no rows (task S) with a complete answer in the given files')
+    items, titles = read_codes(a.csv), read_codes(a.csv, 'T')
+    if not items and not titles:
+        raise SystemExit('no rows (task S or T) with a complete answer in the given files')
     ties = add_reference(items)
     vals = list(items.values())
     groups = sorted({it['group'] for it in vals})
@@ -135,7 +192,7 @@ def main(argv=None):
            'reliability': reliability(items),
            'ruler_vs_reference': {v: compare(vals, v) for v in views},
            'ruler_vs_reference_by_group': {v: {g: compare([it for it in vals if it['group'] == g], v) for g in groups} for v in RULERS},
-           'effect_measure_rule': effect_measure_rule(vals),
+           'effect_measure_rule': effect_measure_rule(vals), 'title_census': title_census(titles),
            'disagreements': [{'item_id': i, 'group': it['group'], 'stratum': it['stratum'], 'human': it['ref']['label'],
                               **{r: it[r]['label'] for r in RULERS if it.get(r)}}
                              for i, it in sorted(items.items()) if it['ref']['label'] and any(it.get(r) and it[r]['label'] != it['ref']['label'] for r in RULERS)]}
@@ -152,6 +209,9 @@ def main(argv=None):
         for lab, x in m['label']['per_label'].items():
             print(f"    {lab:13s} precision {x['precision']} (n={x['computer_says']})  recall weighted {x['recall_weighted']}")
     print('effect-measure rule', res['effect_measure_rule']['all'])
+    if res['title_census']:
+        t = res['title_census']
+        print('titles', t['titles'], '| alpha', {k: v['alpha'] for k, v in t['reliability'].items()}, '| majority', t['majority_value'], '| direct', t['direct_causal_titles'])
     print('wrote', a.out)
     return res
 

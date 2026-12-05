@@ -209,6 +209,8 @@ main은 성분·주제상 주 분석 후보, conditional은 추가 확인 필요
 | 강도 사전 검증 표본 (짧은 양식) | `make_strength_validation_sample.py` → `validation/build_site_strength.py` | `validation/sample_strength.json`, `index_strength.html` | 아니오 (문장 포함) |
 | 강도 사전 검증 채점 | `score_strength_validation.py <CSV>` | `strength_validation.json` | 예 (문장 없음) |
 | 외부 말뭉치 대조 (Yu 외 2019) | `benchmark_yu2019.py --corpus <CSV>` | `results/yu2019_benchmark.json` | 아니오 (results/) |
+| 기사별 주된 서술, 제목 우선 (Yu 외 2020 방식, 탐색) | `main_statement.py --corpus-dir <dir>` | `results/main_statement.json` | 아니오 (results/) |
+| 제목의 부작용 표현 키니스 (탐색) | `title_keyness.py [--mesh]` | `results/title_keyness.json` | 아니오 (results/) |
 
 ### 2026-12-03에 실제로 돌린 것
 

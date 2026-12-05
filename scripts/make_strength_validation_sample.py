@@ -26,6 +26,13 @@ PER_STRATUM sentences per stratum, fixed seed. Every item carries its stratum's 
 scorer can weight (a stratified random sample gives unbiased weighted estimates for either ruler).
 Assignment as in round 3: OVERLAP of each stratum to every coder, the rest dealt to SLOTS coders.
 
+Title census (added after the first draw, docs/strength_validation.md "제목 전수 판정"): every analysed
+article title, coded by every coder. Titles are mostly verbless noun phrases the lexicons cannot read, there
+are only 58 of them, and the studies that compared headlines with texts coded headlines by hand (Sumner et al.
+2014; Buhse et al. 2018; Yu et al. 2020 annotated 700 headlines). Each title item carries the lexicon labels
+of the article's first two body sentences, for the headline-first aggregation of Yu et al. (2020, Fig. 2).
+The census does not touch the random draw: the sample items and their assignment stay exactly as they were.
+
 Output: validation/sample_strength.json (not redistributed: article sentences and abstract sentences).
     python scripts/make_strength_validation_sample.py [--per-stratum 8]
     python validation/build_site_strength.py
@@ -97,6 +104,46 @@ def pool_units(lex):
     return units, {'papers': meta['papers']['n'], 'articles': meta['articles']['with_body_and_translation']}
 
 
+def item_id(group, doc_id, sentence):
+    return 'S5-' + group[0].upper() + hashlib.sha1(f"{doc_id}|{claims.normalize_text(sentence)}".encode()).hexdigest()[:10]
+
+
+def strongest(labels):
+    order = ['direct', 'possible', 'association', 'none']
+    labels = [x for x in labels if x in order]
+    return min(labels, key=order.index) if labels else ''
+
+
+def title_census(docs, lex, known_ids=()):
+    """One item per distinct title. A title that is also in the random sample keeps that item's id, so an
+    answer given in either place counts once."""
+    lead, items, seen = {}, [], {}
+    for d in docs:
+        if d['group'] == 'body':
+            ko = [claims.code_sentence(r['text_ko'], None, lex, **BROAD) for r in d['rows'][:2]]
+            en = [claims_en.code_sentence(r['text_en'], **BROAD) for r in d['rows'][:2]]
+            lead[d['doc_id']] = {'ko': strongest(c['strength'] for c in ko if c['is_claim']), 'en': strongest(c['strength'] for c in en if c['is_claim'])}
+    known = set(known_ids)
+    for d in docs:
+        if d['group'] != 'title' or not d['rows']:
+            continue
+        r = d['rows'][0]
+        key = claims.normalize_text(r['text_ko'])
+        if key in seen:                       # syndicated copy: same title, another article
+            seen[key]['doc_ids'].append(d['doc_id'])
+            seen[key]['lead'][d['doc_id']] = lead.get(d['doc_id'], {'ko': '', 'en': ''})
+            continue
+        ids = [item_id('title', d['doc_id'], r['text_ko'])]
+        uid = next((i for i in ids if i in known), ids[0])
+        codes = bundles_ko(r['text_ko'], lex) or d['bundles']
+        it = {'id': uid, 'task': 'T', 'group': 'title', 'doc_id': d['doc_id'], 'doc_ids': [d['doc_id']], 'lang': 'ko', 'sentence': r['text_ko'], 'prev': '', 'next': '', 'doc_title': '',
+              'bundles': [{'code': b, 'ko': GROUP_KO[b]} for b in codes], 'ko': ko_view(r['text_ko'], lex), 'en': en_view(r['text_en']),
+              'lead': {d['doc_id']: lead.get(d['doc_id'], {'ko': '', 'en': ''})}}
+        seen[key] = it
+        items.append(it)
+    return sorted(items, key=lambda x: x['id'])
+
+
 def build(units, lex, per_stratum=PER_STRATUM, seed=SEED):
     strata, seen = collections.defaultdict(list), set()
     for u in units:
@@ -112,7 +159,7 @@ def build(units, lex, per_stratum=PER_STRATUM, seed=SEED):
         codes = bundles_ko(u['sentence'], lex) if u['lang'] == 'ko' else bundles_en(u['sentence'])
         if not codes:
             continue
-        uid = 'S5-' + u['group'][0].upper() + hashlib.sha1(f"{u['doc_id']}|{key[1]}".encode()).hexdigest()[:10]
+        uid = item_id(u['group'], u['doc_id'], u['sentence'])
         item = {'id': uid, 'group': u['group'], 'doc_id': u['doc_id'], 'lang': u['lang'], 'sentence': u['sentence'], 'prev': u['prev'], 'next': u['next'],
                 'doc_title': u['doc_title'], 'stratum': st, 'bundles': [{'code': b, 'ko': GROUP_KO[b]} for b in codes], 'ko': ko, 'en': en}
         strata[(u['group'], st)].append(item)
@@ -138,12 +185,14 @@ def main(argv=None):
     lex = claims.load_lexicon()
     units, src = pool_units(lex)
     items, pool = build(units, lex, a.per_stratum)
+    titles = title_census(A.load()[0], lex, [it['id'] for it in items])
     meta = {'round': '4-short', 'what': 'strength coding of sentences, both rulers', 'lexicon_ko_version': lex.data.get('version'), 'seed': SEED, 'slots': SLOTS,
             'overlap_share': OVERLAP, 'per_stratum': a.per_stratum, 'source': src, 'pool': pool, 'n': len(items),
             'sample': {g: dict(collections.Counter(it['stratum'] for it in items if it['group'] == g)) for g in GROUPS},
-            'all_coders': sum(it['assign'] == 0 for it in items)}
+            'all_coders': sum(it['assign'] == 0 for it in items), 'titles': len(titles),
+            'titles_also_in_sample': len({t['id'] for t in titles} & {it['id'] for it in items})}
     OUT.mkdir(exist_ok=True)
-    (OUT / 'sample_strength.json').write_text(json.dumps({'meta': meta, 'items': items}, ensure_ascii=False, indent=1), encoding='utf-8')
+    (OUT / 'sample_strength.json').write_text(json.dumps({'meta': meta, 'items': items, 'titles': titles}, ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(meta, ensure_ascii=False, indent=1))
     print('sentences per coder slot', {s: sum(it['assign'] in (0, s) for it in items) for s in range(1, SLOTS + 1)})
     return meta
