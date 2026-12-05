@@ -226,3 +226,18 @@ main은 성분·주제상 주 분석 후보, conditional은 추가 확인 필요
 3. 본문 전체가 있는 PC에서 `make_lexicon_validation_sample.py` → `build_site_lexicon.py`로 4차 페이지를 만들고 코딩한다. 번역이 끝난 뒤에 만들어야 초록 문장이 표본에 들어간다.
 4. `score_lexicon_validation.py`의 결과를 보고 사전을 고칠지 정한다. 고칠 후보는 `docs/lexicon_changes.md` 7.4절에 적어 두었다.
 5. 확정 목록으로 `analyze_rq.py`를 돌린다.
+
+## 13. 영어 사전 하나로 세 집단 재기: 기사를 영어로 번역 (2026-12-05)
+
+교수님 피드백(영어 사전의 출처 논문이 믿을 만하면 영어 사전을 기준으로 삼기)에 따라, 초록은 영어 원문 그대로, 기사 본문·제목은 영어로 번역해 **같은 영어 사전**으로 잰다. 절차·근거·보존 확인 결과는 `docs/translation_method.md`에 있다.
+
+| 파일 | 하는 일 |
+|---|---|
+| `scripts/translate_articles.py` | 용어 고정 → 공개 번역 모델 2개의 후보 6개 → 원문과 뜻이 가장 가까운 후보(LaBSE) 선택. 출력 `scripts/article_translations.json`은 올리지 않는다 |
+| `scripts/claims_en.py` | 영어 주장 문장 필터, Sumner 2014 강도(`certainty_lexicon_en.json`), 영어 조건 사전 2종 |
+| `config/lexicon_en_conditions.yaml` | 선행 레포에 있던 영어 조건 사전(그대로 복사). 민감도 분석용 |
+| `scripts/analyze_rq_en.py` | RQ1~RQ3 + "원문 라벨 vs 번역문 라벨" 보존 확인. 출력 `results/rq_en_results.json` |
+| `scripts/roundtrip_check.py` | 번역문을 다시 한국어로 옮겨 한국어 사전으로 재는 왕복 확인 |
+| `scripts/plot_rq_en.py` | 그림 3장 (`results/en_*.png`) |
+
+2026-12-05 실행은 **시험 실행**이다. 컴퓨터 판정을 통과한 연구 보도 98건 중 본문을 받을 수 있었던 58건(AI 수집 규칙 `RESPECT_AI_RULES=1`로 40건 제외)과 컴퓨터 선별 논문 153편을 썼다. 사람이 확정한 목록으로 다시 돌려야 한다.

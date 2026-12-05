@@ -17,6 +17,9 @@ scripts/papers_v2_internal.json
 scripts/raw_html/
 scripts/news_candidates_fullperiod.json
 scripts/abstract_translations.json
+# English pivot (2026-12-05): translated article sentences and the article list they came from
+scripts/article_translations.json
+scripts/pivot_candidates.json
 validation/sample_round3.json
 validation/index_round3.html
 # round 2 (2026-11-16)

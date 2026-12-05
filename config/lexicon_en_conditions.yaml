@@ -1,0 +1,60 @@
+# English condition lexicon for the English-pivot analysis (scripts/claims_en.py, scripts/analyze_rq_en.py).
+# Copied UNCHANGED from yean1234/TextMining-med-claim-trace, config/lexicon_en.yaml (commit 36c4e85), keys
+# `conditions` and `design`. The strength part of that file is not copied: strength is measured with
+# scripts/certainty_lexicon_en.json (Sumner 2014 coding manual, verified entries).
+# Item syntax as in config/lexicon_ko.yaml: 're:<regex>' (case-insensitive).
+conditions:
+  population:
+  - re:\baged?\s+\d
+  - re:\b(adults?|children|adolescents?|pregnan\w*|women|men|patients|participants|older)\b
+  animal:
+  - re:\b(mice|mouse|murine|rats?|animals?)\b
+  sample_size:
+  - re:\b\d[\d,]*\s+(participants|patients|individuals|children|adults|women|men|persons|pairs)\b
+  dose:
+  - re:\b\d+(\.\d+)?\s*(mg|µg|mcg|IU)\b
+  - re:\bdos(e|es|age|ing)\b
+  duration:
+  - re:\b\d+(\.\d+)?\s*(years?|months?|weeks?)\b
+  - re:\bcumulative\b
+  - re:\blong-term\b
+  - re:\bfollow-up\b
+  design:
+  - re:\b(cohort|randomi[sz]ed|trial|meta-analysis|case-control|sibling|single-center|single-centre|matched)\b
+  effect_size:
+  - re:\b(HR|OR|RR|hazard ratio|odds ratio|relative risk|95%\s*CI)\b
+  limitation:
+  - re:\b(limitation|confound\w*|further (research|studies)|caution|cannot (establish|infer|determine))\b
+design:
+  meta:
+  - re:\bmeta-?analys
+  - re:\bsystematic\s+review
+  rct:
+  - re:\brandomi[sz]ed\b
+  - re:\bplacebo-controlled\b
+  animal:
+  - re:\b(mice|mouse|murine|rats?|rodents?|zebrafish|drosophila|primates?|in\s+vivo)\b
+  in_vitro:
+  - re:\bin\s+vitro\b
+  - re:\bcell\s+lines?\b
+  - re:\bcultured\s+cells\b
+  case_report:
+  - re:\bcase\s+(report|series)\b
+  pharmacovigilance:
+  - re:\b(adverse\s+event\s+reporting|FAERS|VigiBase|EudraVigilance|disproportionality|pharmacovigilance)\b
+  review:
+  - re:\breview\b
+  - re:\bcommentary\b
+  observational:
+  - re:\bcohort\b
+  - re:\bretrospective\b
+  - re:\bprospective\b
+  - re:\bregistry\b
+  - re:\bcase-control\b
+  - re:\bcross-sectional\b
+  - re:\bpopulation-based\b
+  - re:\bsibling\b
+  - re:\belectronic\s+health\s+records?\b
+  - re:\btarget\s+trial\s+emulation\b
+  - re:\bmatched\b
+  - re:\bobservational\b
