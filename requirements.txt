@@ -14,6 +14,6 @@ scipy>=1.10
 # pip install torch transformers sentencepiece   (CPU wheel: pip install torch --index-url https://download.pytorch.org/whl/cpu)
 # English abstract preprocessing (preprocess_abstracts.py)
 beautifulsoup4>=4.9
-nltk>=3.9               # PunktTokenizer; also run once: python -m nltk.downloader punkt_tab
+nltk>=3.9               # PunktTokenizer + stop words; also run once: python -m nltk.downloader punkt_tab stopwords
 # Tests
 pytest>=7.4

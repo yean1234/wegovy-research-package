@@ -16,6 +16,10 @@ RQ1 (bundles pooled)  share of claim sentences that are direct / possible / asso
                       Intervals: bootstrap over documents (2000 resamples), because sentences of one
                       document are not independent. Plus title vs body: log-odds words (Monroe et al. 2008)
                       and a Naive Bayes title/body sentence classifier, folds split by article.
+                      Lexicon v3 annotations (rq1_annotation_sensitivity): the same shares after leaving out
+                      (a) claims whose cue says the risk goes DOWN, (b) claims the text attributes to someone
+                      else, (c) sentences that end in a question mark. The main RQ1 numbers do not change;
+                      these show how much of each group's share rests on such sentences.
 RQ2 (per bundle)      share of documents in which each condition category (population, dose, duration,
                       design, limitation) occurs, per bundle and group, with document counts.
                       Plus words with the highest PMI with the drug name (exploratory).
@@ -116,34 +120,46 @@ def load_documents(articles_file=None):
 
 
 # ---------------------------------------------------------------- RQ1
-def code_documents(docs, lex):
+# Lexicon v3 marks every coded claim with a direction and an attribution flag without changing its strength
+# (docs/lexicon_changes.md 6.2). Each variant leaves one kind of sentence out of the RQ1 denominator.
+# 'mixed' direction (increase and decrease cues of equal strength in one sentence) stays in.
+VARIANTS = {
+    'excluding_decrease_direction': lambda c: c.get('direction') != 'decrease',   # "자살 위험을 낮춘다"
+    'excluding_attributed': lambda c: not c.get('attributed'),                    # "~다고 밝혔다", "~다는 연구 결과"
+    'excluding_questions': lambda c: not c.get('question'),                       # "위고비, 췌장염 유발?"
+}
+
+
+def strength_counts(coded, keep=None):
+    return collections.Counter(c['strength'] for c in coded if c['is_claim'] and c['strength'] and (keep is None or keep(c)))
+
+
+def code_documents(docs, lex, **filter_kw):
+    """Code every sentence of every document. Returns new dicts; the input list is not changed.
+    filter_kw goes to claims.code_sentence (broad_outcome / broad_drug for the sensitivity run)."""
+    out = []
     for d in docs:
-        coded = [claims.code_sentence(s, None, lex) for s in d['sentences']]
-        d['coded'] = coded
-        d['n_claims'] = sum(c['is_claim'] for c in coded)
-        d['strength'] = collections.Counter(c['strength'] for c in coded if c['is_claim'] and c['strength'])
-        d['uncoded_claims'] = sum(1 for c in coded if c['is_claim'] and not c['strength'])
-        d['conditions'] = {k: any(c['conditions'].get(k) for c in coded) for k in CONDITIONS}
-        d['hedge_sentences'] = sum(bool(c['hedges']) for c in coded)
-        d['booster_sentences'] = sum(bool(c['boosters']) for c in coded)
-    return docs
+        coded = [claims.code_sentence(s, None, lex, **filter_kw) for s in d['sentences']]
+        out.append({**d, 'coded': coded, 'n_claims': sum(c['is_claim'] for c in coded),
+                    'strength': strength_counts(coded),
+                    'variants': {name: strength_counts(coded, keep) for name, keep in VARIANTS.items()},
+                    'uncoded_claims': sum(1 for c in coded if c['is_claim'] and not c['strength']),
+                    'conditions': {k: any(c['conditions'].get(k) for c in coded) for k in CONDITIONS},
+                    'hedge_sentences': sum(bool(c['hedges']) for c in coded),
+                    'booster_sentences': sum(bool(c['boosters']) for c in coded)})
+    return out
 
 
 def code_broad(docs, lex):
     """Same coding with the broad term lists (drug class words such as '비만약', outcome words such as '실명').
     Titles rarely repeat the exact drug and diagnosis, so the narrow filter leaves few title sentences."""
-    out = []
-    for d in docs:
-        coded = [claims.code_sentence(s, None, lex, broad_outcome=True, broad_drug=True) for s in d['sentences']]
-        out.append({**d, 'coded': coded, 'n_claims': sum(c['is_claim'] for c in coded),
-                    'strength': collections.Counter(c['strength'] for c in coded if c['is_claim'] and c['strength']),
-                    'hedge_sentences': d['hedge_sentences'], 'booster_sentences': d['booster_sentences']})
-    return out
+    return code_documents(docs, lex, broad_outcome=True, broad_drug=True)
 
 
-def shares(ds):
-    tot = sum(sum(d['strength'].values()) for d in ds)
-    return {s: (sum(d['strength'][s] for d in ds) / tot if tot else float('nan')) for s in STRENGTHS}
+def shares(ds, variant=None):
+    counts = [d['variants'][variant] if variant else d['strength'] for d in ds]
+    tot = sum(sum(c.values()) for c in counts)
+    return {s: (sum(c[s] for c in counts) / tot if tot else float('nan')) for s in STRENGTHS}
 
 
 def bootstrap(ds, fn, n=2000, seed=SEED):
@@ -171,6 +187,34 @@ def rq1(docs):
                   'ci95_bootstrap_over_documents': bootstrap(ds, shares) if len(ds) >= 5 else {},
                   'documents_with_direct_claim': sum(d['strength']['direct'] > 0 for d in ds),
                   'sentences_with_hedge': sum(d['hedge_sentences'] for d in ds), 'sentences_with_booster': sum(d['booster_sentences'] for d in ds)}
+    return out
+
+
+def rq1_annotation_sensitivity(docs):
+    """Per group: how many coded claim sentences carry each v3 annotation, and the RQ1 shares without them.
+    `change_vs_all` is the variant share minus the main share (positive: the category grows when the
+    sentences are left out)."""
+    out = {}
+    for g in GROUPS:
+        ds = [d for d in docs if d['group'] == g]
+        coded = [c for d in ds for c in d['coded'] if c['is_claim'] and c['strength']]
+        if not coded:
+            continue
+        main = shares(ds)
+        row = {'coded_claim_sentences': len(coded),
+               'direction': dict(collections.Counter(c.get('direction') or 'unmarked' for c in coded)),
+               'direction_by_strength': {s: dict(collections.Counter(c.get('direction') or 'unmarked' for c in coded if c['strength'] == s)) for s in STRENGTHS if any(c['strength'] == s for c in coded)},
+               'attributed': sum(bool(c.get('attributed')) for c in coded),
+               'attributed_by_strength': {s: sum(bool(c.get('attributed')) for c in coded if c['strength'] == s) for s in STRENGTHS},
+               'question': sum(bool(c.get('question')) for c in coded)}
+        for name in VARIANTS:
+            kept = sum(sum(d['variants'][name].values()) for d in ds)
+            sh = shares(ds, name)
+            row[name] = {'coded_claim_sentences': kept, 'left_out': len(coded) - kept,
+                         'share_of_coded_claim_sentences': {k: round(v, 3) for k, v in sh.items() if not math.isnan(v)},
+                         'change_vs_all': {k: round(v - main[k], 3) for k, v in sh.items() if not math.isnan(v)},
+                         'ci95_bootstrap_over_documents': bootstrap(ds, lambda xs, name=name: shares(xs, name)) if len(ds) >= 5 else {}}
+        out[g] = row
     return out
 
 
@@ -336,8 +380,11 @@ def main(argv=None):
     lex = claims.load_lexicon()
     docs, meta = load_documents(a.articles)
     docs = code_documents(docs, lex)
-    res = {'meta': {**meta, 'seed': SEED, 'documents': dict(collections.Counter(d['group'] for d in docs))},
-           'rq1': rq1(docs), 'rq1_broad_terms_sensitivity': rq1(code_broad(docs, lex)), 'rq1_title_vs_body': title_vs_body(docs, lex), 'rq2': rq2(docs), 'rq2_drug_pmi': drug_pmi(docs, lex), 'rq3': rq3(docs),
+    broad = code_broad(docs, lex)
+    res = {'meta': {**meta, 'seed': SEED, 'lexicon_version': lex.data.get('version'), 'documents': dict(collections.Counter(d['group'] for d in docs))},
+           'rq1': rq1(docs), 'rq1_broad_terms_sensitivity': rq1(broad),
+           'rq1_annotation_sensitivity': rq1_annotation_sensitivity(docs), 'rq1_annotation_sensitivity_broad_terms': rq1_annotation_sensitivity(broad),
+           'rq1_title_vs_body': title_vs_body(docs, lex), 'rq2': rq2(docs), 'rq2_drug_pmi': drug_pmi(docs, lex), 'rq3': rq3(docs),
            'rq3_adverse_event_words_removed': rq3(docs, mask_topic=True)}
     out = REPO / 'results'
     out.mkdir(exist_ok=True)

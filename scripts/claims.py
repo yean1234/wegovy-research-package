@@ -159,6 +159,8 @@ BOILERPLATE_SENTENCE = re.compile(
     r"Global Health Pick|독자 여러분께 .{0,40}제공합니다|^(Advertisement\s*)+$|구글에서 선호하는 매체|"
     r"재판매 및 DB\s*금지")
 INNER_BYLINE = re.compile(r"[가-힣]{2,4}\s*(인턴\s*)?(기자|특파원)\s*=\s*")
+# 본문 첫 문장 앞에 붙어 나오는 사이트 버튼 문구 (문장 전체가 아니라 앞머리만 뗀다)
+LEADING_BOILERPLATE = re.compile(r"^\s*구글\s*검색\s*선호\s*출처로\s*추가\s*")
 _REGEX_SENT_SPLIT = re.compile(r"(?<=[.!?])[\"'”’)\]]*\s+(?=\S)")
 
 
@@ -203,6 +205,7 @@ def strip_leading_byline(sentence: str) -> str:
     m = INNER_BYLINE.search(sentence[:250])
     if m:
         sentence = sentence[m.end():]
+    sentence = LEADING_BOILERPLATE.sub("", sentence, count=1)
     return LEADING_BYLINE.sub("", sentence, count=1).strip()
 
 

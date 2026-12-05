@@ -17,12 +17,18 @@ scripts/papers_v2_internal.json
 scripts/raw_html/
 scripts/news_candidates_fullperiod.json
 scripts/abstract_translations.json
+# English pivot (2026-12-05): translated article sentences and the article list they came from
+scripts/article_translations.json
+scripts/pivot_candidates.json
 validation/sample_round3.json
 validation/index_round3.html
 # round 2 (2026-11-16)
 scripts/round2_bodies.json
 validation/sample_round2.json
 validation/index_round2.html
+# round 4 (2026-12-03): lexicon validation sample and page contain article sentences
+validation/sample_lexicon.json
+validation/index_lexicon.html
 # macOS
 .DS_Store
 # word vectors for expand_lexicon.py / counterfit_vectors.py (download, see scripts/expand_lexicon.py)

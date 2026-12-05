@@ -18,7 +18,7 @@
 | `docs/lexicon_expansion/counterfit_report.md` | 손으로 만든 제약으로 돌린 counter-fitting 전후 비교 (실루엣 0.15→0.41) |
 | `config/counterfit_constraints.yaml` | 제약 묶음. 출처 `lexicon`(사전 범주에서 손으로) / `project`(단정↔가능, 반의 관계 아님) |
 | `scripts/fetch_opendict_constraints.py` | 우리말샘 API 조회 스크립트. **키 없이 작성해 응답 필드를 검증 못 했다** |
-| `docs/lexicon_changes.md` 7절 | v4 준비 메모 |
+| `docs/lexicon_changes.md` 8절 | v4 준비 메모 |
 
 ## 할 일 (순서대로)
 
@@ -91,7 +91,7 @@ python scripts/expand_lexicon.py --vectors cc.ko.300.cf.kv --bodies scripts/raw_
 ### 7. 기록
 
 - `docs/lexicon_expansion_method.md` 6절 표에 "우리말샘 제약" 열을 더해 숫자를 적는다.
-- `docs/lexicon_changes.md` 7절에 한 문단 추가.
+- `docs/lexicon_changes.md` 8절에 한 문단 추가.
 - 사전(`config/lexicon_ko.yaml`)은 **사람이 후보를 읽고 정하기 전에는 바꾸지 않는다.**
 - 커밋 메시지에 모델 이름을 넣지 않는다.
 
