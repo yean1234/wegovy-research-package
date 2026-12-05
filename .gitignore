@@ -23,5 +23,8 @@ validation/index_round3.html
 scripts/round2_bodies.json
 validation/sample_round2.json
 validation/index_round2.html
+# round 4 (2026-12-03): lexicon validation sample and page contain article sentences
+validation/sample_lexicon.json
+validation/index_lexicon.html
 # macOS
 .DS_Store

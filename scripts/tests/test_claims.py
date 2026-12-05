@@ -489,3 +489,11 @@ def test_cli_prints_json():
     bad = subprocess.run([sys.executable, str(REPO / "scripts" / "claims.py"), "문장", "NOPE"],
                          capture_output=True, text=True, encoding="utf-8", env=env)
     assert bad.returncode == 2
+
+
+def test_leading_site_button_text_is_stripped_not_the_sentence():
+    # 본문 추출에서 첫 문장 앞에 붙어 나오는 버튼 문구. 문장은 남기고 앞머리만 뗀다.
+    text = "구글 검색 선호 출처로 추가세마글루타이드가 췌장염 위험을 낮춰준다는 새로운 연구 결과가 나왔다. 연구팀은 13만 명을 분석했다."
+    sents = C.split_sentences(text, use_kiwi=False)
+    assert sents[0].startswith("세마글루타이드가") and len(sents) == 2
+    assert C.split_sentences(text, drop_noise=False, use_kiwi=False)[0].startswith("구글 검색")
