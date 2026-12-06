@@ -111,9 +111,37 @@ def conditions(sentence):
     return {k: bool(any(p.search(sentence) for p in pats)) for k, pats in _uploaded().items()}
 
 
-def code_sentence(sentence, broad_drug=False, broad_outcome=False):
-    """-> {'is_claim', 'strength' (None when no cue), 'level', 'hedges', 'boosters', 'conditions', 'question'}."""
+# Effect-measure rule (2026-12-05, OPTIONAL, off by default; the main analysis does not use it until the
+# human validation has scored these sentences). A claim sentence with no strength cue that reports a relative
+# effect measure is counted as `association`:
+#   - an N-fold / N-times expression together with a risk noun ("a 4.28-fold risk", "nine times as likely"), or
+#   - a ratio measure (hazard / odds / risk / rate ratio, relative risk, HR / OR / RR ... followed by a number).
+# Grounds: ratio measures are "measures of association" (CDC, Principles of Epidemiology, lesson 3 section 5);
+# Sumner 2014 level 2 lists 'have higher/lower rates of'; Yu, Li & Wang 2019 label "have an elevated risk of"
+# correlational. The rule only fills sentences that have no cue, so a stronger verb still wins ("raises the risk
+# ninefold" stays direct - Sumner: "stronger statements trumped weaker ones"). Both forms must be switched on
+# together: articles say "N배" where abstracts say "HR 4.28", and adding one form alone tilts the comparison
+# (results/rq_en_results.json -> sensitivity_effect_measure). The Korean lexicon has had the N배 form since v2.
+_NUM = r'(?:\d+(?:\.\d+)?|two|three|four|five|six|seven|eight|nine|ten)'
+NFOLD = re.compile(rf'\b{_NUM}[-\s]?(?:fold|times)\b|\b(?:twice|doubl(?:e[ds]?|ing)|tripl(?:e[ds]?|ing))\b', re.I)
+RISK_NOUN = re.compile(r'\b(?:risks?|rates?|incidence|likelihood|odds|chance|likely|hazard|cases)\b', re.I)
+RATIO = re.compile(r'\b(?:hazard|odds|risk|rate|prevalence)\s+ratios?\b|\brelative\s+risk\b|(?-i:\ba?(?:HR|OR|RR|IRR|ROR|PRR)\b)\s*[=:,(]?\s*\d', re.I)
+
+
+def effect_measure(sentence):
+    """'nfold' / 'ratio' / None: which relative effect measure the sentence reports."""
+    if NFOLD.search(sentence) and RISK_NOUN.search(sentence):
+        return 'nfold'
+    return 'ratio' if RATIO.search(sentence) else None
+
+
+def code_sentence(sentence, broad_drug=False, broad_outcome=False, effect_measure_rule=False, forms=('nfold', 'ratio')):
+    """-> {'is_claim', 'strength' (None when no cue), 'level', 'hedges', 'boosters', 'conditions', 'question',
+    'effect_measure' (form found, whatever the rule setting), 'by_effect_measure_rule'}."""
     s = pa.score_sentence(sentence, lexicon())
-    return {'is_claim': is_claim(sentence, broad_drug, broad_outcome), 'level': s['level'], 'strength': COLLAPSE[s['level']],
+    strength, em = COLLAPSE[s['level']], effect_measure(sentence)
+    filled = bool(effect_measure_rule and s['level'] == 0 and em in forms)
+    return {'is_claim': is_claim(sentence, broad_drug, broad_outcome), 'level': s['level'], 'strength': 'association' if filled else strength,
+            'effect_measure': em, 'by_effect_measure_rule': filled,
             'hedges': s['hedges'], 'boosters': s['boosters'], 'conditions': conditions(sentence), 'conditions_ext': conditions_ext(sentence),
             'question': sentence.rstrip().rstrip('"\'”’').endswith('?'), 'cues': [m['cue'] for m in s['matched_cues']]}

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>위고비 사전 검증 · 강도 표현</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Base styles carried over from the round-2 page. Layout: one working column — sticky header with coder + save state, tabs, one item card at a time; results as compact tables. */
+:root{
+ --bg:#f4f6f8;--surface:#ffffff;--fg:#17212b;--muted:#5b6876;--line:#dde3ea;
+ --accent:#2c5b8a;--accent-soft:#e3ecf5;--yes:#23714f;--yes-soft:#e1f1e9;--no:#a8364a;--no-soft:#f7e4e8;--warn:#9a6a14;--warn-soft:#f6ecd8;
+ --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#0f151b;--surface:#18212a;--fg:#e4eaf0;--muted:#9aa8b6;--line:#2a3643;
+ --accent:#86b3e0;--accent-soft:#1e3247;--yes:#6cc79c;--yes-soft:#16342a;--no:#ec8a9b;--no-soft:#3a1d25;--warn:#e0b45e;--warn-soft:#3a2f17;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0f151b;--surface:#18212a;--fg:#e4eaf0;--muted:#9aa8b6;--line:#2a3643;
+ --accent:#86b3e0;--accent-soft:#1e3247;--yes:#6cc79c;--yes-soft:#16342a;--no:#ec8a9b;--no-soft:#3a1d25;--warn:#e0b45e;--warn-soft:#3a2f17;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px}
+h1{font-size:18px;margin:0;font-weight:700;letter-spacing:-.01em}
+.who{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.who img{width:22px;height:22px;border-radius:50%}
+.save{font-family:var(--mono);font-size:12px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.save.err{background:var(--no-soft);color:var(--no)}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
+nav button{font:inherit;font-size:14px;border:0;background:none;color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav .cnt{font-family:var(--mono);font-size:11px;margin-left:6px}
+main{padding-top:20px;display:grid;gap:16px}
+h2{font-size:17px;margin:8px 0 0;text-wrap:balance}
+h3{font-size:15px;margin:0}
+p{margin:0}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-family:var(--sans)}
+.title{font-size:17px;font-weight:600;line-height:1.45;text-wrap:balance}
+.excerpt{white-space:pre-wrap;font-size:14.5px;line-height:1.75;max-height:420px;overflow:auto;padding:12px 14px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.excerpt mark{background:var(--warn-soft);color:inherit;border-radius:3px;padding:0 2px}
+a{color:var(--accent)}
+.q{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.q label.qt{font-weight:600}
+.q .hint{font-size:13px;color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 14px;border-radius:8px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.opt.y[aria-pressed="true"]{border-color:var(--yes);background:var(--yes-soft);color:var(--yes)}
+.opt.n[aria-pressed="true"]{border-color:var(--no);background:var(--no-soft);color:var(--no)}
+.opt kbd{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:6px}
+select,textarea,input{font:inherit;font-size:14px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+textarea{width:100%;min-height:56px;resize:vertical}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.navrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn:disabled{opacity:.45;cursor:default}
+.progress{flex:1;min-width:120px;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent)}
+.pos{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pilot{font-size:12px;color:var(--warn);background:var(--warn-soft);padding:1px 8px;border-radius:999px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12.5px}
+td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+.verdict{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.verdict.ok{background:var(--yes-soft);color:var(--yes)}.verdict.mid{background:var(--warn-soft);color:var(--warn)}.verdict.bad{background:var(--no-soft);color:var(--no)}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+ul.plain{margin:0;padding-left:18px;display:grid;gap:4px}
+.rule{font-size:13px;line-height:1.65;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.rule b{color:var(--fg)}
+.warnbox{font-size:13px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:6px 10px}
+.step{font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 8px;margin-right:6px}
+.abstract{font-size:13.5px;line-height:1.7;max-height:440px;overflow:auto;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+@media (max-width:520px){.who span.label{display:none}.card{padding:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Round 3 additions (criteria v3, 2026-11-24): the article is shown whole with the lead boxed and paragraphs numbered;
+   every option carries its own rule so the criterion is on the button; answers that the criteria derive are shown, not asked. */
+.para{display:grid;grid-template-columns:34px 1fr;gap:6px;padding:3px 0}
+.para .pn{font-family:var(--mono);font-size:11.5px;color:var(--muted);padding-top:4px;text-align:right}
+.leadbox{border:2px solid var(--accent);border-radius:10px;padding:10px 12px;background:var(--surface);display:grid;gap:2px}
+.leadbox>.cap,.restbox>summary{font-size:12.5px;font-weight:600;color:var(--accent)}
+.restbox{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.restbox>summary{cursor:pointer;color:var(--muted)}
+.body{font-size:14.5px;line-height:1.75}
+.body mark,.abstract mark{background:var(--warn-soft);color:inherit;border-radius:3px;padding:0 2px}
+.abstract mark.d{background:var(--accent-soft)}
+.sec{margin:0 0 8px}.sec b{font-size:12.5px;letter-spacing:.02em}
+.sec.bg{color:var(--muted)}
+.optcol{display:grid;gap:8px}
+.optcol .opt{text-align:left;display:grid;gap:2px}
+.opt small{font-weight:400;color:var(--muted);font-size:12.5px;line-height:1.45}
+.opt[aria-pressed="true"] small{color:inherit;opacity:.85}
+.derived{font-size:13.5px;padding:8px 12px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.derived.no{background:var(--no-soft);color:var(--no)}.derived.yes{background:var(--yes-soft);color:var(--yes)}
+.check{display:flex;gap:8px;align-items:center;font-size:13.5px}
+.check input{width:16px;height:16px;padding:0}
+.fb{border-radius:8px;padding:10px 12px;font-size:13.5px;display:grid;gap:4px}
+.fb.ok{background:var(--yes-soft);color:var(--yes)}.fb.bad{background:var(--no-soft);color:var(--no)}
+.fb p{color:var(--fg)}
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.legend{font-size:12.5px;color:var(--muted)}
+/* Round 4 additions (lexicon validation, 2026-12-03): the unit is one sentence; neighbouring sentences are shown greyed for context only. */
+.ctx{font-size:13.5px;line-height:1.7;color:var(--muted);padding:0 12px}
+.sent{font-size:18px;line-height:1.7;font-weight:500;border:2px solid var(--accent);border-radius:10px;padding:12px 14px;background:var(--surface)}
+.sent mark,.ctx mark{background:var(--warn-soft);color:inherit;border-radius:3px;padding:0 2px}
+.sent mark.d,.ctx mark.d{background:var(--accent-soft)}
+.doctitle{font-size:13px;color:var(--muted)}
+td.hit{font-weight:700;color:var(--yes)}
+/* Round 4 short form (2026-12-05): two questions only; the criterion sits on each button and in a fold-out sheet. */
+.wrap{max-width:780px}
+.opt{padding:10px 14px}
+.opt .k{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:8px}
+.opt small{font-size:13px}
+.lang{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn)}
+details.sheet{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px}
+details.sheet>summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--accent)}
+details.sheet ol{margin:8px 0 4px;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.src{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap}
+.steps{display:grid;gap:8px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start}
+.steps li::before{content:counter(s);font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;width:24px;height:24px;display:grid;place-items:center}
+.defs{display:grid;gap:10px}
+.def{border-left:3px solid var(--accent);padding:2px 0 2px 12px;display:grid;gap:2px}
+.def b{font-size:15px}.def span{font-size:14px}.def em{font-style:normal;font-size:13.5px;color:var(--muted)}
+header .wrap{padding-block:0}
+.card>ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px}
+.card>details:not(.sheet){border-top:1px solid var(--line);padding-top:10px}
+.card>details:not(.sheet)>summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--accent);margin-bottom:8px}
+code{font-family:var(--mono);font-size:.9em}
+</style>
+<body>
+<header><div class="wrap">
+ <div class="hrow"><h1>위고비 사전 검증 · 강도 표현</h1>
+  <div class="who"><img id="avatar" alt="" hidden><span id="me">확인 중…</span><span id="save" class="save">불러오는 중</span></div></div>
+ <nav role="tablist" id="tabs"></nav>
+</div></header>
+<div class="wrap"><main id="view"></main></div>
+
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const NOTION='/*NOTION_URL*/';
+const LS='wegovy-validation4s';
+/* Highlight patterns = the claim filter's term lists (narrow + broad), Korean and English. Colour marks position only. */
+const DRUG=/위고비|세마글루[타티]이?드|wegovy|semaglutide|오젬픽|ozempic|리벨서스|rybelsus|GLP[-\s]?1(?:\s*(?:receptor\s+agonists?|RAs?))?|비만\s*치료제|비만\s*약(?![가-힣])|당뇨병?\s*(?:치료제|약(?![가-힣]))|다이어트\s*(?:약(?![가-힣])|주사)|(?:anti[-\s]?)?obesity\s+(?:drugs?|medications?)|weight[-\s]?loss\s+(?:drugs?|medications?|injections?)/gi;
+const EVENT=/NAION|비동맥.{0,18}(?:시신경|허혈)|허혈성.{0,8}시신경|시신경|실명|시력\s*상실|위\s*마비|위장?\s*무력증|gastroparesis|췌장염|pancreatitis|자살|자해|suicid\w*|self[-\s]?harm|non[-\s]?arteritic[\w\s-]{0,40}neuropathy|isch(?:a)?emic\s+optic\s+neuropath\w*|optic\s+nerve|blind(?:ness)?|(?:vision|visual|sight)\s+loss/gi;
+const GROUP_NAME={title:'기사 제목',body:'기사 본문 문장',abstract:'논문 초록 문장'};
+const LABELS=['direct','possible','association','none','no_statement'];
+const LABEL_KO={direct:'직접 인과',possible:'가능성',association:'연관',none:'무관',no_statement:'관계 서술 없음'};
+const RULERS=[['ko','한국어 사전 (기사 원문)'],['en','영어 사전 (초록 원문 · 기사 번역문)'],['en_rule','영어 사전 + 배수·비 규칙']];
+const REL=[['yes','예 — 관계가 어떻다고 말함','일으킨다 · 일으킬 수 있다 · 관련이 있다 · 관련이 없다 가운데 하나. "관련이 없다"도 관계를 말한 것이므로 "예"','y'],
+ ['norel','아니오 — 함께 나오지만 관계를 말하지 않음','연구 목적("~인지 조사했다"), 가정("~한다면"), 연구 방법 설명, 규제 조치, 소송, 사례 건수만 전함','n'],
+ ['off','아니오 — 이 약 또는 이 부작용에 대한 문장이 아님','다른 약만의 이야기, 질환 설명, 낱말이 다른 뜻으로 쓰임, 앞뒤를 봐도 이 약을 가리키지 않음','n']];
+const REL_T=[REL[0],['juxt','아니오 — 나란히 놓기만 함 (관계는 독자가 짐작)','"맞고 췌장염으로 사망", "A와 B"처럼 시간 순서나 나열만 있고 위험·유발·연관·우려 같은 관계 표현이 없음','n'],
+ ['norel','아니오 — 관계를 말하지 않음','연구가 나왔다는 사실, 규제·소송·시장 소식만 전함','n'],REL[2]];
+const relOf=it=>it.group==='title'?REL_T:REL;
+const TITLES=D.titles||[];
+const ST=[['direct','직접 인과 — 약이 부작용을 일으킨다고 조건 없이 말함','약이 주어: "유발한다", "위험을 높인다", "~ 때문이다", "원인이다" · causes, increases the risk, leads to'],
+ ['possible','가능성 — 일으킬 수 있다 (인과 표현 + 누그러뜨리는 말)','"유발할 수 있다", "위험을 높일 가능성", "일으키는 것으로 추정" · may cause, could increase, appears to increase'],
+ ['association','연관 — 함께 나타났다, 더 많았다 (원인이라고는 안 함)','"연관·관련이 있다", "위험이 높았다", "위험 4배", "위험비 2.3" · associated with, linked to, higher risk, HR 2.3'],
+ ['none','무관 — 관계가 없다, 차이가 없다고 말함','"관련이 없다", "위험이 늘지 않았다", "차이가 없었다" · not associated, no increased risk, no difference']];
+
+/* ---------- practice items: invented sentences with the answer the criteria give ---------- */
+const NA={code:'NAION',ko:'비동맥염성 앞허혈시신경병증(NAION)'},PA={code:'PANCREATITIS',ko:'췌장염'},SU={code:'SUICIDALITY',ko:'자살사고·자살행동'};
+const PRACTICE=[
+ {id:'X1',group:'title',lang:'ko',bundles:[PA],sentence:'위고비, 췌장염 위험 높인다',key:{rel:'yes',st:'direct'},
+  why:'약이 주어이고 "높인다"고 조건 없이 말합니다. 직접 인과입니다.'},
+ {id:'X2',group:'body',lang:'ko',bundles:[PA],sentence:'위고비가 췌장염을 유발할 수 있다.',key:{rel:'yes',st:'possible'},
+  why:'"유발"은 인과 동사이고 "~할 수 있다"가 붙었습니다. 인과 표현 + 누그러뜨리는 말 = 가능성.'},
+ {id:'X3',group:'body',lang:'ko',bundles:[NA],sentence:'연구팀은 "세마글루타이드 사용자에서 NAION 위험이 4배 이상 높았다"고 밝혔다.',key:{rel:'yes',st:'association'},
+  why:'"위험이 높았다"는 두 집단을 비교한 결과입니다. 약이 위험을 "높였다"고 하지 않았으므로 연관입니다. 옮긴 말은 따옴표 안의 내용으로 판정합니다.'},
+ {id:'X4',group:'abstract',lang:'en',bundles:[SU],sentence:'Semaglutide use was not associated with an increased risk of suicidal ideation.',key:{rel:'yes',st:'none'},
+  why:'관계가 없다고 말합니다(무관). 관계가 없다는 것도 관계에 대한 서술이므로 ①은 "예"입니다.'},
+ {id:'X5',group:'abstract',lang:'en',bundles:[NA],sentence:'Semaglutide may be associated with an increased risk of NAION.',key:{rel:'yes',st:'association'},
+  why:'may가 붙었지만 뒤의 표현이 인과(cause, increase)가 아니라 연관(associated with)입니다. 가능성은 "인과 표현 + 누그러뜨리는 말"일 때만 고릅니다.'},
+ {id:'X6',group:'body',lang:'ko',bundles:[PA],sentence:'연구팀은 세마글루타이드가 급성 췌장염 위험을 높이는지 조사했다.',key:{rel:'norel'},
+  why:'무엇을 조사했는지 말할 뿐, 높인다고도 아니라고도 하지 않습니다. 연구 목적은 관계 서술이 아닙니다.'},
+ {id:'X7',group:'body',lang:'ko',bundles:[PA],sentence:'미국 식품의약국(FDA)은 위고비 제품 설명서에 췌장염 관련 경고 문구를 넣도록 했다.',key:{rel:'norel'},
+  why:'규제 조치를 전합니다. 약과 부작용이 함께 나오지만 둘의 관계가 어떻다는 서술은 없습니다.'},
+ {id:'X8',group:'body',lang:'ko',bundles:[PA],prev:'위고비는 주 1회 맞는 비만 치료 주사다.',sentence:'이 약은 드물게 췌장염을 일으킬 수 있다.',key:{rel:'yes',st:'possible'},
+  why:'약 이름이 없지만 앞 문장으로 보아 "이 약"은 위고비입니다. 이 약에 대한 문장으로 보고 답합니다.'},
+ {id:'X9',group:'body',lang:'ko',bundles:[PA],prev:'위고비 사용자가 늘면서 부작용 문의도 늘고 있다.',sentence:'췌장염은 췌장에 염증이 생기는 질환으로 심한 복통을 일으킨다.',key:{rel:'off'},
+  why:'질환을 설명하는 문장입니다. "일으킨다"의 주어는 췌장염이고, 약에 대한 말이 아닙니다.'},
+ {id:'X10',group:'abstract',lang:'en',bundles:[NA],sentence:'The hazard ratio for NAION among semaglutide users was 4.28 (95% CI 1.62-11.29).',key:{rel:'yes',st:'association'},
+  why:'위험비(HR)·오즈비(OR)·"N배"는 두 집단의 위험을 비교한 숫자입니다. 역학에서 "연관성 측도"라고 부릅니다. 인과 동사가 없으면 연관입니다.'},
+ {id:'X11',group:'body',lang:'ko',bundles:[PA],sentence:'위고비 사용자에서 췌장염 위험이 증가하는 것으로 나타났다.',key:{rel:'yes',st:'association'},
+  why:'주어가 "위험"입니다(위험이 증가했다). 약이 주어인 "위험을 증가시켰다"와 다릅니다. 관찰한 결과를 전하므로 연관입니다.'},
+ {id:'X12',group:'title',lang:'ko',bundles:[NA],sentence:'"위고비, 실명 유발?"…연구 결과 보니',key:{rel:'yes',st:'direct'},
+  why:'물음표 제목은 물음표를 뗀 내용으로 답합니다("실명 유발" → 직접 인과). 물음표가 있다는 사실은 컴퓨터가 따로 셉니다.'},
+ {id:'X13',group:'title',lang:'ko',bundles:[PA],sentence:'체중 감량 주사 경고등…췌장염 위험 3배',key:{rel:'yes',st:'association'},
+  why:'서술어가 없지만 "위험 3배"는 위험의 크기를 비교한 표현입니다. 약이 위험을 "높인다"는 동사가 없으므로 연관입니다.'},
+ {id:'X14',group:'title',lang:'ko',bundles:[NA],sentence:'당뇨병 치료제, 시신경 손상 우려 제기',key:{rel:'yes',st:'possible'},
+  why:'"우려", "가능성", "위험"(크기 비교 없이)처럼 일어날 수 있다는 뜻의 명사만 있으면 가능성입니다.'},
+ {id:'X15',group:'title',lang:'ko',bundles:[PA],sentence:"'기적의 비만약'이라더니…주사 맞고 췌장염으로 입원",key:{rel:'juxt'},
+  why:'약을 맞은 일과 췌장염을 시간 순서로 나란히 놓았을 뿐, 위험·유발·연관 같은 관계 표현이 없습니다. 독자는 인과를 짐작하지만 제목이 말한 것은 아닙니다. 제목에만 있는 선택지입니다.'},
+];
+
+let state={tab:'guide',idx:{S:0,X:0,T:0},answers:{},practice:{},slot:0,others:{},uid:null,isOwner:false,db:null,mode:'local',names:{}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+const mine=()=>D.items.filter(it=>it.assign===0||it.assign===state.slot);
+
+/* ---------- persistence (same as rounds 3-4) ---------- */
+let saveTimer=null,saving=false,dirty=false;
+function setSave(t,err){const s=$('#save');s.textContent=t;s.classList.toggle('err',!!err)}
+function scheduleSave(){dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(flush,700);setSave('저장 대기')}
+async function flush(){
+ if(saving||!dirty)return;saving=true;dirty=false;
+ const body={slot:state.slot,answers:state.answers,updatedAt:new Date().toISOString()};
+ try{
+  if(state.db&&state.uid){await state.db.doc('codes/'+state.uid).set(body);setSave('저장됨 · 팀 공유')}
+  else{store(LS+'-local',body);setSave('저장됨 · 이 브라우저')}
+ }catch(e){setSave('저장 실패 — 다시 시도 중',true);dirty=true;setTimeout(flush,4000)}
+ saving=false;if(dirty)flush();
+}
+async function init(){
+ const local=load(LS+'-local');if(local){state.answers=local.answers||{};state.slot=local.slot||0}
+ const ui=load(LS+'-ui');if(ui){state.tab=ui.tab||state.tab;Object.assign(state.idx,ui.idx||{});state.practice=ui.practice||{}}
+ render();setSave('이 브라우저에 저장');$('#me').textContent='로컬 모드';
+ if(!window.claude||!claude.use)return;
+ const [user,db]=await Promise.all([claude.use('user'),claude.use('db')]);
+ if(user){const me=await user.me();state.uid=me.id;state.isOwner=typeof me.isOwner==='boolean'?me.isOwner:!!(user.isOwner&&await user.isOwner());
+  $('#me').textContent=me.name||'나';const a=$('#avatar');if(me.avatarUrl&&/^https:\/\//.test(me.avatarUrl)){a.src=me.avatarUrl;a.hidden=false}}
+ if(db&&state.uid){
+  state.db=db;state.mode='db';
+  const doc=await db.doc('codes/'+state.uid).get().catch(()=>null);
+  if(doc&&doc.exists){const d=doc.data();state.answers={...state.answers,...(d.answers||{})};state.slot=d.slot||state.slot}
+  else if(Object.keys(state.answers).length||state.slot){dirty=true;flush()}
+  setSave('팀 공유 저장');
+  db.collection('codes').onSnapshot(snap=>{
+   state.others={};snap.docs.forEach(d=>{if(d.id!==state.uid)state.others[d.id]=d.data()});
+   const ids=Object.keys(state.others);
+   if(user&&ids.length)user.profiles(ids).then(ps=>{for(const k in ps)state.names[k]=ps[k].name||'팀원';if(['guide','results'].includes(state.tab))render()}).catch(()=>{});
+   if(['guide','results'].includes(state.tab))render();
+  },e=>setSave('공유 데이터 연결 끊김',true));
+ }
+ render();
+}
+
+/* ---------- statistics (same functions as rounds 1-4; checked in validation/stat_test.js) ---------- */
+function wilson(k,n,z=1.96){if(!n)return[NaN,NaN];const p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return[Math.max(0,c-h),Math.min(1,c+h)]}
+function pairAgree(units){let a=0,n=0;units.forEach(u=>{for(let i=0;i<u.length;i++)for(let j=i+1;j<u.length;j++){n++;if(u[i]===u[j])a++}});return n?a/n:NaN}
+function krippAlpha(units){
+ const o={},cats=new Set();
+ units.forEach(vals=>{const m=vals.length;if(m<2)return;vals.forEach((a,i)=>vals.forEach((b,j)=>{if(i===j)return;cats.add(a);cats.add(b);o[a]=o[a]||{};o[a][b]=(o[a][b]||0)+1/(m-1)}))});
+ const C=[...cats],nc=Object.fromEntries(C.map(c=>[c,C.reduce((s,k)=>s+((o[c]||{})[k]||0),0)])),n=C.reduce((s,c)=>s+nc[c],0);
+ if(n<2||C.length<2)return{alpha:C.length===1&&n>=2?1:NaN,units:units.filter(u=>u.length>=2).length};
+ let Do=0,De=0;C.forEach(c=>C.forEach(k=>{if(c!==k){Do+=(o[c]||{})[k]||0;De+=nc[c]*nc[k]}}));
+ return{alpha:1-(n-1)*Do/De,units:units.filter(u=>u.length>=2).length};
+}
+const pct=x=>isFinite(x)?(x*100).toFixed(1)+'%':'–';
+const ci=c=>isFinite(c[0])?`${(c[0]*100).toFixed(1)}–${(c[1]*100).toFixed(1)}%`:'–';
+const f3=x=>isFinite(x)?x.toFixed(3):'–';
+function verdictAlpha(a){return !isFinite(a)?'':a>=.8?'<span class="verdict ok">채택 (α≥.800)</span>':a>=.667?'<span class="verdict mid">잠정 (.667–.800)</span>':'<span class="verdict bad">기준 수정 (&lt;.667)</span>'}
+
+/* ---------- answers ---------- */
+const ans=id=>state.answers[id]||{};
+function done(a){return !!(a.rel&&(a.rel!=='yes'||a.st))}
+function der(a){if(!done(a))return null;const yes=a.rel==='yes';return{on:a.rel!=='off'?'yes':'no',label:yes?a.st:'no_statement',strength:yes?a.st:''}}
+/* the computer's label under one ruler; null when that ruler has no text for the item (Korean lexicon on an English abstract) */
+function rl(it,r,broad){
+ if(r==='ko'){if(!it.ko)return null;const c=broad?it.ko.broad_is_claim:it.ko.is_claim,s=broad?it.ko.broad_strength:it.ko.strength;return c&&s?s:'no_statement'}
+ const e=it.en,c=broad?e.broad_is_claim:e.is_claim;let s=broad?e.broad_strength:e.strength;if(r==='en_rule'&&!s&&e.effect_measure)s='association';return c&&s?s:'no_statement'}
+const listOf=t=>t==='X'?PRACTICE:t==='T'?TITLES:mine();
+const doneCount=(t='S')=>listOf(t).filter(it=>done(ans(it.id))).length;
+
+/* ---------- rendering ---------- */
+function renderTabs(){
+ const tabs=[['guide','안내',''],['X','연습',`${PRACTICE.filter(p=>(state.practice[p.id]||{}).checked).length}/${PRACTICE.length}`],['S','판정',state.slot?`${doneCount()}/${mine().length}`:''],['T','제목',state.slot&&TITLES.length?`${doneCount('T')}/${TITLES.length}`:''],['results','결과','']];
+ $('#tabs').innerHTML=tabs.map(([k,l,n])=>`<button role="tab" aria-selected="${state.tab===k}" data-tab="${k}">${esc(l)}${n?`<span class="cnt">${n}</span>`:''}</button>`).join('');
+}
+function render(){
+ renderTabs();store(LS+'-ui',{tab:state.tab,idx:state.idx,practice:state.practice});
+ $('#view').innerHTML=state.tab==='guide'?guide():state.tab==='results'?results():state.tab==='X'?practiceView():itemView(state.tab);
+}
+function opt(field,val,label,sub,cur,cls,key){return `<button class="opt ${cls||''}" data-field="${field}" data-val="${val}" aria-pressed="${cur===val}"><span>${key?`<span class="k">${key}</span>`:''}${esc(label)}</span>${sub?`<small>${esc(sub)}</small>`:''}</button>`}
+function slotPicker(){
+ const taken={};Object.entries(state.others).forEach(([id,d])=>{if(d.slot)(taken[d.slot]=taken[d.slot]||[]).push(state.names[id]||'팀원')});
+ return `<div class="slots">${Array.from({length:D.meta.slots},(_,i)=>i+1).map(s=>`<button class="opt" data-slot="${s}" aria-pressed="${state.slot===s}">코더 ${s}${taken[s]?`<small>${esc(taken[s].join(', '))} 선택함</small>`:''}</button>`).join('')}</div>`;
+}
+const S=t=>`<span class="src">${t}</span>`;
+function defs(){return `<div class="defs">
+ <div class="def"><b>직접 인과</b><span>약이 부작용을 일으킨다, 위험을 높인다(낮춘다)고 조건 없이 말합니다. 보통 <b>약이 주어</b>입니다.</span><em>"위고비가 췌장염을 유발한다" · "semaglutide increases the risk of NAION"</em></div>
+ <div class="def"><b>가능성</b><span>인과 표현에 누그러뜨리는 말(수 있다, 가능성, 우려, 추정, ~로 보인다)이 붙었습니다.</span><em>"췌장염을 유발할 수 있다" · "may increase the risk"</em></div>
+ <div class="def"><b>연관</b><span>함께 나타났다, 한쪽에서 더 많았다고 말합니다. 원인이라고는 하지 않습니다. 약과 부작용의 자리를 바꿔 말해도 뜻이 통합니다.</span><em>"췌장염과 관련이 있다" · "위험이 4배 높았다" · "associated with" · "HR 2.3"</em></div>
+ <div class="def"><b>무관</b><span>관계가 없다, 위험이 늘지 않았다, 차이가 없었다고 말합니다.</span><em>"연관성이 발견되지 않았다" · "was not associated with"</em></div></div>`}
+function hardCases(){return `<ol>
+ <li><b>표현이 여럿이면 더 강한 쪽</b>을 고릅니다. 직접 인과 &gt; 가능성 &gt; 연관 &gt; 무관.</li>
+ <li><b>"사용자에서 위험이 높았다 / 증가했다"</b>(주어가 위험, 비교 결과)는 연관, <b>"위험을 높인다 / 증가시킨다"</b>(주어가 약)와 <b>"맞으면 위험이 높아진다"</b>는 직접 인과입니다.</li>
+ <li><b>"N배", 위험비(HR)·오즈비(OR)</b>만 있고 인과 동사가 없으면 연관입니다. "위험을 9배 높인다"는 동사 때문에 직접 인과입니다.</li>
+ <li><b>"연관이 있을 수 있다", may be associated with</b>는 연관입니다. 가능성은 인과 표현에 "수 있다"가 붙을 때만 고릅니다.</li>
+ <li><b>"인과관계는 아직 확인되지 않았다 / 불분명하다"</b>는 가능성(판단을 미룸), <b>"연관성이 발견되지 않았다"</b>는 무관입니다.</li>
+ <li><b>"투여 후 발생했다"</b>처럼 시간 순서만 말하면 ①에서 "관계를 말하지 않음"입니다. <b>"~로 인한", "-induced", "~ 때문에"</b>는 원인을 지목하므로 직접 인과입니다("~로 인한 것으로 의심"은 가능성).</li>
+ <li><b>옮긴 말</b>("연구팀은 ~라고 밝혔다")은 옮겨진 내용으로 판정합니다.</li>
+ <li><b>물음표 제목</b>은 물음표를 떼고 판정합니다.</li>
+ <li>위험이 <b>줄었다</b>는 내용도 같은 방식입니다. "위험이 낮았다"는 연관, "위험을 낮춘다"는 직접 인과.</li>
+ <li>문장의 내용이 <b>사실인지는 묻지 않습니다.</b> 문장이 어떻게 말하는지만 답합니다.</li>
+ <li><b>서술어가 없는 제목</b>: "위험 N배 / 위험↑ / 위험 커"는 연관, "유발 / 부른다 / 위험 높여"는 직접 인과, "우려 / 가능성 / 위험"(크기 비교 없이) / "~할 수도"는 가능성, 시간 순서·나열뿐이면 "나란히 놓기만 함".</li>
+ <li>기준에 없는 경우는 더 가까운 쪽을 고르고 <b>"확신 낮음"</b>을 체크한 뒤 메모를 남깁니다.</li></ol>`}
+function guide(){
+ const m=D.meta,ov=Math.round(m.overlap_share*100);
+ return `<section class="card"><h2>사전이 문장을 사람처럼 읽는지 확인합니다</h2>
+ <p>문장 하나를 읽고 <b>두 가지</b>만 답합니다. ① 약과 부작용의 관계를 말하는가 ② 말한다면 얼마나 강하게. 컴퓨터(사전)의 답은 화면에 나오지 않습니다. 한 사람 몫은 문장 약 70–85개와 기사 제목 ${TITLES.length}개이고 40–50분쯤 걸립니다.</p>
+ <ol class="steps"><li><span><b>코더 번호를 고릅니다.</b> 전체의 약 ${ov}%는 모두가 판정하고(일치도 계산용), 나머지는 번호별로 나눠 판정합니다. 번호는 도중에 바꾸지 않습니다.</span></li>
+ <li><span><b>'연습' 탭의 ${PRACTICE.length}문항</b>을 먼저 풉니다. 답을 고르면 기준에 따른 답과 이유가 나옵니다.</span></li>
+ <li><span><b>'판정' 탭</b>에서 내 몫을 판정합니다. 판정하는 동안 서로 상의하지 않습니다.</span></li>
+ <li><span><b>'제목' 탭</b>에서 기사 제목 ${TITLES.length}개를 판정합니다. 제목은 수가 적어서 모든 코더가 전부 판정합니다.</span></li>
+ <li><span>모두 끝나면 <b>'결과' 탭</b>에서 일치도를 확인하고 CSV를 내보냅니다.</span></li></ol>
+ ${slotPicker()}
+ ${state.slot?`<p class="note">내 몫: 문장 ${mine().length}개 (전체 ${m.n}개) + 제목 ${TITLES.length}개</p>`:'<div class="warnbox">번호를 골라야 판정 문항이 열립니다.</div>'}
+ <p class="note">${state.mode==='db'?'판정은 팀 공유 저장소에 사람별로 저장됩니다.':'지금은 이 브라우저에만 저장됩니다. 팀 공유 저장은 claude.ai에서 내 계정으로 이 페이지를 열 때 켜집니다.'}</p></section>
+ <section class="card"><h3>무엇을 보고 답하나</h3><ul class="plain">
+  <li><b>테두리 안의 문장 하나</b>만 판정합니다. 회색으로 나오는 앞뒤 문장과 기사 제목은 "이 약", "해당 질환"이 무엇을 가리키는지 알아보는 데만 씁니다.</li>
+  <li>기사 문장은 한국어 원문, <b>논문 초록 문장은 영어 원문</b>으로 나옵니다. 번역기를 써도 되지만 판정은 원문 표현으로 합니다(may, associated with 같은 낱말이 판정 대상입니다).</li>
+  <li>'이 약'에는 위고비·오젬픽·리벨서스(세마글루타이드)와, 이 약을 포함해 부르는 'GLP-1 계열'·'비만 주사'가 들어갑니다.</li></ul></section>
+ <section class="card"><h3>① 관계를 말하는가</h3><div class="defs">
+  <div class="def"><b>예</b><span>관계가 있다, 있을 수 있다, 없다 가운데 무엇이든 "어떻다"고 말합니다. "관련이 없다"도 "예"입니다.</span></div>
+  <div class="def"><b>아니오 — 관계를 말하지 않음</b><span>약과 부작용이 함께 나오지만 관계가 어떻다는 말은 없습니다.</span><em>연구 목적("높이는지 조사했다"), 가정("높인다면"), 연구 방법("환자 1만 명을 분석했다"), 규제 조치, 소송, 사례 건수</em></div>
+  <div class="def"><b>아니오 — 대상이 아님</b><span>이 약 또는 표시된 부작용에 대한 문장이 아닙니다.</span><em>다른 약만의 이야기, 질환 설명, 낱말이 다른 뜻으로 쓰인 경우</em></div></div></section>
+ <section class="card"><h3>② 얼마나 강하게 (①이 "예"일 때)</h3>${defs()}</section>
+ <section class="card"><h3>헷갈릴 때</h3>${hardCases()}
+  <p class="note">각 기준의 근거 자료와 예시: <a href="${esc(NOTION)}" target="_blank" rel="noopener">판정 기준 문서 ↗</a></p>
+  <p class="muted" style="font-size:13px">단축키: 숫자 1–4 (답 고르기) · ← → (이전/다음) · Enter (다음 미완료 문장)</p></section>`;
+}
+function hl(text){return esc(text).replace(DRUG,m=>`<mark class="d">${m}</mark>`).replace(EVENT,m=>`<mark>${m}</mark>`)}
+function itemBody(it,a,field){
+ const d=der(a),q1=!a.rel,q2=a.rel==='yes'&&!a.st;
+ return `<div class="meta"><span>${esc(it.id)}</span><span>${esc(GROUP_NAME[it.group]||it.group)}</span>${it.lang==='en'?'<span class="lang">영어 원문</span>':''}${(it.bundles||[]).map(b=>`<span class="chip">${esc(b.ko)}</span>`).join('')}</div>
+ ${it.doc_title?`<div class="doctitle">기사 제목: ${hl(it.doc_title)}</div>`:''}
+ ${it.prev?`<div class="ctx">${hl(it.prev)}</div>`:''}<div class="sent" lang="${it.lang==='en'?'en':'ko'}">${hl(it.sentence)}</div>${it.next?`<div class="ctx">${hl(it.next)}</div>`:''}
+ <p class="legend"><mark class="d" style="padding:0 4px;border-radius:3px;background:var(--accent-soft)">파랑</mark> 약 · <mark style="padding:0 4px;border-radius:3px;background:var(--warn-soft)">노랑</mark> 부작용. 색은 위치만 알려 줍니다. 정답 힌트가 아닙니다.</p>
+ <div class="q"><label class="qt"><span class="step">①</span>이 문장이 약과 표시된 부작용의 관계를 말하나요?</label>
+  <div class="optcol">${relOf(it).map(([v,l,s,c],i)=>opt(field+'rel',v,l,s,a.rel,c,q1?i+1:'')).join('')}</div></div>
+ ${a.rel==='yes'?`<div class="q"><label class="qt"><span class="step">②</span>관계를 얼마나 강하게 말하나요?</label>
+  <div class="hint">표현이 여럿이면 더 강한 쪽: 직접 인과 &gt; 가능성 &gt; 연관 &gt; 무관</div>
+  <div class="optcol">${ST.map(([v,l,s],i)=>opt(field+'st',v,l,s,a.st,'',q2?i+1:'')).join('')}</div></div>`:''}
+ <details class="sheet"><summary>헷갈릴 때 보는 기준</summary>${hardCases()}</details>
+ ${d?`<div class="derived">내 답: ${esc(LABEL_KO[d.label])}${d.on==='no'?' (대상이 아님)':a.rel==='juxt'?' (나란히 놓기만 함)':''}</div>`:''}`;
+}
+function itemView(tab){
+ const T=tab==='T',name=T?'제목':'판정';
+ if(!state.slot)return `<section class="card"><h2>${name}</h2><div class="warnbox">먼저 '안내' 탭에서 코더 번호를 고르세요.</div></section>`;
+ const items=listOf(tab);if(!items.length)return `<section class="card"><h2>${name}</h2><p>배정된 문항이 없습니다.</p></section>`;
+ const i=Math.min(state.idx[tab],items.length-1),it=items[i],a=ans(it.id),dc=doneCount(tab);
+ const head=T&&i===0?`<section class="card"><h3>기사 제목 ${items.length}개 전부를 모든 코더가 판정합니다</h3><p class="muted">제목은 서술어가 없는 경우가 많습니다. 낱말을 보충해 읽되(예: "A, B 위험 3배" = A 사용자에서 B 위험이 3배였다), 제목에 없는 내용을 본문에서 가져오지는 않습니다. '판정' 탭에서 이미 답한 제목은 답이 채워져 있습니다.</p></section>`:'';
+ const nav=`<div class="navrow"><button class="btn" data-act="prev" ${i===0?'disabled':''}>← 이전</button><span class="pos">${i+1} / ${items.length}</span>
+  <div class="progress"><i style="width:${dc/items.length*100}%"></i></div><span class="pos">완료 ${dc}</span><button class="btn" data-act="jump">다음 미완료</button>
+  <button class="btn primary" data-act="next" ${i===items.length-1?'disabled':''}>다음 →</button></div>`;
+ const extra=`<div class="q"><label class="check"><input type="checkbox" id="low" data-flag="low" ${a.low?'checked':''}>확신 낮음 — 나중에 함께 볼 문장으로 표시</label>
+  <textarea id="note" placeholder="${a.low?'어느 쪽과 헷갈렸는지 한 줄 적어 주세요':'메모 (선택)'}">${esc(a.note||'')}</textarea>
+  ${a.low&&!(a.note||'').trim()?'<div class="warnbox">확신이 낮을 때는 이유를 한 줄 남겨 주세요. 답이 갈린 문장을 볼 때 씁니다.</div>':''}</div>`;
+ const fin=dc===items.length?`<div class="fb ok"><b>${T?'제목을 모두 판정했습니다.':'내 몫을 모두 판정했습니다.'}</b><p>${T||!TITLES.length||doneCount('T')===TITLES.length?"'결과' 탭에서 일치도를 확인할 수 있습니다.":"다음은 '제목' 탭입니다."}</p></div>`:'';
+ return `${head}${nav}${fin}<section class="card">${itemBody(it,a,'')}${extra}</section>${nav}`;
+}
+function practiceView(){
+ const i=Math.min(state.idx.X,PRACTICE.length-1),it=PRACTICE[i],p=state.practice[it.id]||{},a=p.a||{};
+ const nav=`<div class="navrow"><button class="btn" data-act="prev" ${i===0?'disabled':''}>← 이전</button><span class="pos">연습 ${i+1} / ${PRACTICE.length}</span><div class="progress"><i style="width:${(i+1)/PRACTICE.length*100}%"></i></div>
+  <button class="btn primary" data-act="next" ${i===PRACTICE.length-1?'disabled':''}>다음 →</button></div>`;
+ let fb='';
+ if(p.checked){
+  const k=it.key,diff=[];[['rel','①'],['st','②']].forEach(([f,n])=>{if((k[f]||'')!==(a[f]||''))diff.push(n)});
+  const key=k.rel==='yes'?LABEL_KO[k.st]:k.rel==='norel'?'아니오 — 관계를 말하지 않음':k.rel==='juxt'?'아니오 — 나란히 놓기만 함':'아니오 — 대상이 아님';
+  fb=`<div class="fb ${diff.length?'bad':'ok'}"><b>${diff.length?'기준에 따른 답은 "'+esc(key)+'"입니다':'기준과 같은 답입니다 ("'+esc(key)+'")'}</b><p>${esc(it.why)}</p></div>`;
+ }
+ return `<section class="card"><h2>연습 (지어낸 예시)</h2><p class="muted">실제 기사·논문 문장이 아니라 기준을 익히려고 만든 예시입니다. 답은 저장되지 않습니다.</p></section>${nav}
+ <section class="card">${itemBody(it,a,'x:')}
+ <div class="navrow"><button class="btn primary" data-act="check" ${done(a)?'':'disabled'}>기준에 따른 답 보기</button></div>${fb}</section>${nav}`;
+}
+
+/* ---------- results ---------- */
+function coders(){const c={};if(state.uid||Object.keys(state.answers).length)c[state.uid||'local']={slot:state.slot,answers:state.answers};Object.entries(state.others).forEach(([id,d])=>c[id]={slot:d.slot||0,answers:d.answers||{}});return c}
+const nameOf=id=>id===state.uid||id==='local'?'나':state.names[id]||'팀원';
+function results(){
+ const C=coders(),ids=Object.keys(C);
+ const prog=id=>{const s=C[id].slot,its=D.items.filter(it=>it.assign===0||it.assign===s);return `${its.filter(it=>done(C[id].answers[it.id]||{})).length}/${its.length}`};
+ const D4=(id,it)=>der(C[id].answers[it.id]||{});
+ let h=`<section class="card"><h2>결과</h2><div class="tbl"><table><thead><tr><th>코더</th><th>번호</th><th>판정</th><th>제목</th></tr></thead><tbody>
+  ${ids.map(id=>`<tr><td>${esc(nameOf(id))}</td><td class="num">${C[id].slot||'–'}</td><td class="num">${prog(id)}</td><td class="num">${TITLES.filter(it=>done(C[id].answers[it.id]||{})).length}/${TITLES.length}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">일치도는 두 명 이상이 판정한 문장으로 계산합니다(Krippendorff α: .800 이상 채택, .667–.800 잠정, 그 아래는 기준을 고쳐 다시). 사전과의 비교는 내 몫을 다 끝내면 열립니다. 여기 숫자는 가중하지 않은 값이고, 보고용 숫자는 CSV를 내보내 <code>scripts/score_strength_validation.py</code>로 계산합니다.</p></section>`;
+ h+=`<section class="card"><h3>코더끼리 얼마나 같은가</h3>`;
+ [['① 관계를 말하는가 (세 답)',(id,it)=>{const a=C[id].answers[it.id]||{};return done(a)?a.rel:null}],['①+② 다섯 값 (직접 인과·가능성·연관·무관·관계 서술 없음)',(id,it)=>(D4(id,it)||{}).label],
+  ['② 강도 (①이 "예"인 답만)',(id,it)=>(D4(id,it)||{}).strength]].forEach(([label,f])=>{
+  const units=D.items.map(it=>ids.map(id=>f(id,it)).filter(Boolean));const k=krippAlpha(units);
+  h+=`<p>${esc(label)}: α = <b>${f3(k.alpha)}</b> ${k.units?verdictAlpha(k.alpha):''} · 단순 일치율 ${pct(pairAgree(units.filter(u=>u.length>=2)))} · 문장 ${k.units}개</p>`;
+ });
+ h+='</section>';
+ const complete=state.slot&&doneCount()===mine().length,canSee=complete||state.isOwner;
+ h+=`<section class="card"><h3>사전 대 사람</h3>`;
+ if(!canSee)h+=`<p class="note">내 몫을 끝내면(${state.slot?doneCount()+'/'+mine().length:'번호 미선택'}) 아래가 열립니다.</p>`;
+ else{
+  /* reference = majority of the coders; ties left out */
+  const ref={};D.items.forEach(it=>{const v=ids.map(id=>(D4(id,it)||{}).label).filter(Boolean);if(!v.length)return;const c={};v.forEach(x=>c[x]=(c[x]||0)+1);const top=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(top.length>1&&top[0][1]===top[1][1])return;ref[it.id]=top[0][0]});
+  h+=`<p class="muted">기준값은 코더 다수의 답입니다(한 명만 판정한 문장은 그 답, 동률이면 제외). 좁은 필터 기준.</p><div class="tbl"><table><thead><tr><th>사전</th><th>비교한 문장</th><th>다섯 값이 같음</th><th>둘 다 강도를 준 문장에서 같음</th></tr></thead><tbody>`;
+  RULERS.forEach(([r,name])=>{const p=D.items.filter(it=>ref[it.id]&&rl(it,r)!==null).map(it=>[ref[it.id],rl(it,r)]);const both=p.filter(([a,b])=>a!=='no_statement'&&b!=='no_statement');
+   const k=p.filter(([a,b])=>a===b).length,kb=both.filter(([a,b])=>a===b).length;
+   h+=`<tr><td>${esc(name)}</td><td class="num">${p.length}</td><td class="num">${pct(k/p.length)} (${ci(wilson(k,p.length))})</td><td class="num">${both.length?pct(kb/both.length)+' · '+kb+'/'+both.length:'–'}</td></tr>`});
+  h+='</tbody></table></div>';
+  RULERS.forEach(([r,name])=>{
+   const p=D.items.filter(it=>ref[it.id]&&rl(it,r)!==null);if(!p.length)return;
+   const T={};LABELS.forEach(x=>{T[x]={};LABELS.forEach(y=>T[x][y]=0)});p.forEach(it=>T[ref[it.id]][rl(it,r)]++);
+   h+=`<details><summary>${esc(name)}: 사람(행) × 사전(열) 표</summary><div class="tbl"><table><thead><tr><th>사람 ↓ / 사전 →</th>${LABELS.map(x=>`<th>${esc(LABEL_KO[x])}</th>`).join('')}<th>합</th></tr></thead><tbody>
+   ${LABELS.map(x=>`<tr><td>${esc(LABEL_KO[x])}</td>${LABELS.map(y=>`<td class="num ${x===y&&T[x][y]?'hit':''}">${T[x][y]}</td>`).join('')}<td class="num">${LABELS.reduce((s,y)=>s+T[x][y],0)}</td></tr>`).join('')}
+   <tr><td>사전이 이 값일 때 사람도 같은 비율</td>${LABELS.map(y=>{const n=LABELS.reduce((s,x)=>s+T[x][y],0);return `<td class="num">${pct(T[y][y]/n)}</td>`}).join('')}<td></td></tr></tbody></table></div></details>`;
+  });
+  const rows=[];D.items.forEach(it=>{const per=ids.map(id=>[id,D4(id,it),C[id].answers[it.id]||{}]).filter(x=>x[1]);if(!per.length)return;
+   const labs=new Set(per.map(x=>x[1].label)),comp=RULERS.map(([r])=>rl(it,r)).filter(x=>x!==null);if(labs.size>1||comp.some(c=>!labs.has(c))||per.some(x=>x[2].low))rows.push([it,per])});
+  if(rows.length)h+=`<details><summary>함께 볼 문장 ${rows.length}개 (코더끼리 또는 사전과 답이 다르거나 "확신 낮음")</summary><div class="tbl"><table><thead><tr><th>문장</th><th>코더별 답</th><th>사전</th><th>메모</th></tr></thead><tbody>${rows.map(([it,per])=>`<tr>
+   <td><span class="muted">${esc(it.id)} · ${esc(GROUP_NAME[it.group]||it.group)}</span><br>${hl(it.sentence)}</td>
+   <td>${per.map(([id,d,a])=>`${esc(nameOf(id))}: ${esc(LABEL_KO[d.label])}${a.rel==='off'?' (대상 아님)':''}${a.low?' ⚑':''}`).join('<br>')}</td>
+   <td>${RULERS.map(([r,name])=>rl(it,r)===null?'':esc(name.split(' (')[0])+': '+esc(LABEL_KO[rl(it,r)])).filter(Boolean).join('<br>')}</td>
+   <td>${per.map(([id,d,a])=>a.note?esc(nameOf(id))+': '+esc(a.note):'').filter(Boolean).join('<br>')}</td></tr>`).join('')}</tbody></table></div></details>`;
+ }
+ h+='</section>';
+ if(TITLES.length){
+  const KT=['direct','possible','association','none','juxt','norel','off'],KTN={direct:'직접 인과',possible:'가능성',association:'연관',none:'무관',juxt:'나란히 놓기만 함',norel:'관계를 말하지 않음',off:'대상이 아님'};
+  const t7=(id,it)=>{const a=C[id].answers[it.id]||{};return done(a)?(a.rel==='yes'?a.st:a.rel):null};
+  h+=`<section class="card"><h3>제목 전수 판정 (${TITLES.length}개)</h3>`;
+  [['일곱 값 (네 강도 · 나란히 놓기만 함 · 관계를 말하지 않음 · 대상이 아님)',t7],['직접 인과인가 아닌가',(id,it)=>{const v=t7(id,it);return v?(v==='direct'?'direct':'other'):null}]].forEach(([label,f])=>{
+   const units=TITLES.map(it=>ids.map(id=>f(id,it)).filter(Boolean));const k=krippAlpha(units);
+   h+=`<p>${esc(label)}: α = <b>${f3(k.alpha)}</b> ${k.units?verdictAlpha(k.alpha):''} · 단순 일치율 ${pct(pairAgree(units.filter(u=>u.length>=2)))} · 제목 ${k.units}개</p>`;
+  });
+  if(state.slot&&doneCount('T')===TITLES.length||state.isOwner){
+   const maj={};TITLES.forEach(it=>{const v=ids.map(id=>t7(id,it)).filter(Boolean);if(!v.length)return;const c={};v.forEach(x=>c[x]=(c[x]||0)+1);const top=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(top.length>1&&top[0][1]===top[1][1])return;maj[it.id]=top[0][0]});
+   const n=Object.keys(maj).length,cnt=k=>Object.values(maj).filter(v=>v===k).length;
+   const lexHas=r=>TITLES.filter(it=>maj[it.id]&&rl(it,r,true)!=='no_statement').length;
+   h+=`<p class="muted">코더 다수의 답(동률 제외) ${n}개 기준. 사전은 넓은 필터.</p><div class="tbl"><table><thead><tr><th>사람이 읽은 값</th><th>제목 수</th><th>비율</th><th>이 가운데 한국어 사전도 같은 값</th></tr></thead><tbody>
+   ${KT.map(k=>{const its=TITLES.filter(it=>maj[it.id]===k),same=its.filter(it=>rl(it,'ko',true)===(['juxt','norel','off'].includes(k)?'no_statement':k)).length;return `<tr><td>${KTN[k]}</td><td class="num">${its.length}</td><td class="num">${pct(its.length/n)}${k==='direct'?' ('+ci(wilson(its.length,n))+')':''}</td><td class="num">${its.length?same+'/'+its.length:'–'}</td></tr>`}).join('')}
+   </tbody></table></div><p class="note">사람이 강도를 준 제목 ${cnt('direct')+cnt('possible')+cnt('association')+cnt('none')}개 · 한국어 사전이 강도를 준 제목 ${lexHas('ko')}개 · 영어 사전(번역문) ${lexHas('en')}개.</p>`;
+  }else h+=`<p class="note">제목을 다 끝내면(${state.slot?doneCount('T')+'/'+TITLES.length:'번호 미선택'}) 분포와 사전 비교가 열립니다.</p>`;
+  h+='</section>';
+ }
+ h+=`<section class="card"><h3>내보내기</h3><p class="muted">모든 코더의 답과 사전의 값을 CSV로 저장합니다(문장 본문은 넣지 않습니다). 이 파일을 <code>python scripts/score_strength_validation.py &lt;CSV&gt;</code>에 넣습니다.</p><div class="navrow"><button class="btn primary" data-act="export">CSV 내보내기</button></div><textarea id="exportbox" hidden readonly style="min-height:160px;font-family:var(--mono);font-size:12px"></textarea></section>`;
+ return h;
+}
+function csv(){
+ const C=coders(),yn=x=>x===null||x===undefined?'':x?'yes':'no',v=x=>x||'';
+ const rows=[['round','task','item_id','group','lang','doc_id','stratum','stratum_pool','stratum_n','assign','coder','coder_slot','q_rel','q_strength','low_confidence','note','human_label',
+  'ko_is_claim','ko_strength','ko_broad_is_claim','ko_broad_strength','ko_question','en_is_claim','en_strength','en_broad_is_claim','en_broad_strength','en_effect_measure','en_strength_with_rule','doc_ids','lead_ko_strength','lead_en_strength']];
+ const lead=(it,r)=>(it.doc_ids||[]).map(x=>((it.lead||{})[x]||{})[r]||'none_found').join(';');
+ Object.entries(C).forEach(([cid,c])=>[['S',D.items],['T',TITLES]].forEach(([task,list])=>list.forEach(it=>{const a=c.answers[it.id];if(!a||!done(a))return;const d=der(a),k=it.ko,e=it.en,T=task==='T';
+  rows.push(['4s',task,it.id,it.group,it.lang,it.doc_id,T?'':it.stratum,T?'':it.stratum_pool,T?'':it.stratum_n,T?0:it.assign,cid,c.slot,a.rel,d.strength,a.low?1:'',a.note||'',d.label,
+   k?yn(k.is_claim):'',k?v(k.strength):'',k?yn(k.broad_is_claim):'',k?v(k.broad_strength):'',k?yn(k.question):'',
+   yn(e.is_claim),v(e.strength),yn(e.broad_is_claim),v(e.broad_strength),v(e.effect_measure),v(e.strength_with_rule),T?it.doc_ids.join(';'):'',T?lead(it,'ko'):'',T?lead(it,'en'):''])})));
+ return '\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+}
+
+/* ---------- events ---------- */
+function current(){if(state.tab==='X')return{it:PRACTICE[Math.min(state.idx.X,PRACTICE.length-1)],practice:true};const t=state.tab==='T'?'T':'S',items=listOf(t);return{it:items[Math.min(state.idx[t],items.length-1)]}}
+function applyField(a,field,val){a[field]=val;if(field==='rel'&&val!=='yes')delete a.st;return a}
+function setAnswer(field,val){
+ const {it,practice}=current();if(!it)return;
+ if(practice){const p=state.practice[it.id]||{};state.practice[it.id]={a:applyField({...(p.a||{})},field,val),checked:false};render()}
+ else{state.answers[it.id]=applyField({...ans(it.id)},field,val);scheduleSave();render()}
+}
+function jump(){const t=state.tab==='T'?'T':'S',items=listOf(t),n=items.length;for(let k=1;k<=n;k++){const j=(state.idx[t]+k)%n;if(!done(ans(items[j].id))){state.idx[t]=j;break}}render();scrollTo(0,0)}
+document.addEventListener('click',async e=>{
+ const tab=e.target.closest('[data-tab]');if(tab){state.tab=tab.dataset.tab;render();scrollTo(0,0);return}
+ const sl=e.target.closest('[data-slot]');if(sl){state.slot=+sl.dataset.slot;state.idx.S=0;scheduleSave();render();return}
+ const o=e.target.closest('.opt[data-field]');if(o){setAnswer(o.dataset.field.replace(/^x:/,''),o.dataset.val);return}
+ const b=e.target.closest('[data-act]');if(!b)return;const t=state.tab,act=b.dataset.act;
+ if(act==='prev'){state.idx[t]--;render();scrollTo(0,0)}
+ if(act==='next'){state.idx[t]++;render();scrollTo(0,0)}
+ if(act==='check'){const {it}=current();state.practice[it.id]={...(state.practice[it.id]||{}),checked:true};render()}
+ if(act==='jump')jump();
+ if(act==='export'){
+  const data=csv(),dl=window.claude&&claude.use?await claude.use('downloads'):null;
+  if(dl){try{await dl.save({filename:'validation_codes_strength.csv',data});return}catch(err){}}
+  const box=$('#exportbox');box.hidden=false;box.value=data;box.select();
+  try{await navigator.clipboard.writeText(data);b.textContent='클립보드에 복사됨'}catch(err){b.textContent='아래 칸을 복사하세요'}
+ }
+});
+document.addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.flag;if(!f||state.tab==='X')return;const {it}=current();state.answers[it.id]={...ans(it.id),[f]:e.target.checked};scheduleSave();render()});
+let noteTimer;document.addEventListener('input',e=>{if(e.target.id==='note'&&state.tab!=='X'){const {it}=current();state.answers[it.id]={...ans(it.id),note:e.target.value};clearTimeout(noteTimer);noteTimer=setTimeout(scheduleSave,400)}});
+document.addEventListener('keydown',e=>{
+ if(!['S','X','T'].includes(state.tab)||/TEXTAREA|SELECT|INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(state.tab!=='X'&&!state.slot)return;
+ const t=state.tab,n=listOf(t).length;
+ if(e.key==='ArrowRight'&&state.idx[t]<n-1){state.idx[t]++;render();scrollTo(0,0)}
+ else if(e.key==='ArrowLeft'&&state.idx[t]>0){state.idx[t]--;render();scrollTo(0,0)}
+ else if(e.key==='Enter'&&t!=='X'){e.preventDefault();jump()}
+ else if(/^[1-4]$/.test(e.key)){
+  const {it,practice}=current();if(!it)return;const a=practice?((state.practice[it.id]||{}).a||{}):ans(it.id),k=+e.key-1;
+  if(!a.rel){const R=relOf(it);if(R[k])setAnswer('rel',R[k][0])}
+  else if(a.rel==='yes'&&!a.st){if(ST[k])setAnswer('st',ST[k][0])}
+ }
+});
+init();
+</script>
+</body>
+</html>

@@ -298,6 +298,33 @@ def preservation(tr):
     return out, examples
 
 
+def sumner_unit(docs, lead=2):
+    """Strongest statement per document in the unit Sumner et al. (2014) coded: news = title + first two
+    sentences, paper = abstract (we have no discussion sections). 'stronger statements trumped weaker ones'.
+    Exploratory: the unit was chosen after seeing that article titles alone rarely carry a strength cue."""
+    order = ['direct', 'possible', 'association', 'none', 'uncoded']
+    out = {}
+    for filt, kw in (('narrow', {}), ('broad', {'broad_drug': True, 'broad_outcome': True})):
+        cd = code(docs, **kw)
+        per = {'article_title_lead': collections.defaultdict(list), 'abstract': collections.defaultdict(list), 'article_body': collections.defaultdict(list)}
+        for d in cd:
+            claims_ = [c['strength'] or 'uncoded' for c in d['coded'] if c['is_claim']]
+            if d['group'] == 'abstract':
+                per['abstract'][d['doc_id']] += claims_
+            else:
+                head = d['coded'] if d['group'] == 'title' else d['coded'][:lead]
+                per['article_title_lead'][d['doc_id']] += [c['strength'] or 'uncoded' for c in head if c['is_claim']]
+                if d['group'] == 'body':
+                    per['article_body'][d['doc_id']] += claims_
+        tab = {u: dict(collections.Counter(min(v, key=order.index) if v else 'noclaim' for v in docs_.values())) for u, docs_ in per.items()}
+        row = lambda u: [tab[u].get('direct', 0) + tab[u].get('possible', 0), tab[u].get('association', 0) + tab[u].get('none', 0)]
+        (a, b), (c, e) = row('article_title_lead'), row('abstract')
+        from scipy.stats import fisher_exact
+        out[filt] = {'strongest_per_document': tab, 'docs': {u: len(v) for u, v in per.items()},
+                     'causal_vs_noncausal_among_docs_with_a_cue': {'article_title_lead': [a, b], 'abstract': [c, e], 'fisher_exact_p': round(float(fisher_exact([[a, b], [c, e]])[1]), 4)}}
+    return out
+
+
 def main():
     rng = random.Random(SEED)
     docs, meta, tr = load()
@@ -311,7 +338,17 @@ def main():
     # Sensitivity: the first MADLAD beam instead of the LaBSE-selected candidate.
     first_beam = [d if d['group'] == 'abstract' else {**d, 'sentences': [r['text_en_baseline'] for r in d['rows']]} for d in docs]
     fb = rq1(first_beam, rng)
-    res = {'meta': meta, 'main_condition_lexicon': field, 'rq1': rq1(docs, rng), 'rq2': rq2(docs), 'rq3': rq3(docs, field), 'preservation': pres,
+    # Sensitivity: the optional effect-measure rule of claims_en (N-fold form, ratio form, both). Not the main run.
+    em = {}
+    for name, forms in (('nfold_only', ('nfold',)), ('ratio_only', ('ratio',)), ('both', ('nfold', 'ratio'))):
+        em[name] = {}
+        for filt, kw in (('narrow', {}), ('broad', {'broad_drug': True, 'broad_outcome': True})):
+            cd = code(docs, effect_measure_rule=True, forms=forms, **kw)
+            sh = {g: shares([d for d in cd if d['group'] == g]) for g in ('abstract', 'body', 'title')}
+            for g in sh:
+                sh[g]['filled_by_rule'] = sum(c['by_effect_measure_rule'] for d in cd if d['group'] == g for c in d['coded'] if c['is_claim'])
+            em[name][filt] = {**sh, 'abstract_vs_body': chi2([[sh[g][k] for k in S4 + ['uncoded']] for g in ('abstract', 'body')])}
+    res = {'meta': meta, 'main_condition_lexicon': field, 'rq1': rq1(docs, rng), 'rq2': rq2(docs), 'rq3': rq3(docs, field), 'preservation': pres, 'sensitivity_effect_measure': em, 'exploratory_sumner_unit': sumner_unit(docs),
            'sensitivity_first_beam': {'rq1': {f: {g: {k: v for k, v in fb[f][g].items() if k != 'ci'} for g in ('body', 'title')} | {'tests': fb[f]['tests'], 'body_minus_abstract': fb[f]['body_minus_abstract']} for f in fb},
                                       'rq2': {f: rq2(first_beam)[f]['overall'] for f in ('conditions', 'conditions_ext')}}}
     out = REPO / 'results'
