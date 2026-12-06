@@ -165,9 +165,9 @@ const REL_T=[REL[0],['juxt','아니오 — 나란히 놓기만 함 (관계는 �
  ['norel','아니오 — 관계를 말하지 않음','연구가 나왔다는 사실, 규제·소송·시장 소식만 전함','n'],REL[2]];
 const relOf=it=>it.group==='title'?REL_T:REL;
 const TITLES=D.titles||[];
-const ST=[['direct','직접 인과 — 약이 부작용을 일으킨다고 조건 없이 말함','약이 주어: "유발한다", "위험을 높인다", "~ 때문이다", "원인이다" · causes, increases the risk, leads to'],
+const ST=[['direct','직접 인과 — 약이 부작용을 일으킨다고 조건 없이 말함','약이 주어: "유발한다", "위험을 높인다", "~ 때문이다", "원인이다" · 서술어 없이 "위험 N배"로 끝나는 제목 · causes, increases the risk, leads to'],
  ['possible','가능성 — 일으킬 수 있다 (인과 표현 + 누그러뜨리는 말)','"유발할 수 있다", "위험을 높일 가능성", "일으키는 것으로 추정" · may cause, could increase, appears to increase'],
- ['association','연관 — 함께 나타났다, 더 많았다 (원인이라고는 안 함)','"연관·관련이 있다", "위험이 높았다", "위험 4배", "위험비 2.3" · associated with, linked to, higher risk, HR 2.3'],
+ ['association','연관 — 함께 나타났다, 더 많았다 (원인이라고는 안 함)','"연관·관련이 있다", "위험이 높았다", "위험이 4배 높았다", "위험비 2.3" · associated with, linked to, higher risk, HR 2.3'],
  ['none','무관 — 관계가 없다, 차이가 없다고 말함','"관련이 없다", "위험이 늘지 않았다", "차이가 없었다" · not associated, no increased risk, no difference']];
 
 /* ---------- practice items: invented sentences with the answer the criteria give ---------- */
@@ -192,13 +192,13 @@ const PRACTICE=[
  {id:'X9',group:'body',lang:'ko',bundles:[PA],prev:'위고비 사용자가 늘면서 부작용 문의도 늘고 있다.',sentence:'췌장염은 췌장에 염증이 생기는 질환으로 심한 복통을 일으킨다.',key:{rel:'off'},
   why:'질환을 설명하는 문장입니다. "일으킨다"의 주어는 췌장염이고, 약에 대한 말이 아닙니다.'},
  {id:'X10',group:'abstract',lang:'en',bundles:[NA],sentence:'The hazard ratio for NAION among semaglutide users was 4.28 (95% CI 1.62-11.29).',key:{rel:'yes',st:'association'},
-  why:'위험비(HR)·오즈비(OR)·"N배"는 두 집단의 위험을 비교한 숫자입니다. 역학에서 "연관성 측도"라고 부릅니다. 인과 동사가 없으면 연관입니다.'},
+  why:'위험비(HR)·오즈비(OR)·"N배 높았다"는 두 집단의 위험을 비교한 숫자입니다. 역학에서 "연관성 측도"라고 부릅니다. 인과 동사가 없으면 연관입니다. 서술어 없이 "위험 N배"로 끝나는 제목만 예외입니다(연습 13).'},
  {id:'X11',group:'body',lang:'ko',bundles:[PA],sentence:'위고비 사용자에서 췌장염 위험이 증가하는 것으로 나타났다.',key:{rel:'yes',st:'association'},
   why:'주어가 "위험"입니다(위험이 증가했다). 약이 주어인 "위험을 증가시켰다"와 다릅니다. 관찰한 결과를 전하므로 연관입니다.'},
  {id:'X12',group:'title',lang:'ko',bundles:[NA],sentence:'"위고비, 실명 유발?"…연구 결과 보니',key:{rel:'yes',st:'direct'},
   why:'물음표 제목은 물음표를 뗀 내용으로 답합니다("실명 유발" → 직접 인과). 물음표가 있다는 사실은 컴퓨터가 따로 셉니다.'},
- {id:'X13',group:'title',lang:'ko',bundles:[PA],sentence:'체중 감량 주사 경고등…췌장염 위험 3배',key:{rel:'yes',st:'association'},
-  why:'서술어가 없지만 "위험 3배"는 위험의 크기를 비교한 표현입니다. 약이 위험을 "높인다"는 동사가 없으므로 연관입니다.'},
+ {id:'X13',group:'title',lang:'ko',bundles:[PA],sentence:'체중 감량 주사 경고등…췌장염 위험 3배',key:{rel:'yes',st:'direct'},
+  why:'제목이 서술어 없이 "위험 3배"로 끝납니다. 누구와 비교했는지도 "높았다"도 없어서 독자는 "이 약이 위험을 3배로 높인다"로 읽습니다. 서술어 없이 "위험 N배"로 끝나는 제목은 직접 인과입니다(팀 결정, 12월 6일). "위험 3배 높았다"처럼 서술어가 있으면 그 서술어대로 연관입니다.'},
  {id:'X14',group:'title',lang:'ko',bundles:[NA],sentence:'당뇨병 치료제, 시신경 손상 우려 제기',key:{rel:'yes',st:'possible'},
   why:'"우려", "가능성", "위험"(크기 비교 없이)처럼 일어날 수 있다는 뜻의 명사만 있으면 가능성입니다.'},
  {id:'X15',group:'title',lang:'ko',bundles:[PA],sentence:"'기적의 비만약'이라더니…주사 맞고 췌장염으로 입원",key:{rel:'juxt'},
@@ -299,7 +299,7 @@ function defs(){return `<div class="defs">
 function hardCases(){return `<ol>
  <li><b>표현이 여럿이면 더 강한 쪽</b>을 고릅니다. 직접 인과 &gt; 가능성 &gt; 연관 &gt; 무관.</li>
  <li><b>"사용자에서 위험이 높았다 / 증가했다"</b>(주어가 위험, 비교 결과)는 연관, <b>"위험을 높인다 / 증가시킨다"</b>(주어가 약)와 <b>"맞으면 위험이 높아진다"</b>는 직접 인과입니다.</li>
- <li><b>"N배", 위험비(HR)·오즈비(OR)</b>만 있고 인과 동사가 없으면 연관입니다. "위험을 9배 높인다"는 동사 때문에 직접 인과입니다.</li>
+ <li><b>"N배", 위험비(HR)·오즈비(OR)</b>만 있고 인과 동사가 없으면 연관입니다("위험이 9배 높았다", "HR 2.3"). "위험을 9배 높인다"는 동사 때문에 직접 인과입니다. 서술어 없이 "위험 N배"로 끝나는 제목은 예외입니다(아래 제목 항목).</li>
  <li><b>"연관이 있을 수 있다", may be associated with</b>는 연관입니다. 가능성은 인과 표현에 "수 있다"가 붙을 때만 고릅니다.</li>
  <li><b>"인과관계는 아직 확인되지 않았다 / 불분명하다"</b>는 가능성(판단을 미룸), <b>"연관성이 발견되지 않았다"</b>는 무관입니다.</li>
  <li><b>"투여 후 발생했다"</b>처럼 시간 순서만 말하면 ①에서 "관계를 말하지 않음"입니다. <b>"~로 인한", "-induced", "~ 때문에"</b>는 원인을 지목하므로 직접 인과입니다("~로 인한 것으로 의심"은 가능성).</li>
@@ -307,7 +307,7 @@ function hardCases(){return `<ol>
  <li><b>물음표 제목</b>은 물음표를 떼고 판정합니다.</li>
  <li>위험이 <b>줄었다</b>는 내용도 같은 방식입니다. "위험이 낮았다"는 연관, "위험을 낮춘다"는 직접 인과.</li>
  <li>문장의 내용이 <b>사실인지는 묻지 않습니다.</b> 문장이 어떻게 말하는지만 답합니다.</li>
- <li><b>서술어가 없는 제목</b>: "위험 N배 / 위험↑ / 위험 커"는 연관, "유발 / 부른다 / 위험 높여"는 직접 인과, "우려 / 가능성 / 위험"(크기 비교 없이) / "~할 수도"는 가능성, 시간 순서·나열뿐이면 "나란히 놓기만 함".</li>
+ <li><b>서술어가 없는 제목</b>: "위험 N배"로 끝나면 직접 인과(팀 결정, 12월 6일: 비교 대상도 "높았다"도 없어 독자가 "약이 위험을 N배로 높인다"로 읽음. "위험 N배 높았다"처럼 서술어가 있으면 그 서술어대로), "위험↑ / 위험 커"는 연관, "유발 / 부른다 / 위험 높여"는 직접 인과, "우려 / 가능성 / 위험"(크기 비교 없이) / "~할 수도"는 가능성, 시간 순서·나열뿐이면 "나란히 놓기만 함".</li>
  <li>기준에 없는 경우는 더 가까운 쪽을 고르고 <b>"확신 낮음"</b>을 체크한 뒤 메모를 남깁니다.</li></ol>`}
 function guide(){
  const m=D.meta,ov=Math.round(m.overlap_share*100);

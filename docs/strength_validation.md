@@ -45,6 +45,18 @@ hazard / odds / risk ratio, HR·OR·RR + 숫자가 있으면 `association`. 근�
 (CDC, *Principles of Epidemiology* 3과 5절), Sumner 2단계 예시 "have higher/lower rates of". 단서가 이미 있는 문장은 바꾸지 않는다.
 `analyze_rq_en.py`가 규칙을 켠 결과를 `sensitivity_effect_measure`로 함께 낸다.
 
+## 서술어 없는 제목의 "위험 N배" (2026-12-06, 팀 결정)
+
+제목이 서술어 없이 "위험 N배"로 끝나면 직접 인과로 판정한다("오젬픽 등 비만치료제 주의보…췌장염 위험 9배"). 코더 세 사람의 결론이다:
+비교 대상도 "높았다"도 없어서 독자는 "약이 위험을 N배로 높인다"로 읽는다. Sumner 외(2014)에는 서술어 없는 제목에 대한 규칙이 없으므로 팀 결정으로 표시한다.
+서술어가 있으면 서술어를 따른다("위험 9배 높았다" → 연관, "위험 9배 높여" → 직접 인과). 본문·초록의 위험비(HR)·오즈비(OR)·"N배 높았다"는 그대로 연관이고,
+위의 배수·비 규칙(영어 사전)도 그대로다. 한국어 사전에는 같은 규칙을 `bare_multiplier`로 넣었다(`docs/lexicon_changes.md` 9절).
+
+- 사이트: 연습 13번의 답과 설명, 판정 기준의 "N배, 위험비(HR)·오즈비(OR)" 항목과 "서술어가 없는 제목" 항목, 선택지의 예시를 고쳤다.
+- 이미 만든 표본: 해당 제목은 2개다. 올린 페이지에서 두 제목의 한국어 사전 값을 direct로 고쳤다. 팀 PC의 `validation/sample_strength.json`은 `make_strength_validation_sample.py`를 다시 돌리면 같은 값이 된다.
+- "위험↑ / 위험 증가 / 위험 커"로 끝나는 제목은 아직 연관이다. 같은 논리를 적용할지는 팀이 정한다.
+- 보고: 제목 결과에는 이 규칙을 끈 값(두 제목을 연관으로 본 값)을 함께 적는다.
+
 ## 외부 말뭉치 대조와 두 번째 자
 
 `scripts/benchmark_yu2019.py --corpus <pubmed_causal_language_use.csv> [--bert bert-base-cased]` → `results/yu2019_benchmark.json`.

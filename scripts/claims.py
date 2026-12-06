@@ -372,6 +372,14 @@ def _strength_cues(s: str, lex: Lexicon) -> list[dict]:
         elif base == "direct" and modal.search(scope):        # '유발할 수 있다'
             cue["category"], cue["rule"] = "possible", "modal"
 
+    # 서술어 없이 '위험 N배'로 끝나는 문장(사실상 기사 제목)은 direct 로 본다 [팀 결정, 사전 bare_multiplier].
+    if lex.has("bare_multiplier", "cue") and lex.has("bare_multiplier", "rest"):
+        bm_cue, bm_rest = lex.regex("bare_multiplier", "cue"), lex.regex("bare_multiplier", "rest")
+        for cue in cues:
+            if (cue["category"] == "association" and not cue["rule"] and bm_cue.search(cue["text"])
+                    and bm_rest.match(s[cue["end"]:])):
+                cue["category"], cue["rule"] = "direct", "bare_multiplier"
+
     # 틀 단서('~것으로 나타났다', '~을 시사한다')는 같은 절의 앞선 명제가 none 이면 none 을 물려받는다.
     for cue in cues:
         if cue["rule"] or cue["category"] not in ("possible", "association"):
@@ -478,7 +486,7 @@ def code_sentence(sentence: str, bundle: str | None = None, lex: Lexicon | None 
                   category 는 규칙 적용 뒤의 범주(간접 의문·탐구 서술·가정이라 세지 않는 단서는 None),
                   base 는 사전 범주, rule 은 '' | 'negated' | 'non_assertion' | 'negated+non_assertion'
                   | 'modal' | 'indirect_question' | 'inquiry' | 'inherited' | 'conditional'
-                  | 'double_negation' | 'contradicted'
+                  | 'double_negation' | 'contradicted' | 'bare_multiplier'
                   direction 은 'increase' | 'decrease' | None, attributed 는 인용·전달 표지가 뒤따르는가
       direction   strength 를 정한 단서들의 방향: 'increase' | 'decrease' | 'mixed' | None
       attributed  strength 를 정한 단서 중 인용·전달('~다고 밝혔다', '~다는 연구 결과')된 것이 있는가

@@ -497,3 +497,29 @@ def test_leading_site_button_text_is_stripped_not_the_sentence():
     sents = C.split_sentences(text, use_kiwi=False)
     assert sents[0].startswith("세마글루타이드가") and len(sents) == 2
     assert C.split_sentences(text, drop_noise=False, use_kiwi=False)[0].startswith("구글 검색")
+
+
+# ---------------------------------------------------------------- v3.1: 서술어 없는 '위험 N배' [팀 결정 2026-12-06]
+@pytest.mark.parametrize("sentence,kw,strength,rule", [
+    ("오젬픽 등 비만치료제 주의보…췌장염 위험 9배", {}, "direct", "bare_multiplier"),
+    ("위고비, 췌장염 위험 9배?", {}, "direct", "bare_multiplier"),
+    ("오젬픽 투여 후 불치 시신경병증 위험 2배 이상", {"broad_outcome": True}, "direct", "bare_multiplier"),
+    # 서술어가 있으면 서술어를 따른다
+    ("오젬픽 복용자, 췌장염 위험 9배 높았다", {}, "association", ""),
+    ("세마글루타이드 사용자에서 NAION 위험이 4.28배 높았다.", {}, "association", ""),
+    ("위고비, 췌장염 위험 9배 우려", {}, "possible", ""),
+    ("위고비, 췌장염 위험 9배와 연관되지 않았다", {}, "none", "inherited"),
+    # 문장 끝이 아니면 적용하지 않는다 (본문의 나열)
+    ("세마글루타이드를 투약한 환자는 NAION 위험이 4.28배, 비만 환자의 경우 7.64배에 달하는 결과를 도출했다.", {}, "association", ""),
+])
+def test_bare_multiplier_rule(sentence, kw, strength, rule):
+    r = C.code_sentence(sentence, None, LEX, **kw)
+    assert r["strength"] == strength
+    assert [c["rule"] for c in r["cues"] if "배" in c["text"]][0] == rule
+
+
+def test_bare_multiplier_rule_can_be_switched_off():
+    data = {k: v for k, v in LEX.data.items() if k != "bare_multiplier"}
+    r = C.code_sentence("오젬픽 등 비만치료제 주의보…췌장염 위험 9배", None, C.Lexicon(data))
+    assert r["strength"] == "association"
+
