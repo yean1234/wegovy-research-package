@@ -455,7 +455,7 @@ function results(){
  if(TITLES.length){
   const KT=['direct','possible','association','none','juxt','norel','off'],KTN={direct:'직접 인과',possible:'가능성',association:'연관',none:'무관',juxt:'나란히 놓기만 함',norel:'관계를 말하지 않음',off:'대상이 아님'};
   const t7=(id,it)=>{const a=C[id].answers[it.id]||{};return done(a)?(a.rel==='yes'?a.st:a.rel):null};
-  h+=`<section class="card"><h3>제목 전수 판정 (${TITLES.length}개)</h3>`;
+  h+=`<section class="card"><h3>제목 점수 판정 (${TITLES.length}개)</h3>`;
   [['일곱 값 (네 강도 · 나란히 놓기만 함 · 관계를 말하지 않음 · 대상이 아님)',t7],['직접 인과인가 아닌가',(id,it)=>{const v=t7(id,it);return v?(v==='direct'?'direct':'other'):null}]].forEach(([label,f])=>{
    const units=TITLES.map(it=>ids.map(id=>f(id,it)).filter(Boolean));const k=krippAlpha(units);
    h+=`<p>${esc(label)}: α = <b>${f3(k.alpha)}</b> ${k.units?verdictAlpha(k.alpha):''} · 단순 일치율 ${pct(pairAgree(units.filter(u=>u.length>=2)))} · 제목 ${k.units}개</p>`;
@@ -467,6 +467,15 @@ function results(){
    h+=`<p class="muted">코더 다수의 답(동률 제외) ${n}개 기준. 사전은 넓은 필터.</p><div class="tbl"><table><thead><tr><th>사람이 읽은 값</th><th>제목 수</th><th>비율</th><th>이 가운데 한국어 사전도 같은 값</th></tr></thead><tbody>
    ${KT.map(k=>{const its=TITLES.filter(it=>maj[it.id]===k),same=its.filter(it=>rl(it,'ko',true)===(['juxt','norel','off'].includes(k)?'no_statement':k)).length;return `<tr><td>${KTN[k]}</td><td class="num">${its.length}</td><td class="num">${pct(its.length/n)}${k==='direct'?' ('+ci(wilson(its.length,n))+')':''}</td><td class="num">${its.length?same+'/'+its.length:'–'}</td></tr>`}).join('')}
    </tbody></table></div><p class="note">사람이 강도를 준 제목 ${cnt('direct')+cnt('possible')+cnt('association')+cnt('none')}개 · 한국어 사전이 강도를 준 제목 ${lexHas('ko')}개 · 영어 사전(번역문) ${lexHas('en')}개.</p>`;
+   /* titles the coders split on (seven values), as cards like the sentence review list; dictionaries on the broad filter */
+   const split=TITLES.map(it=>[it,ids.map(id=>[id,t7(id,it),C[id].answers[it.id]||{}]).filter(x=>x[1])]).filter(([,per])=>new Set(per.map(x=>x[1])).size>1);
+   const asLab=v=>['juxt','norel','off'].includes(v)?'no_statement':v;
+   h+=split.length?`<details class="tvbox"${state.tvOpen?' open':''}><summary>코더끼리 답이 갈린 제목 ${split.length}개</summary><div class="rvlist">${split.map(([it,per])=>{const labs=new Set(per.map(x=>asLab(x[1])));
+    return `<article class="rv"><div class="rv-h"><span>${esc(it.id)}</span><span>기사 제목</span></div>
+    <p class="rv-s">${hl(it.sentence)}</p>
+    <div class="rv-a">${per.map(([id,v,a])=>`<div class="rv-c"><b>${esc(nameOf(id))}</b><span><span class="rv-l">${esc(KTN[v]||v)}</span>${a.low?'<span class="flag">⚑ 확신 낮음</span>':''}</span>${a.note?`<p class="rv-n">${esc(a.note)}</p>`:''}</div>`).join('')}</div>
+    <div class="rv-d"><span class="muted">사전</span>${RULERS.map(([r,name])=>{const v=rl(it,r,true);return v===null?'':`<span class="pill${labs.has(v)?'':' off'}">${esc(name.split(' (')[0])} · ${esc(LABEL_KO[v])}</span>`}).join('')}</div></article>`}).join('')}</div></details>`
+    :`<p class="note">코더끼리 답이 갈린 제목이 없습니다${ids.length<2?'(아직 두 명 이상이 판정하지 않았습니다)':''}.</p>`;
   }else h+=`<p class="note">제목을 다 끝내면(${state.slot?doneCount('T')+'/'+TITLES.length:'번호 미선택'}) 분포와 사전 비교가 열립니다.</p>`;
   h+='</section>';
  }
@@ -520,7 +529,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.flag;if(!f||state.tab==='X')return;const {it}=current();state.answers[it.id]={...ans(it.id),[f]:e.target.checked};scheduleSave();render()});
 /* the results tab re-renders when another coder saves: keep the review list's open state and memo filter */
 document.addEventListener('change',e=>{if(e.target.classList.contains('rvonly'))state.rvOnly=e.target.checked;if(e.target.classList.contains('rvsplit'))state.rvSplit=e.target.checked});
-document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('rvbox'))state.rvOpen=e.target.open},true);
+document.addEventListener('toggle',e=>{if(!e.target.classList)return;if(e.target.classList.contains('rvbox'))state.rvOpen=e.target.open;if(e.target.classList.contains('tvbox'))state.tvOpen=e.target.open},true);
 let noteTimer;document.addEventListener('input',e=>{if(e.target.id==='note'&&state.tab!=='X'){const {it}=current();state.answers[it.id]={...ans(it.id),note:e.target.value};clearTimeout(noteTimer);noteTimer=setTimeout(scheduleSave,400)}});
 document.addEventListener('keydown',e=>{
  if(!['S','X','T'].includes(state.tab)||/TEXTAREA|SELECT|INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
