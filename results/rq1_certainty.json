@@ -1,0 +1,424 @@
+{
+ "run_at": "2026-12-02T21:37:11.980976+00:00",
+ "lexicon_sha256": "49acfd92b139b714c5a1a6d7f999032954c7c7913288c88a5bb2a7dea13a0ce4",
+ "lexicon": "ko v3 (config/lexicon_ko.yaml) + en lexicon.py 1.1",
+ "claim_filter": "narrow",
+ "provisional": true,
+ "main_abstract_group": "abstract_en (translation pending; English dictionary)",
+ "abstract_en": {
+  "documents": 138,
+  "sentences": 1388,
+  "claim_sentences": 207,
+  "documents_with_claim": 106,
+  "level": {
+   "DIRECT_CAUSAL": {
+    "k": 12,
+    "n": 207,
+    "p": 0.058,
+    "ci": [
+     0.033,
+     0.099
+    ]
+   },
+   "CAN_CAUSAL": {
+    "k": 11,
+    "n": 207,
+    "p": 0.0531,
+    "ci": [
+     0.03,
+     0.093
+    ]
+   },
+   "ASSOCIATION": {
+    "k": 67,
+    "n": 207,
+    "p": 0.3237,
+    "ci": [
+     0.264,
+     0.39
+    ]
+   },
+   "NO_ASSOCIATION": {
+    "k": 14,
+    "n": 207,
+    "p": 0.0676,
+    "ci": [
+     0.041,
+     0.11
+    ]
+   },
+   "NONE": {
+    "k": 103,
+    "n": 207,
+    "p": 0.4976,
+    "ci": [
+     0.43,
+     0.565
+    ]
+   }
+  },
+  "hedge": {
+   "k": 26,
+   "n": 207,
+   "p": 0.1256,
+   "ci": [
+    0.087,
+    0.178
+   ]
+  },
+  "documents_with_direct_causal": {
+   "k": 10,
+   "n": 106,
+   "p": 0.0943,
+   "ci": [
+    0.052,
+    0.165
+   ]
+  }
+ },
+ "body": {
+  "documents": 120,
+  "sentences": 2597,
+  "claim_sentences": 399,
+  "documents_with_claim": 99,
+  "level": {
+   "DIRECT_CAUSAL": {
+    "k": 38,
+    "n": 399,
+    "p": 0.0952,
+    "ci": [
+     0.07,
+     0.128
+    ]
+   },
+   "CAN_CAUSAL": {
+    "k": 78,
+    "n": 399,
+    "p": 0.1955,
+    "ci": [
+     0.16,
+     0.237
+    ]
+   },
+   "ASSOCIATION": {
+    "k": 109,
+    "n": 399,
+    "p": 0.2732,
+    "ci": [
+     0.232,
+     0.319
+    ]
+   },
+   "NO_ASSOCIATION": {
+    "k": 16,
+    "n": 399,
+    "p": 0.0401,
+    "ci": [
+     0.025,
+     0.064
+    ]
+   },
+   "NONE": {
+    "k": 158,
+    "n": 399,
+    "p": 0.396,
+    "ci": [
+     0.349,
+     0.445
+    ]
+   }
+  },
+  "hedge": {
+   "k": 85,
+   "n": 399,
+   "p": 0.213,
+   "ci": [
+    0.176,
+    0.256
+   ]
+  },
+  "documents_with_direct_causal": {
+   "k": 30,
+   "n": 99,
+   "p": 0.303,
+   "ci": [
+    0.221,
+    0.4
+   ]
+  }
+ },
+ "title": {
+  "documents": 120,
+  "sentences": 120,
+  "claim_sentences": 20,
+  "documents_with_claim": 20,
+  "level": {
+   "DIRECT_CAUSAL": {
+    "k": 3,
+    "n": 20,
+    "p": 0.15,
+    "ci": [
+     0.052,
+     0.36
+    ]
+   },
+   "CAN_CAUSAL": {
+    "k": 3,
+    "n": 20,
+    "p": 0.15,
+    "ci": [
+     0.052,
+     0.36
+    ]
+   },
+   "ASSOCIATION": {
+    "k": 3,
+    "n": 20,
+    "p": 0.15,
+    "ci": [
+     0.052,
+     0.36
+    ]
+   },
+   "NO_ASSOCIATION": {
+    "k": 3,
+    "n": 20,
+    "p": 0.15,
+    "ci": [
+     0.052,
+     0.36
+    ]
+   },
+   "NONE": {
+    "k": 8,
+    "n": 20,
+    "p": 0.4,
+    "ci": [
+     0.219,
+     0.613
+    ]
+   }
+  },
+  "hedge": {
+   "k": 5,
+   "n": 20,
+   "p": 0.25,
+   "ci": [
+    0.112,
+    0.469
+   ]
+  },
+  "documents_with_direct_causal": {
+   "k": 3,
+   "n": 20,
+   "p": 0.15,
+   "ci": [
+    0.052,
+    0.36
+   ]
+  }
+ },
+ "test_body_vs_title": {
+  "chi2": 6.942,
+  "dof": 4,
+  "p": 0.13897423095964212
+ },
+ "paired_title_vs_body": {
+  "title_no_claim": 100,
+  "same": 7,
+  "title_weaker": 11,
+  "title_stronger": 2
+ },
+ "logodds_title_vs_body": {
+  "title_side": [
+   {
+    "token": "빼다",
+    "z": 6.68,
+    "title": 23,
+    "body": 5
+   },
+   {
+    "token": "시력",
+    "z": 6.05,
+    "title": 18,
+    "body": 2
+   },
+   {
+    "token": "비만",
+    "z": 5.76,
+    "title": 46,
+    "body": 110
+   },
+   {
+    "token": "질환",
+    "z": 5.62,
+    "title": 21,
+    "body": 27
+   },
+   {
+    "token": "glp",
+    "z": 5.43,
+    "title": 20,
+    "body": 33
+   },
+   {
+    "token": "실명",
+    "z": 4.8,
+    "title": 14,
+    "body": 1
+   },
+   {
+    "token": "상실",
+    "z": 4.27,
+    "title": 10,
+    "body": 1
+   },
+   {
+    "token": "맞다",
+    "z": 4.18,
+    "title": 9,
+    "body": 2
+   },
+   {
+    "token": "제약사",
+    "z": 3.7,
+    "title": 8,
+    "body": 7
+   },
+   {
+    "token": "다이어트",
+    "z": 3.7,
+    "title": 7,
+    "body": 1
+   },
+   {
+    "token": "위고",
+    "z": 3.68,
+    "title": 7,
+    "body": 4
+   },
+   {
+    "token": "우려",
+    "z": 3.6,
+    "title": 10,
+    "body": 13
+   },
+   {
+    "token": "주사",
+    "z": 3.39,
+    "title": 6,
+    "body": 4
+   },
+   {
+    "token": "높이다",
+    "z": 3.36,
+    "title": 12,
+    "body": 21
+   },
+   {
+    "token": "위장",
+    "z": 3.36,
+    "title": 11,
+    "body": 19
+   }
+  ],
+  "body_side": [
+   {
+    "token": "세마글루타이드",
+    "z": -4.68,
+    "title": 7,
+    "body": 254
+   },
+   {
+    "token": "naion",
+    "z": -3.47,
+    "title": 0,
+    "body": 120
+   },
+   {
+    "token": "결과",
+    "z": -3.24,
+    "title": 0,
+    "body": 117
+   },
+   {
+    "token": "연구",
+    "z": -3.0,
+    "title": 5,
+    "body": 172
+   },
+   {
+    "token": "세마글루티드",
+    "z": -2.53,
+    "title": 0,
+    "body": 64
+   },
+   {
+    "token": "사용자",
+    "z": -2.36,
+    "title": 0,
+    "body": 56
+   },
+   {
+    "token": "미국",
+    "z": -2.28,
+    "title": 1,
+    "body": 70
+   },
+   {
+    "token": "발생",
+    "z": -2.23,
+    "title": 2,
+    "body": 72
+   },
+   {
+    "token": "리라글루티드",
+    "z": -2.22,
+    "title": 0,
+    "body": 49
+   },
+   {
+    "token": "보고",
+    "z": -2.15,
+    "title": 0,
+    "body": 49
+   },
+   {
+    "token": "췌장염",
+    "z": -2.13,
+    "title": 9,
+    "body": 117
+   },
+   {
+    "token": "높다",
+    "z": -2.13,
+    "title": 1,
+    "body": 60
+   },
+   {
+    "token": "나타나다",
+    "z": -2.08,
+    "title": 0,
+    "body": 48
+   },
+   {
+    "token": "사이",
+    "z": -2.05,
+    "title": 0,
+    "body": 42
+   },
+   {
+    "token": "환자",
+    "z": -2.03,
+    "title": 9,
+    "body": 145
+   }
+  ]
+ },
+ "naive_bayes_title_vs_body": {
+  "pairs": 18,
+  "accuracy_mean": 0.668,
+  "accuracy_sd": 0.059,
+  "chance": 0.5
+ }
+}

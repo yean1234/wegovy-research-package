@@ -1,0 +1,169 @@
+{
+ "built_at": "2026-12-02T21:37:24.684012+00:00",
+ "provisional": true,
+ "indicators": {
+  "1_krippendorff_alpha": {
+   "round1": {
+    "topic": 0.709,
+    "research_report": 0.795,
+    "paper_eligibility": -0.217
+   },
+   "round3": {
+    "papers": {
+     "items": 78,
+     "items_2plus_coders": 30,
+     "q_a_semaglutide_named": {
+      "alpha": null,
+      "items": 30,
+      "all_agree": 30
+     },
+     "q_b_side_effect_measured": {
+      "alpha": 0.373,
+      "items": 30,
+      "all_agree": 24
+     },
+     "q_c_semaglutide_result": {
+      "alpha": 0.679,
+      "items": 24,
+      "all_agree": 22
+     },
+     "decision_main_background_ineligible": {
+      "alpha": 0.545,
+      "items": 30,
+      "all_agree": 23
+     }
+    },
+    "articles": {
+     "items": 36,
+     "items_2plus_coders": 36,
+     "topic_main_vs_not": {
+      "alpha": 0.885,
+      "items": 36,
+      "all_agree": 34
+     },
+     "lead_study": {
+      "alpha": 0.698,
+      "items": 36,
+      "all_agree": 31
+     },
+     "research_report": {
+      "alpha": 0.943,
+      "items": 36,
+      "all_agree": 35
+     }
+    }
+   },
+   "dictionary": "대기: 사람 판정 필요"
+  },
+  "2_dictionary_precision": "대기: 사람 판정 필요 (validation/dictionary_check_queue.json 80문장)",
+  "3_classifier_precision_recall": {
+   "topic_fit": {
+    "rule": {
+     "precision": 0.962,
+     "recall": 0.781
+    },
+    "naive_bayes": {
+     "precision": 0.95,
+     "recall": 0.806
+    },
+    "logistic_regression": {
+     "precision": 0.965,
+     "recall": 0.812
+    },
+    "rule_or_lr_recall_first": {
+     "precision": 0.744,
+     "recall": 0.906
+    },
+    "n": 81
+   },
+   "research_report": {
+    "rule": {
+     "precision": 1.0,
+     "recall": 0.84
+    },
+    "naive_bayes": {
+     "precision": 0.9,
+     "recall": 0.96
+    },
+    "logistic_regression": {
+     "precision": 0.908,
+     "recall": 0.96
+    },
+    "rule_or_lr_recall_first": {
+     "precision": 0.889,
+     "recall": 0.96
+    },
+    "n": 80
+   }
+  },
+  "4_paper_flow": {
+   "NAION": {
+    "retrieved": 149,
+    "human_coded": 23,
+    "main": 48,
+    "rule_agrees_with_human": 17,
+    "rule_only": 59,
+    "auto_excluded": 67,
+    "background": 7,
+    "ineligible": 27
+   },
+   "PANCREATITIS": {
+    "retrieved": 688,
+    "auto_excluded": 231,
+    "rule_only": 440,
+    "ineligible": 387,
+    "main": 43,
+    "background": 27,
+    "human_coded": 17,
+    "rule_agrees_with_human": 12
+   },
+   "GASTROPARESIS": {
+    "retrieved": 184,
+    "auto_excluded": 53,
+    "rule_only": 118,
+    "ineligible": 120,
+    "human_coded": 13,
+    "rule_agrees_with_human": 7,
+    "main": 9,
+    "background": 2,
+    "team_rule_T1_motility": 4
+   },
+   "SUICIDALITY": {
+    "retrieved": 242,
+    "auto_excluded": 75,
+    "rule_only": 149,
+    "ineligible": 107,
+    "main": 41,
+    "human_coded": 18,
+    "rule_agrees_with_human": 15,
+    "background": 19
+   }
+  },
+  "5_naive_bayes_title_vs_body": {
+   "pairs": 18,
+   "accuracy_mean": 0.668,
+   "accuracy_sd": 0.059,
+   "chance": 0.5
+  },
+  "6_kmeans_silhouette": {
+   "by_k": {
+    "2": 0.1174,
+    "3": 0.1461,
+    "4": 0.1454,
+    "5": 0.1735,
+    "6": 0.1958,
+    "7": 0.2054,
+    "8": 0.2321
+   },
+   "best_k": 8,
+   "topic_removed_by_k": {
+    "2": 0.0333,
+    "3": 0.0316,
+    "4": 0.0457,
+    "5": 0.0442,
+    "6": 0.0524
+   }
+  },
+  "7_translation_agreement": "대기: 사람 판정 필요 (번역기 확정 후 translate.py → translate.py check)"
+ }
+}

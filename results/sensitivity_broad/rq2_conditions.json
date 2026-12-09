@@ -1,0 +1,1267 @@
+{
+ "run_at": "2026-12-02T21:37:24.056418+00:00",
+ "lexicon_sha256": "49acfd92b139b714c5a1a6d7f999032954c7c7913288c88a5bb2a7dea13a0ce4",
+ "lexicon": "ko v3 (config/lexicon_ko.yaml) + en lexicon.py 1.1",
+ "claim_filter": "broad",
+ "provisional": true,
+ "main_abstract_group": "abstract_en (translation pending; English dictionary)",
+ "NAION": {
+  "abstract_en": {
+   "documents": 48,
+   "POPULATION": {
+    "k": 32,
+    "n": 48,
+    "p": 0.6667,
+    "ci": [
+     0.525,
+     0.783
+    ]
+   },
+   "DOSE": {
+    "k": 5,
+    "n": 48,
+    "p": 0.1042,
+    "ci": [
+     0.045,
+     0.222
+    ]
+   },
+   "DURATION": {
+    "k": 25,
+    "n": 48,
+    "p": 0.5208,
+    "ci": [
+     0.383,
+     0.655
+    ]
+   },
+   "DESIGN": {
+    "k": 37,
+    "n": 48,
+    "p": 0.7708,
+    "ci": [
+     0.635,
+     0.867
+    ]
+   },
+   "SAMPLE": {
+    "k": 19,
+    "n": 48,
+    "p": 0.3958,
+    "ci": [
+     0.27,
+     0.537
+    ]
+   },
+   "LIMITATION": {
+    "k": 17,
+    "n": 48,
+    "p": 0.3542,
+    "ci": [
+     0.234,
+     0.496
+    ]
+   }
+  },
+  "body": {
+   "documents": 41,
+   "POPULATION": {
+    "k": 24,
+    "n": 41,
+    "p": 0.5854,
+    "ci": [
+     0.434,
+     0.722
+    ]
+   },
+   "DOSE": {
+    "k": 8,
+    "n": 41,
+    "p": 0.1951,
+    "ci": [
+     0.102,
+     0.34
+    ]
+   },
+   "DURATION": {
+    "k": 21,
+    "n": 41,
+    "p": 0.5122,
+    "ci": [
+     0.365,
+     0.657
+    ]
+   },
+   "DESIGN": {
+    "k": 17,
+    "n": 41,
+    "p": 0.4146,
+    "ci": [
+     0.278,
+     0.566
+    ]
+   },
+   "SAMPLE": {
+    "k": 34,
+    "n": 41,
+    "p": 0.8293,
+    "ci": [
+     0.687,
+     0.915
+    ]
+   },
+   "LIMITATION": {
+    "k": 28,
+    "n": 41,
+    "p": 0.6829,
+    "ci": [
+     0.53,
+     0.804
+    ]
+   }
+  },
+  "title": {
+   "documents": 41,
+   "POPULATION": {
+    "k": 0,
+    "n": 41,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.086
+    ]
+   },
+   "DOSE": {
+    "k": 0,
+    "n": 41,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.086
+    ]
+   },
+   "DURATION": {
+    "k": 0,
+    "n": 41,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.086
+    ]
+   },
+   "DESIGN": {
+    "k": 0,
+    "n": 41,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.086
+    ]
+   },
+   "SAMPLE": {
+    "k": 0,
+    "n": 41,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.086
+    ]
+   },
+   "LIMITATION": {
+    "k": 0,
+    "n": 41,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.086
+    ]
+   }
+  }
+ },
+ "GASTROPARESIS": {
+  "abstract_en": {
+   "documents": 9,
+   "POPULATION": {
+    "k": 5,
+    "n": 9,
+    "p": 0.5556,
+    "ci": [
+     0.267,
+     0.811
+    ]
+   },
+   "DOSE": {
+    "k": 2,
+    "n": 9,
+    "p": 0.2222,
+    "ci": [
+     0.063,
+     0.547
+    ]
+   },
+   "DURATION": {
+    "k": 1,
+    "n": 9,
+    "p": 0.1111,
+    "ci": [
+     0.02,
+     0.435
+    ]
+   },
+   "DESIGN": {
+    "k": 5,
+    "n": 9,
+    "p": 0.5556,
+    "ci": [
+     0.267,
+     0.811
+    ]
+   },
+   "SAMPLE": {
+    "k": 2,
+    "n": 9,
+    "p": 0.2222,
+    "ci": [
+     0.063,
+     0.547
+    ]
+   },
+   "LIMITATION": {
+    "k": 2,
+    "n": 9,
+    "p": 0.2222,
+    "ci": [
+     0.063,
+     0.547
+    ]
+   }
+  },
+  "body": {
+   "documents": 22,
+   "POPULATION": {
+    "k": 8,
+    "n": 22,
+    "p": 0.3636,
+    "ci": [
+     0.197,
+     0.57
+    ]
+   },
+   "DOSE": {
+    "k": 1,
+    "n": 22,
+    "p": 0.0455,
+    "ci": [
+     0.008,
+     0.218
+    ]
+   },
+   "DURATION": {
+    "k": 17,
+    "n": 22,
+    "p": 0.7727,
+    "ci": [
+     0.566,
+     0.899
+    ]
+   },
+   "DESIGN": {
+    "k": 20,
+    "n": 22,
+    "p": 0.9091,
+    "ci": [
+     0.722,
+     0.975
+    ]
+   },
+   "SAMPLE": {
+    "k": 20,
+    "n": 22,
+    "p": 0.9091,
+    "ci": [
+     0.722,
+     0.975
+    ]
+   },
+   "LIMITATION": {
+    "k": 1,
+    "n": 22,
+    "p": 0.0455,
+    "ci": [
+     0.008,
+     0.218
+    ]
+   }
+  },
+  "title": {
+   "documents": 22,
+   "POPULATION": {
+    "k": 0,
+    "n": 22,
+    "p": 0.0,
+    "ci": [
+     0.0,
+     0.149
+    ]
+   },
+   "DOSE": {
+    "k": 0,
+    "n": 22,
+    "p": 0.0,
+    "ci": [
+     0.0,
+     0.149
+    ]
+   },
+   "DURATION": {
+    "k": 0,
+    "n": 22,
+    "p": 0.0,
+    "ci": [
+     0.0,
+     0.149
+    ]
+   },
+   "DESIGN": {
+    "k": 0,
+    "n": 22,
+    "p": 0.0,
+    "ci": [
+     0.0,
+     0.149
+    ]
+   },
+   "SAMPLE": {
+    "k": 0,
+    "n": 22,
+    "p": 0.0,
+    "ci": [
+     0.0,
+     0.149
+    ]
+   },
+   "LIMITATION": {
+    "k": 0,
+    "n": 22,
+    "p": 0.0,
+    "ci": [
+     0.0,
+     0.149
+    ]
+   }
+  }
+ },
+ "PANCREATITIS": {
+  "abstract_en": {
+   "documents": 43,
+   "POPULATION": {
+    "k": 23,
+    "n": 43,
+    "p": 0.5349,
+    "ci": [
+     0.389,
+     0.675
+    ]
+   },
+   "DOSE": {
+    "k": 8,
+    "n": 43,
+    "p": 0.186,
+    "ci": [
+     0.097,
+     0.326
+    ]
+   },
+   "DURATION": {
+    "k": 18,
+    "n": 43,
+    "p": 0.4186,
+    "ci": [
+     0.284,
+     0.567
+    ]
+   },
+   "DESIGN": {
+    "k": 28,
+    "n": 43,
+    "p": 0.6512,
+    "ci": [
+     0.502,
+     0.776
+    ]
+   },
+   "SAMPLE": {
+    "k": 14,
+    "n": 43,
+    "p": 0.3256,
+    "ci": [
+     0.205,
+     0.475
+    ]
+   },
+   "LIMITATION": {
+    "k": 6,
+    "n": 43,
+    "p": 0.1395,
+    "ci": [
+     0.066,
+     0.273
+    ]
+   }
+  },
+  "body": {
+   "documents": 40,
+   "POPULATION": {
+    "k": 21,
+    "n": 40,
+    "p": 0.525,
+    "ci": [
+     0.375,
+     0.671
+    ]
+   },
+   "DOSE": {
+    "k": 12,
+    "n": 40,
+    "p": 0.3,
+    "ci": [
+     0.181,
+     0.454
+    ]
+   },
+   "DURATION": {
+    "k": 29,
+    "n": 40,
+    "p": 0.725,
+    "ci": [
+     0.572,
+     0.839
+    ]
+   },
+   "DESIGN": {
+    "k": 29,
+    "n": 40,
+    "p": 0.725,
+    "ci": [
+     0.572,
+     0.839
+    ]
+   },
+   "SAMPLE": {
+    "k": 27,
+    "n": 40,
+    "p": 0.675,
+    "ci": [
+     0.52,
+     0.799
+    ]
+   },
+   "LIMITATION": {
+    "k": 3,
+    "n": 40,
+    "p": 0.075,
+    "ci": [
+     0.026,
+     0.199
+    ]
+   }
+  },
+  "title": {
+   "documents": 40,
+   "POPULATION": {
+    "k": 0,
+    "n": 40,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.088
+    ]
+   },
+   "DOSE": {
+    "k": 0,
+    "n": 40,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.088
+    ]
+   },
+   "DURATION": {
+    "k": 0,
+    "n": 40,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.088
+    ]
+   },
+   "DESIGN": {
+    "k": 0,
+    "n": 40,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.088
+    ]
+   },
+   "SAMPLE": {
+    "k": 0,
+    "n": 40,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.088
+    ]
+   },
+   "LIMITATION": {
+    "k": 0,
+    "n": 40,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.088
+    ]
+   }
+  }
+ },
+ "SUICIDALITY": {
+  "abstract_en": {
+   "documents": 41,
+   "POPULATION": {
+    "k": 16,
+    "n": 41,
+    "p": 0.3902,
+    "ci": [
+     0.257,
+     0.543
+    ]
+   },
+   "DOSE": {
+    "k": 6,
+    "n": 41,
+    "p": 0.1463,
+    "ci": [
+     0.069,
+     0.284
+    ]
+   },
+   "DURATION": {
+    "k": 13,
+    "n": 41,
+    "p": 0.3171,
+    "ci": [
+     0.196,
+     0.47
+    ]
+   },
+   "DESIGN": {
+    "k": 38,
+    "n": 41,
+    "p": 0.9268,
+    "ci": [
+     0.806,
+     0.975
+    ]
+   },
+   "SAMPLE": {
+    "k": 12,
+    "n": 41,
+    "p": 0.2927,
+    "ci": [
+     0.176,
+     0.445
+    ]
+   },
+   "LIMITATION": {
+    "k": 14,
+    "n": 41,
+    "p": 0.3415,
+    "ci": [
+     0.216,
+     0.495
+    ]
+   }
+  },
+  "body": {
+   "documents": 40,
+   "POPULATION": {
+    "k": 22,
+    "n": 40,
+    "p": 0.55,
+    "ci": [
+     0.398,
+     0.693
+    ]
+   },
+   "DOSE": {
+    "k": 3,
+    "n": 40,
+    "p": 0.075,
+    "ci": [
+     0.026,
+     0.199
+    ]
+   },
+   "DURATION": {
+    "k": 24,
+    "n": 40,
+    "p": 0.6,
+    "ci": [
+     0.446,
+     0.737
+    ]
+   },
+   "DESIGN": {
+    "k": 31,
+    "n": 40,
+    "p": 0.775,
+    "ci": [
+     0.625,
+     0.877
+    ]
+   },
+   "SAMPLE": {
+    "k": 32,
+    "n": 40,
+    "p": 0.8,
+    "ci": [
+     0.652,
+     0.895
+    ]
+   },
+   "LIMITATION": {
+    "k": 12,
+    "n": 40,
+    "p": 0.3,
+    "ci": [
+     0.181,
+     0.454
+    ]
+   }
+  },
+  "title": {
+   "documents": 40,
+   "POPULATION": {
+    "k": 3,
+    "n": 40,
+    "p": 0.075,
+    "ci": [
+     0.026,
+     0.199
+    ]
+   },
+   "DOSE": {
+    "k": 0,
+    "n": 40,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.088
+    ]
+   },
+   "DURATION": {
+    "k": 0,
+    "n": 40,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.088
+    ]
+   },
+   "DESIGN": {
+    "k": 0,
+    "n": 40,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.088
+    ]
+   },
+   "SAMPLE": {
+    "k": 0,
+    "n": 40,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.088
+    ]
+   },
+   "LIMITATION": {
+    "k": 0,
+    "n": 40,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.088
+    ]
+   }
+  }
+ },
+ "ALL": {
+  "abstract_en": {
+   "documents": 138,
+   "POPULATION": {
+    "k": 73,
+    "n": 138,
+    "p": 0.529,
+    "ci": [
+     0.446,
+     0.61
+    ]
+   },
+   "DOSE": {
+    "k": 21,
+    "n": 138,
+    "p": 0.1522,
+    "ci": [
+     0.102,
+     0.221
+    ]
+   },
+   "DURATION": {
+    "k": 55,
+    "n": 138,
+    "p": 0.3986,
+    "ci": [
+     0.321,
+     0.482
+    ]
+   },
+   "DESIGN": {
+    "k": 106,
+    "n": 138,
+    "p": 0.7681,
+    "ci": [
+     0.691,
+     0.831
+    ]
+   },
+   "SAMPLE": {
+    "k": 45,
+    "n": 138,
+    "p": 0.3261,
+    "ci": [
+     0.254,
+     0.408
+    ]
+   },
+   "LIMITATION": {
+    "k": 38,
+    "n": 138,
+    "p": 0.2754,
+    "ci": [
+     0.208,
+     0.355
+    ]
+   }
+  },
+  "body": {
+   "documents": 120,
+   "POPULATION": {
+    "k": 67,
+    "n": 120,
+    "p": 0.5583,
+    "ci": [
+     0.469,
+     0.644
+    ]
+   },
+   "DOSE": {
+    "k": 23,
+    "n": 120,
+    "p": 0.1917,
+    "ci": [
+     0.131,
+     0.271
+    ]
+   },
+   "DURATION": {
+    "k": 74,
+    "n": 120,
+    "p": 0.6167,
+    "ci": [
+     0.527,
+     0.699
+    ]
+   },
+   "DESIGN": {
+    "k": 76,
+    "n": 120,
+    "p": 0.6333,
+    "ci": [
+     0.544,
+     0.714
+    ]
+   },
+   "SAMPLE": {
+    "k": 92,
+    "n": 120,
+    "p": 0.7667,
+    "ci": [
+     0.683,
+     0.833
+    ]
+   },
+   "LIMITATION": {
+    "k": 43,
+    "n": 120,
+    "p": 0.3583,
+    "ci": [
+     0.278,
+     0.447
+    ]
+   }
+  },
+  "title": {
+   "documents": 120,
+   "POPULATION": {
+    "k": 3,
+    "n": 120,
+    "p": 0.025,
+    "ci": [
+     0.009,
+     0.071
+    ]
+   },
+   "DOSE": {
+    "k": 0,
+    "n": 120,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.031
+    ]
+   },
+   "DURATION": {
+    "k": 0,
+    "n": 120,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.031
+    ]
+   },
+   "DESIGN": {
+    "k": 0,
+    "n": 120,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.031
+    ]
+   },
+   "SAMPLE": {
+    "k": 0,
+    "n": 120,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.031
+    ]
+   },
+   "LIMITATION": {
+    "k": 0,
+    "n": 120,
+    "p": 0.0,
+    "ci": [
+     0,
+     0.031
+    ]
+   }
+  }
+ },
+ "paired_body_vs_title": {
+  "POPULATION": {
+   "body_only": 64,
+   "title_only": 0,
+   "both": 3,
+   "p_exact": 1.0842021724855044e-19
+  },
+  "DOSE": {
+   "body_only": 23,
+   "title_only": 0,
+   "both": 0,
+   "p_exact": 2.384185791015625e-07
+  },
+  "DURATION": {
+   "body_only": 74,
+   "title_only": 0,
+   "both": 0,
+   "p_exact": 1.0587911840678754e-22
+  },
+  "DESIGN": {
+   "body_only": 76,
+   "title_only": 0,
+   "both": 0,
+   "p_exact": 2.6469779601696886e-23
+  },
+  "SAMPLE": {
+   "body_only": 92,
+   "title_only": 0,
+   "both": 0,
+   "p_exact": 4.0389678347315804e-28
+  },
+  "LIMITATION": {
+   "body_only": 43,
+   "title_only": 0,
+   "both": 0,
+   "p_exact": 2.2737367544323206e-13
+  }
+ },
+ "pmi_network": {
+  "sentences_with_condition": 593,
+  "top_terms": [
+   {
+    "term": "#명(표본 수)",
+    "category": "SAMPLE",
+    "sentences": 189
+   },
+   {
+    "term": "임상시험",
+    "category": "DESIGN",
+    "sentences": 60
+   },
+   {
+    "term": "용량",
+    "category": "DOSE",
+    "sentences": 47
+   },
+   {
+    "term": "#년간",
+    "category": "DURATION",
+    "sentences": 30
+   },
+   {
+    "term": "제#형당뇨병",
+    "category": "POPULATION",
+    "sentences": 29
+   },
+   {
+    "term": "무작위",
+    "category": "DESIGN",
+    "sentences": 28
+   },
+   {
+    "term": "여성",
+    "category": "POPULATION",
+    "sentences": 27
+   },
+   {
+    "term": "청소년",
+    "category": "POPULATION",
+    "sentences": 27
+   },
+   {
+    "term": "남성",
+    "category": "POPULATION",
+    "sentences": 26
+   },
+   {
+    "term": "데이터베이스",
+    "category": "DESIGN",
+    "sentences": 24
+   },
+   {
+    "term": "위약",
+    "category": "DESIGN",
+    "sentences": 23
+   },
+   {
+    "term": "#개월",
+    "category": "DURATION",
+    "sentences": 23
+   },
+   {
+    "term": "건강보험",
+    "category": "DESIGN",
+    "sentences": 22
+   },
+   {
+    "term": "#세",
+    "category": "POPULATION",
+    "sentences": 19
+   },
+   {
+    "term": "#형당뇨병",
+    "category": "POPULATION",
+    "sentences": 19
+   },
+   {
+    "term": "추적기간",
+    "category": "DURATION",
+    "sentences": 17
+   },
+   {
+    "term": "#mg",
+    "category": "DOSE",
+    "sentences": 17
+   },
+   {
+    "term": "추가연구",
+    "category": "LIMITATION",
+    "sentences": 15
+   },
+   {
+    "term": "병력",
+    "category": "POPULATION",
+    "sentences": 13
+   },
+   {
+    "term": "관찰연구",
+    "category": "DESIGN",
+    "sentences": 12
+   },
+   {
+    "term": "FAERS",
+    "category": "DESIGN",
+    "sentences": 9
+   },
+   {
+    "term": "한계",
+    "category": "LIMITATION",
+    "sentences": 8
+   },
+   {
+    "term": "#년동안",
+    "category": "DURATION",
+    "sentences": 7
+   },
+   {
+    "term": "#주이상",
+    "category": "DURATION",
+    "sentences": 7
+   },
+   {
+    "term": "#주간",
+    "category": "DURATION",
+    "sentences": 7
+   }
+  ],
+  "edges": [
+   {
+    "a": "FAERS",
+    "b": "이상사례보고시스템",
+    "count": 3,
+    "pmi": 5.627,
+    "cat_a": "DESIGN",
+    "cat_b": "DESIGN"
+   },
+   {
+    "a": "FAERS",
+    "b": "부작용보고시스템",
+    "count": 3,
+    "pmi": 5.305,
+    "cat_a": "DESIGN",
+    "cat_b": "DESIGN"
+   },
+   {
+    "a": "무작위",
+    "b": "추적기간",
+    "count": 16,
+    "pmi": 4.317,
+    "cat_a": "DESIGN",
+    "cat_b": "DURATION"
+   },
+   {
+    "a": "데이터베이스",
+    "b": "이상사례보고시스템",
+    "count": 3,
+    "pmi": 4.212,
+    "cat_a": "DESIGN",
+    "cat_b": "DESIGN"
+   },
+   {
+    "a": "#주간",
+    "b": "위약",
+    "count": 5,
+    "pmi": 4.203,
+    "cat_a": "DURATION",
+    "cat_b": "DESIGN"
+   },
+   {
+    "a": "FAERS",
+    "b": "데이터베이스",
+    "count": 6,
+    "pmi": 4.042,
+    "cat_a": "DESIGN",
+    "cat_b": "DESIGN"
+   },
+   {
+    "a": "어린이",
+    "b": "청소년",
+    "count": 3,
+    "pmi": 3.72,
+    "cat_a": "POPULATION",
+    "cat_b": "POPULATION"
+   },
+   {
+    "a": "임상시험",
+    "b": "추적기간",
+    "count": 16,
+    "pmi": 3.218,
+    "cat_a": "DESIGN",
+    "cat_b": "DURATION"
+   },
+   {
+    "a": "남성",
+    "b": "여성",
+    "count": 11,
+    "pmi": 3.216,
+    "cat_a": "POPULATION",
+    "cat_b": "POPULATION"
+   },
+   {
+    "a": "#mg",
+    "b": "용량",
+    "count": 11,
+    "pmi": 3.029,
+    "cat_a": "DOSE",
+    "cat_b": "DOSE"
+   },
+   {
+    "a": "무작위",
+    "b": "임상시험",
+    "count": 21,
+    "pmi": 2.89,
+    "cat_a": "DESIGN",
+    "cat_b": "DESIGN"
+   },
+   {
+    "a": "관찰연구",
+    "b": "무작위",
+    "count": 4,
+    "pmi": 2.82,
+    "cat_a": "DESIGN",
+    "cat_b": "DESIGN"
+   },
+   {
+    "a": "#세",
+    "b": "남성",
+    "count": 5,
+    "pmi": 2.585,
+    "cat_a": "POPULATION",
+    "cat_b": "POPULATION"
+   },
+   {
+    "a": "#세",
+    "b": "#형당뇨병",
+    "count": 3,
+    "pmi": 2.301,
+    "cat_a": "POPULATION",
+    "cat_b": "POPULATION"
+   },
+   {
+    "a": "남성",
+    "b": "용량",
+    "count": 10,
+    "pmi": 2.279,
+    "cat_a": "POPULATION",
+    "cat_b": "DOSE"
+   },
+   {
+    "a": "#형당뇨병",
+    "b": "남성",
+    "count": 3,
+    "pmi": 1.848,
+    "cat_a": "POPULATION",
+    "cat_b": "POPULATION"
+   },
+   {
+    "a": "#mg",
+    "b": "#년간",
+    "count": 3,
+    "pmi": 1.802,
+    "cat_a": "DOSE",
+    "cat_b": "DURATION"
+   },
+   {
+    "a": "#세",
+    "b": "여성",
+    "count": 3,
+    "pmi": 1.794,
+    "cat_a": "POPULATION",
+    "cat_b": "POPULATION"
+   },
+   {
+    "a": "관찰연구",
+    "b": "임상시험",
+    "count": 4,
+    "pmi": 1.72,
+    "cat_a": "DESIGN",
+    "cat_b": "DESIGN"
+   },
+   {
+    "a": "#명(표본 수)",
+    "b": "건강보험",
+    "count": 19,
+    "pmi": 1.438,
+    "cat_a": "SAMPLE",
+    "cat_b": "DESIGN"
+   },
+   {
+    "a": "용량",
+    "b": "추가연구",
+    "count": 3,
+    "pmi": 1.335,
+    "cat_a": "DOSE",
+    "cat_b": "LIMITATION"
+   },
+   {
+    "a": "#명(표본 수)",
+    "b": "#세이상",
+    "count": 3,
+    "pmi": 1.235,
+    "cat_a": "SAMPLE",
+    "cat_b": "POPULATION"
+   },
+   {
+    "a": "#~#세",
+    "b": "#명(표본 수)",
+    "count": 3,
+    "pmi": 0.913,
+    "cat_a": "POPULATION",
+    "cat_b": "SAMPLE"
+   },
+   {
+    "a": "#명(표본 수)",
+    "b": "어린이",
+    "count": 3,
+    "pmi": 0.913,
+    "cat_a": "SAMPLE",
+    "cat_b": "POPULATION"
+   },
+   {
+    "a": "위약",
+    "b": "임상시험",
+    "count": 4,
+    "pmi": 0.781,
+    "cat_a": "DESIGN",
+    "cat_b": "DESIGN"
+   },
+   {
+    "a": "#년동안",
+    "b": "#명(표본 수)",
+    "count": 3,
+    "pmi": 0.427,
+    "cat_a": "DURATION",
+    "cat_b": "SAMPLE"
+   },
+   {
+    "a": "#년간",
+    "b": "용량",
+    "count": 3,
+    "pmi": 0.335,
+    "cat_a": "DURATION",
+    "cat_b": "DOSE"
+   },
+   {
+    "a": "#년간",
+    "b": "#명(표본 수)",
+    "count": 11,
+    "pmi": 0.202,
+    "cat_a": "DURATION",
+    "cat_b": "SAMPLE"
+   }
+  ]
+ }
+}

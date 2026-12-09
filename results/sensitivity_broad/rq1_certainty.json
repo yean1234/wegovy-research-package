@@ -1,0 +1,424 @@
+{
+ "run_at": "2026-12-02T21:37:24.056418+00:00",
+ "lexicon_sha256": "49acfd92b139b714c5a1a6d7f999032954c7c7913288c88a5bb2a7dea13a0ce4",
+ "lexicon": "ko v3 (config/lexicon_ko.yaml) + en lexicon.py 1.1",
+ "claim_filter": "broad",
+ "provisional": true,
+ "main_abstract_group": "abstract_en (translation pending; English dictionary)",
+ "abstract_en": {
+  "documents": 138,
+  "sentences": 1388,
+  "claim_sentences": 325,
+  "documents_with_claim": 123,
+  "level": {
+   "DIRECT_CAUSAL": {
+    "k": 22,
+    "n": 325,
+    "p": 0.0677,
+    "ci": [
+     0.045,
+     0.1
+    ]
+   },
+   "CAN_CAUSAL": {
+    "k": 23,
+    "n": 325,
+    "p": 0.0708,
+    "ci": [
+     0.048,
+     0.104
+    ]
+   },
+   "ASSOCIATION": {
+    "k": 98,
+    "n": 325,
+    "p": 0.3015,
+    "ci": [
+     0.254,
+     0.354
+    ]
+   },
+   "NO_ASSOCIATION": {
+    "k": 19,
+    "n": 325,
+    "p": 0.0585,
+    "ci": [
+     0.038,
+     0.089
+    ]
+   },
+   "NONE": {
+    "k": 163,
+    "n": 325,
+    "p": 0.5015,
+    "ci": [
+     0.447,
+     0.556
+    ]
+   }
+  },
+  "hedge": {
+   "k": 45,
+   "n": 325,
+   "p": 0.1385,
+   "ci": [
+    0.105,
+    0.18
+   ]
+  },
+  "documents_with_direct_causal": {
+   "k": 18,
+   "n": 123,
+   "p": 0.1463,
+   "ci": [
+    0.095,
+    0.219
+   ]
+  }
+ },
+ "body": {
+  "documents": 120,
+  "sentences": 2597,
+  "claim_sentences": 606,
+  "documents_with_claim": 108,
+  "level": {
+   "DIRECT_CAUSAL": {
+    "k": 68,
+    "n": 606,
+    "p": 0.1122,
+    "ci": [
+     0.089,
+     0.14
+    ]
+   },
+   "CAN_CAUSAL": {
+    "k": 121,
+    "n": 606,
+    "p": 0.1997,
+    "ci": [
+     0.17,
+     0.233
+    ]
+   },
+   "ASSOCIATION": {
+    "k": 136,
+    "n": 606,
+    "p": 0.2244,
+    "ci": [
+     0.193,
+     0.259
+    ]
+   },
+   "NO_ASSOCIATION": {
+    "k": 43,
+    "n": 606,
+    "p": 0.071,
+    "ci": [
+     0.053,
+     0.094
+    ]
+   },
+   "NONE": {
+    "k": 238,
+    "n": 606,
+    "p": 0.3927,
+    "ci": [
+     0.355,
+     0.432
+    ]
+   }
+  },
+  "hedge": {
+   "k": 147,
+   "n": 606,
+   "p": 0.2426,
+   "ci": [
+    0.21,
+    0.278
+   ]
+  },
+  "documents_with_direct_causal": {
+   "k": 44,
+   "n": 108,
+   "p": 0.4074,
+   "ci": [
+    0.319,
+    0.502
+   ]
+  }
+ },
+ "title": {
+  "documents": 120,
+  "sentences": 120,
+  "claim_sentences": 54,
+  "documents_with_claim": 54,
+  "level": {
+   "DIRECT_CAUSAL": {
+    "k": 15,
+    "n": 54,
+    "p": 0.2778,
+    "ci": [
+     0.176,
+     0.409
+    ]
+   },
+   "CAN_CAUSAL": {
+    "k": 8,
+    "n": 54,
+    "p": 0.1481,
+    "ci": [
+     0.077,
+     0.266
+    ]
+   },
+   "ASSOCIATION": {
+    "k": 6,
+    "n": 54,
+    "p": 0.1111,
+    "ci": [
+     0.052,
+     0.222
+    ]
+   },
+   "NO_ASSOCIATION": {
+    "k": 4,
+    "n": 54,
+    "p": 0.0741,
+    "ci": [
+     0.029,
+     0.176
+    ]
+   },
+   "NONE": {
+    "k": 21,
+    "n": 54,
+    "p": 0.3889,
+    "ci": [
+     0.27,
+     0.522
+    ]
+   }
+  },
+  "hedge": {
+   "k": 10,
+   "n": 54,
+   "p": 0.1852,
+   "ci": [
+    0.104,
+    0.308
+   ]
+  },
+  "documents_with_direct_causal": {
+   "k": 15,
+   "n": 54,
+   "p": 0.2778,
+   "ci": [
+    0.176,
+    0.409
+   ]
+  }
+ },
+ "test_body_vs_title": {
+  "chi2": 14.449,
+  "dof": 4,
+  "p": 0.005992780456695508
+ },
+ "paired_title_vs_body": {
+  "title_no_claim": 66,
+  "title_weaker": 30,
+  "same": 12,
+  "title_stronger": 12
+ },
+ "logodds_title_vs_body": {
+  "title_side": [
+   {
+    "token": "빼다",
+    "z": 7.52,
+    "title": 23,
+    "body": 5
+   },
+   {
+    "token": "비만",
+    "z": 6.4,
+    "title": 46,
+    "body": 158
+   },
+   {
+    "token": "시력",
+    "z": 6.1,
+    "title": 18,
+    "body": 25
+   },
+   {
+    "token": "실명",
+    "z": 5.34,
+    "title": 14,
+    "body": 18
+   },
+   {
+    "token": "맞다",
+    "z": 4.9,
+    "title": 9,
+    "body": 4
+   },
+   {
+    "token": "질환",
+    "z": 4.59,
+    "title": 21,
+    "body": 68
+   },
+   {
+    "token": "위고",
+    "z": 4.26,
+    "title": 7,
+    "body": 5
+   },
+   {
+    "token": "먹다",
+    "z": 4.2,
+    "title": 7,
+    "body": 1
+   },
+   {
+    "token": "위장",
+    "z": 4.18,
+    "title": 11,
+    "body": 22
+   },
+   {
+    "token": "다이어트",
+    "z": 4.14,
+    "title": 7,
+    "body": 1
+   },
+   {
+    "token": "삭센다",
+    "z": 4.1,
+    "title": 10,
+    "body": 18
+   },
+   {
+    "token": "오젬픽",
+    "z": 4.04,
+    "title": 27,
+    "body": 105
+   },
+   {
+    "token": "우려",
+    "z": 3.96,
+    "title": 10,
+    "body": 19
+   },
+   {
+    "token": "주사",
+    "z": 3.81,
+    "title": 6,
+    "body": 6
+   },
+   {
+    "token": "상실",
+    "z": 3.7,
+    "title": 10,
+    "body": 21
+   }
+  ],
+  "body_side": [
+   {
+    "token": "naion",
+    "z": -3.47,
+    "title": 0,
+    "body": 178
+   },
+   {
+    "token": "세마글루타이드",
+    "z": -3.36,
+    "title": 7,
+    "body": 262
+   },
+   {
+    "token": "결과",
+    "z": -3.19,
+    "title": 0,
+    "body": 171
+   },
+   {
+    "token": "연구",
+    "z": -2.88,
+    "title": 5,
+    "body": 250
+   },
+   {
+    "token": "미국",
+    "z": -2.4,
+    "title": 1,
+    "body": 111
+   },
+   {
+    "token": "세마글루티드",
+    "z": -2.05,
+    "title": 0,
+    "body": 64
+   },
+   {
+    "token": "보고",
+    "z": -2.05,
+    "title": 0,
+    "body": 68
+   },
+   {
+    "token": "발생",
+    "z": -2.04,
+    "title": 2,
+    "body": 98
+   },
+   {
+    "token": "사용자",
+    "z": -1.98,
+    "title": 0,
+    "body": 62
+   },
+   {
+    "token": "계열",
+    "z": -1.92,
+    "title": 0,
+    "body": 65
+   },
+   {
+    "token": "약물",
+    "z": -1.91,
+    "title": 2,
+    "body": 139
+   },
+   {
+    "token": "사이",
+    "z": -1.84,
+    "title": 0,
+    "body": 51
+   },
+   {
+    "token": "리라글루티드",
+    "z": -1.78,
+    "title": 0,
+    "body": 49
+   },
+   {
+    "token": "높다",
+    "z": -1.77,
+    "title": 1,
+    "body": 74
+   },
+   {
+    "token": "나타나다",
+    "z": -1.74,
+    "title": 0,
+    "body": 57
+   }
+  ]
+ },
+ "naive_bayes_title_vs_body": {
+  "pairs": 53,
+  "accuracy_mean": 0.775,
+  "accuracy_sd": 0.106,
+  "chance": 0.5
+ }
+}

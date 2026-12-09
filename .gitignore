@@ -10,8 +10,15 @@ scripts/*.out
 validation/sample.json
 validation/index.html
 scripts/window_candidates*.json
-# analyze_rq.py output: commit only runs on the human-confirmed article list, not dry runs
-results/
+# 2026-11 post-crawl pipeline: text-bearing / coder files stay local
+paper_candidates_full.json
+scripts/fullperiod_candidates.json
+corpus/
+validation/round3_codes.json
+validation/dictionary_check_queue.json
+results/*.log
+# analyze_rq.py output (round-3 RQ script) stays local; post-crawl results/ are committed
+results/rq_results.json
 # round 3 (2026-11-24): abstracts, article bodies and raw pages are not redistributed
 scripts/papers_v2_internal.json
 scripts/raw_html/

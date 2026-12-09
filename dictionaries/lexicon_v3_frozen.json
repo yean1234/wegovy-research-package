@@ -1,0 +1,20 @@
+{
+ "sha256": "49acfd92b139b714c5a1a6d7f999032954c7c7913288c88a5bb2a7dea13a0ce4",
+ "ko": "config/lexicon_ko.yaml version 3",
+ "en": "dictionaries/lexicon_frozen.json (lexicon.py 1.1 (2026-11-29))",
+ "mapping": {
+  "direct": "DIRECT_CAUSAL",
+  "possible": "CAN_CAUSAL",
+  "association": "ASSOCIATION",
+  "none": "NO_ASSOCIATION"
+ },
+ "conditions": {
+  "POPULATION": "population",
+  "DOSE": "dose",
+  "DURATION": "duration",
+  "DESIGN": "design",
+  "SAMPLE": "sample_size",
+  "LIMITATION": "limitation"
+ },
+ "note": "frozen before the 2026-12-03 rerun; analysis.py refuses to run if this hash differs"
+}

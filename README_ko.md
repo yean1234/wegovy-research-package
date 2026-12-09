@@ -246,3 +246,30 @@ main은 성분·주제상 주 분석 후보, conditional은 추가 확인 필요
 | `scripts/plot_rq_en.py` | 그림 3장 (`results/en_*.png`) |
 
 2026-12-05 실행은 **시험 실행**이다. 컴퓨터 판정을 통과한 연구 보도 98건 중 본문을 받을 수 있었던 58건(AI 수집 규칙 `RESPECT_AI_RULES=1`로 40건 제외)과 컴퓨터 선별 논문 153편을 썼다. 사람이 확정한 목록으로 다시 돌려야 한다.
+
+## 14. 크롤링 이후 단계: 전체 기간 수집과 팀 규칙 (2026-11-29·12-03, `post-crawl-v2`에서 합침)
+
+노션 '디벨롭 방향'(2026-11-24)의 파이프라인을 따른다. 결과와 해석은 `results/REPORT_ko.md`에 있다. 모든 수치는 사람 검증·번역 전 잠정값이다.
+
+| 단계 | 스크립트 | 산출물 |
+|---|---|---|
+| 1 수집 | `collect_fullperiod.py` → `scrape_fullperiod.py` → `merge_candidates.py` → `analyze_pilot.py` | 기사 후보 3,032건, 본문 2,693건 |
+| 1 논문 | `collect_papers_full.py` | `paper_candidates_full_meta.json` (초록 포함본은 배포하지 않음) |
+| 2 선별 | `screen_articles.py` | `results/screening_metrics.json`, `scripts/screened_internal.json`, `validation/round4_queue.json` |
+| 4 사전 | `lexicon.py` | `dictionaries/lexicon_frozen.json` (해시가 다르면 분석이 멈춘다) |
+| 3·5 코퍼스 | `build_corpus.py [상한]`, `translate.py` | `results/corpus_manifest.json` (본문은 `corpus/`, 배포하지 않음) |
+| 6 분석 | `analysis.py` | `results/rq1_certainty.json`, `rq2_conditions.json`, `rq3_types.json`, 그림 3장 |
+| 7 지표 | `report.py`, `report.py queue` | `results/metrics_summary.json`, `validation/dictionary_check_queue.json` |
+
+- 사람 판정 반영: 논문은 `validation/round3_codes.json`(3차 사이트 판정), 기사는 `validation/round4_codes.json`. 둘 다 있으면 컴퓨터 판정 대신 쓴다.
+- 1차 판정 파일(`validation_codes.csv`)은 레포 바깥 상위 폴더에 둔다(코더 ID 포함).
+- 번역 키는 `.env`의 `DEEPL_API_KEY` 또는 `NCP_PAPAGO_KEY_ID`/`NCP_PAPAGO_KEY`에서 읽는다. 번역기는 하나만 쓴다.
+- Windows에서는 `PYTHONUTF8=1`을 설정한다. 형태소 분석에는 `kiwipiepy`가 필요하다.
+
+### 2026-12-03 재실행 (팀 규칙 T1–T3, 3차 판정 CSV, 사전 v3)
+
+- 팀 규칙 T1(위장 운동은 위마비가 아님)·T2(규제기관 기사는 연구 보도가 아님)·T3(수치가 있으면 특정 연구): `docs/team_rules_20261203.md`, 테스트 `scripts/tests/test_team_rules.py`.
+- 3차 판정은 상위 폴더의 `validation_codes_round3.csv`(코더 ID 포함, 레포 밖)를 `build_corpus.py`가 직접 읽는다. 일치도: `round3_agreement.py` → `results/round3_agreement.json`.
+- 분석 사전: `analysis.py`는 `lexicon_v3.py`를 쓴다. 한국어는 `config/lexicon_ko.yaml` v3(`claims.py`), 영어 초록은 `lexicon.py`. `python scripts/lexicon_v3.py`로 해시를 고정한다(`dictionaries/lexicon_v3_frozen.json`).
+- 주장 문장 필터는 좁은 목록이 주 분석이고, `LEXICON_BROAD=1 python analysis.py`가 넓은 목록 민감도 분석을 `results/sensitivity_broad/`에 쓴다.
+- 실행 순서: `label_articles.py` → `screen_articles.py` → `build_corpus.py` → `round3_agreement.py` → `analysis.py` (두 번) → `report.py`, `report.py queue` → `report_figs.py`.
