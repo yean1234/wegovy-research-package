@@ -93,6 +93,8 @@ def _device(device):
 
 
 def _ct2(path, device, threads):
+    if device == 'cuda':
+        import torch  # noqa: F401  (loads the CUDA runtime DLLs, e.g. cublas64_12.dll, that the ctranslate2 wheel uses on Windows)
     import ctranslate2
     return ctranslate2.Translator(str(path), device=device, compute_type='int8_float16' if device == 'cuda' else 'int8', intra_threads=threads)
 

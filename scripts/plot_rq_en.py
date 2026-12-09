@@ -153,7 +153,7 @@ def sensitivity(res):
         ax.axvline(0, color=MUTED, lw=0.8)
         ax.set_yticks(range(len(runs)), [lab for _, lab, _ in runs])
         ax.set_ylim(len(runs) - 0.5, -0.6)
-        ax.set_xlabel('Article body minus abstract (% points, 95% bootstrap CI)')
+        ax.set_xlabel('Body minus abstract (%p, 95% bootstrap CI)')
         ax.xaxis.grid(True, color=GRID, lw=0.8)
         ax.tick_params(length=0)
         ax.set_title(title, loc='left', fontsize=10.5)

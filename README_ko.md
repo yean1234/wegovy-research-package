@@ -273,3 +273,24 @@ main은 성분·주제상 주 분석 후보, conditional은 추가 확인 필요
 - 분석 사전: `analysis.py`는 `lexicon_v3.py`를 쓴다. 한국어는 `config/lexicon_ko.yaml` v3(`claims.py`), 영어 초록은 `lexicon.py`. `python scripts/lexicon_v3.py`로 해시를 고정한다(`dictionaries/lexicon_v3_frozen.json`).
 - 주장 문장 필터는 좁은 목록이 주 분석이고, `LEXICON_BROAD=1 python analysis.py`가 넓은 목록 민감도 분석을 `results/sensitivity_broad/`에 쓴다.
 - 실행 순서: `label_articles.py` → `screen_articles.py` → `build_corpus.py` → `round3_agreement.py` → `analysis.py` (두 번) → `report.py`, `report.py queue` → `report_figs.py`.
+
+## 15. 전체 재분석: 사람 판정 248행 + 합친 묶음 + 세 자 (2026-12-09, 브랜치 `rerun-v3`)
+
+`main` + `post-crawl-v2`(전체 기간 자료, 팀 규칙 T1–T3) + `claude/peaceful-cray-cicvqr`(영어 번역 분석, 강도 검증)를 합친 판이다. 기사는 다시 수집하지 않았다(11/28까지, 후보 3,032 → 본문 2,693).
+
+| 단계 | 명령 | 결과 |
+|---|---|---|
+| 0 외부 정답으로 자 학습 | `benchmark_yu2019.py --corpus <Yu2019 CSV> --bert bert-base-cased --save ../models/yu2019 --no-apply` | 5겹 Macro-F1 사전 .507 · SVM .725 · BERT .862, 모델 저장 |
+| 0 검증 문장 세 자 판정 | `strength_classifiers.py validation` | `validation/strength_classifier_preds.json` |
+| 0 채점(5차 판정 후) | `score_strength_validation.py <5차 CSV>` | `rq1_ruler_choice` (규칙: 노션 12/09) |
+| 1 논문 재수집 | `collect_papers_full.py 2026-11-28` | 987건 |
+| 1 다시 고르기 | `build_corpus.py` (상위 폴더 `validation_codes_round3.csv` 248행) | 논문 136편 · 기사 121건 |
+| 2 번역 | `translate_articles.py --models <dir> --articles ../corpus/corpus_internal.json --device cuda` | 2,845단위 |
+| 2 왕복 확인 | `roundtrip_check.py --models <dir> --device cuda` | `results/roundtrip_results.json` |
+| 2 분석 | `analyze_rq_en.py` → `plot_rq_en.py` | `results/rq_en_results.json`, `results/en_*.png` |
+
+- 사람 판정: 논문·기사 모두 코더 다수결 → 동점이면 컴퓨터 판정 → (논문) 팀 규칙 T1이 마지막에 투표보다 우선.
+- 묶음: 위마비 + 췌장염 = 위장 부작용(GI)이 주 분석. 위마비 제외, 논문 뒤 90일 안의 기사, 원래 4묶음은 민감도 분석.
+- RQ1 강도는 세 자(영어 사전, SVM, BERT)로 모두 계산한다. 주 자는 5차 판정 채점으로 정하고 나머지는 민감도로 보고한다. RQ2(조건·hedge·무관)는 영어 사전으로만 잰다.
+- Windows에서 CTranslate2를 GPU로 쓸 때는 PyTorch를 먼저 불러야 `cublas64_12.dll`을 찾는다(`translate_articles._ct2`가 처리).
+- 결과 요약과 해석은 노션 보고서에 있다.

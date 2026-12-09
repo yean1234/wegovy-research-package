@@ -1,0 +1,198 @@
+{
+ "body": {
+  "n": 633,
+  "claim_filter": {
+   "source_only": 37,
+   "roundtrip_only": 0,
+   "both": 359,
+   "kappa": 0.879
+  },
+  "strength_on_shared_claims": {
+   "n": 359,
+   "agree": 274,
+   "kappa": 0.666,
+   "categories": [
+    "direct",
+    "possible",
+    "association",
+    "none",
+    "uncoded"
+   ],
+   "rows_source_cols_roundtrip": [
+    [
+     24,
+     1,
+     4,
+     0,
+     4
+    ],
+    [
+     2,
+     46,
+     12,
+     0,
+     6
+    ],
+    [
+     1,
+     14,
+     70,
+     1,
+     13
+    ],
+    [
+     0,
+     0,
+     1,
+     9,
+     3
+    ],
+    [
+     7,
+     5,
+     9,
+     2,
+     125
+    ]
+   ],
+   "roundtrip_stronger": 18,
+   "roundtrip_weaker": 18
+  },
+  "strength_all_units": {
+   "n": 633,
+   "agree": 523,
+   "kappa": 0.676
+  }
+ },
+ "title": {
+  "n": 121,
+  "claim_filter": {
+   "source_only": 4,
+   "roundtrip_only": 0,
+   "both": 18,
+   "kappa": 0.88
+  },
+  "strength_on_shared_claims": {
+   "n": 18,
+   "agree": 11,
+   "kappa": 0.425,
+   "categories": [
+    "direct",
+    "possible",
+    "association",
+    "none",
+    "uncoded"
+   ],
+   "rows_source_cols_roundtrip": [
+    [
+     0,
+     1,
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     0,
+     2,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     7
+    ]
+   ],
+   "roundtrip_stronger": 0,
+   "roundtrip_weaker": 1
+  },
+  "strength_all_units": {
+   "n": 121,
+   "agree": 112,
+   "kappa": 0.481
+  }
+ },
+ "all": {
+  "n": 754,
+  "claim_filter": {
+   "source_only": 41,
+   "roundtrip_only": 0,
+   "both": 377,
+   "kappa": 0.891
+  },
+  "strength_on_shared_claims": {
+   "n": 377,
+   "agree": 285,
+   "kappa": 0.656,
+   "categories": [
+    "direct",
+    "possible",
+    "association",
+    "none",
+    "uncoded"
+   ],
+   "rows_source_cols_roundtrip": [
+    [
+     24,
+     2,
+     4,
+     0,
+     6
+    ],
+    [
+     2,
+     46,
+     12,
+     0,
+     8
+    ],
+    [
+     1,
+     14,
+     72,
+     1,
+     14
+    ],
+    [
+     0,
+     0,
+     1,
+     11,
+     4
+    ],
+    [
+     7,
+     5,
+     9,
+     2,
+     132
+    ]
+   ],
+   "roundtrip_stronger": 18,
+   "roundtrip_weaker": 19
+  },
+  "strength_all_units": {
+   "n": 754,
+   "agree": 635,
+   "kappa": 0.676
+  }
+ },
+ "scope": "titles + body sentences passing the broad claim filter in source or translation"
+}

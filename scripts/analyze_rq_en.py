@@ -482,7 +482,7 @@ def main():
     res['sensitivity_effect_measure'] = em
     res['exploratory_sumner_unit'] = sumner_unit(docs)
     res['sensitivity'] = {'no_gastroparesis': summary(with_bundles(drop_gastroparesis(docs0), 'merged'), field, full=False),
-                          'within_90_days': summary(within_days(docs0, 90), field, full=False),
+                          'within_90_days': summary(with_bundles(within_days(docs0, 90), 'merged'), field, full=False),
                           'original_bundles': summary(with_bundles(docs0, 'original'), field, full=False)}
     out = REPO / 'results'
     out.mkdir(exist_ok=True)
