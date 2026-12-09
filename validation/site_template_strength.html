@@ -64,6 +64,9 @@ textarea{width:100%;min-height:56px;resize:vertical}
 .btn:disabled{opacity:.45;cursor:default}
 .progress{flex:1;min-width:120px;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
 .progress i{display:block;height:100%;background:var(--accent)}
+/* 2026-12-09: on the coding tabs the bar is completion; a tick marks the item on screen, so moving without answering no longer looks like the bar is stuck */
+.progress.done{position:relative;overflow:visible}.progress.done i{border-radius:999px}
+.progress b{position:absolute;top:-5px;width:3px;height:16px;margin-left:-1.5px;border-radius:2px;background:var(--fg)}
 .pos{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .pilot{font-size:12px;color:var(--warn);background:var(--warn-soft);padding:1px 8px;border-radius:999px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
@@ -381,8 +384,8 @@ function itemView(tab){
  const items=listOf(tab);if(!items.length)return `<section class="card"><h2>${name}</h2><p>배정된 문항이 없습니다.</p></section>`;
  const i=Math.min(state.idx[tab],items.length-1),it=items[i],a=ans(it.id),dc=doneCount(tab);
  const head=T&&i===0?`<section class="card"><h3>기사 제목 ${items.length}개 전부를 모든 코더가 판정합니다</h3><p class="muted">제목은 서술어가 없는 경우가 많습니다. 낱말을 보충해 읽되(예: "A, B 위험 3배" = A 사용자에서 B 위험이 3배였다), 제목에 없는 내용을 본문에서 가져오지는 않습니다. '판정' 탭에서 이미 답한 제목은 답이 채워져 있습니다.</p></section>`:'';
- const nav=`<div class="navrow"><button class="btn" data-act="prev" ${i===0?'disabled':''}>← 이전</button><span class="pos">${i+1} / ${items.length}</span>
-  <div class="progress"><i style="width:${dc/items.length*100}%"></i></div><span class="pos">완료 ${dc}</span><button class="btn" data-act="jump">다음 미완료</button>
+ const nav=`<div class="navrow"><button class="btn" data-act="prev" ${i===0?'disabled':''}>← 이전</button><span class="pos" title="지금 보는 문항">${i+1}번째</span>
+  <div class="progress done" role="progressbar" aria-valuemin="0" aria-valuemax="${items.length}" aria-valuenow="${dc}" aria-label="완료 ${dc} / ${items.length}"><i style="width:${dc/items.length*100}%"></i><b style="left:${(i+.5)/items.length*100}%" title="지금 보는 문항: ${i+1}번째"></b></div><span class="pos">완료 ${dc} / ${items.length}</span><button class="btn" data-act="jump">다음 미완료</button>
   <button class="btn primary" data-act="next" ${i===items.length-1?'disabled':''}>다음 →</button></div>`;
  const extra=`<div class="q"><label class="check"><input type="checkbox" id="low" data-flag="low" ${a.low?'checked':''}>확신 낮음 — 나중에 함께 볼 문장으로 표시</label>
   <textarea id="note" placeholder="${a.low?'어느 쪽과 헷갈렸는지 한 줄 적어 주세요':'메모 (선택)'}">${esc(a.note||'')}</textarea>
