@@ -137,6 +137,24 @@ header .wrap{padding-block:0}
 .card>details:not(.sheet){border-top:1px solid var(--line);padding-top:10px}
 .card>details:not(.sheet)>summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--accent);margin-bottom:8px}
 code{font-family:var(--mono);font-size:.9em}
+/* Results review list (2026-12-09): one card per sentence instead of a four-column table, so each coder's answer and memo get the full width. */
+.rvf{margin:2px 0 10px}
+.rvlist{display:grid;gap:12px}
+.rvbox:has(.rvonly:checked) .rv:not(.hasnote){display:none}
+.rv{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:10px;background:var(--surface)}
+.rv-h{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--muted)}
+.rv-h span:first-child{font-family:var(--mono)}
+.rv-s{font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+.rv-s mark{background:var(--warn-soft);color:inherit;border-radius:3px;padding:0 2px}.rv-s mark.d{background:var(--accent-soft)}
+.rv-a{display:grid;gap:6px}
+.rv-c{display:grid;grid-template-columns:minmax(56px,max-content) 1fr;gap:4px 12px;align-items:baseline;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--bg)}
+.rv-l{font-weight:600;color:var(--accent)}
+.flag{font-size:12px;font-weight:500;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:0 7px;margin-left:6px;white-space:nowrap}
+.rv-n{grid-column:2;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;border-left:3px solid var(--warn);padding-left:10px}
+.rv-d{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.pill.off{border-color:var(--no);color:var(--no);background:var(--no-soft)}
+@media (max-width:520px){.rv-c{grid-template-columns:1fr}.rv-n{grid-column:1}}
 </style>
 <body>
 <header><div class="wrap">
@@ -422,11 +440,14 @@ function results(){
   });
   const rows=[];D.items.forEach(it=>{const per=ids.map(id=>[id,D4(id,it),C[id].answers[it.id]||{}]).filter(x=>x[1]);if(!per.length)return;
    const labs=new Set(per.map(x=>x[1].label)),comp=RULERS.map(([r])=>rl(it,r)).filter(x=>x!==null);if(labs.size>1||comp.some(c=>!labs.has(c))||per.some(x=>x[2].low))rows.push([it,per])});
-  if(rows.length)h+=`<details><summary>함께 볼 문장 ${rows.length}개 (코더끼리 또는 사전과 답이 다르거나 "확신 낮음")</summary><div class="tbl"><table><thead><tr><th>문장</th><th>코더별 답</th><th>사전</th><th>메모</th></tr></thead><tbody>${rows.map(([it,per])=>`<tr>
-   <td><span class="muted">${esc(it.id)} · ${esc(GROUP_NAME[it.group]||it.group)}</span><br>${hl(it.sentence)}</td>
-   <td>${per.map(([id,d,a])=>`${esc(nameOf(id))}: ${esc(LABEL_KO[d.label])}${a.rel==='off'?' (대상 아님)':''}${a.low?' ⚑':''}`).join('<br>')}</td>
-   <td>${RULERS.map(([r,name])=>rl(it,r)===null?'':esc(name.split(' (')[0])+': '+esc(LABEL_KO[rl(it,r)])).filter(Boolean).join('<br>')}</td>
-   <td>${per.map(([id,d,a])=>a.note?esc(nameOf(id))+': '+esc(a.note):'').filter(Boolean).join('<br>')}</td></tr>`).join('')}</tbody></table></div></details>`;
+  /* one card per sentence: each coder's answer with that coder's memo right under it; a dictionary answer no coder gave is shown in red */
+  if(rows.length){const nn=rows.filter(([,per])=>per.some(x=>x[2].note)).length;
+   h+=`<details class="rvbox"${state.rvOpen?' open':''}><summary>함께 볼 문장 ${rows.length}개 (코더끼리 또는 사전과 답이 다르거나 "확신 낮음")</summary>
+   ${nn?`<label class="check rvf"><input type="checkbox" class="rvonly" ${state.rvOnly?'checked':''}>메모가 있는 문장만 보기 (${nn}개)</label>`:''}<div class="rvlist">${rows.map(([it,per])=>{const labs=new Set(per.map(x=>x[1].label));
+   return `<article class="rv${per.some(x=>x[2].note)?' hasnote':''}"><div class="rv-h"><span>${esc(it.id)}</span><span>${esc(GROUP_NAME[it.group]||it.group)}</span>${it.lang==='en'?'<span class="lang">영어 원문</span>':''}</div>
+   <p class="rv-s">${hl(it.sentence)}</p>
+   <div class="rv-a">${per.map(([id,d,a])=>`<div class="rv-c"><b>${esc(nameOf(id))}</b><span><span class="rv-l">${esc(LABEL_KO[d.label])}${a.rel==='off'?' (대상 아님)':''}</span>${a.low?'<span class="flag">⚑ 확신 낮음</span>':''}</span>${a.note?`<p class="rv-n">${esc(a.note)}</p>`:''}</div>`).join('')}</div>
+   <div class="rv-d"><span class="muted">사전</span>${RULERS.map(([r,name])=>{const v=rl(it,r);return v===null?'':`<span class="pill${labs.has(v)?'':' off'}">${esc(name.split(' (')[0])} · ${esc(LABEL_KO[v])}</span>`}).join('')}</div></article>`}).join('')}</div></details>`}
  }
  h+='</section>';
  if(TITLES.length){
@@ -488,6 +509,9 @@ document.addEventListener('click',async e=>{
  }
 });
 document.addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.flag;if(!f||state.tab==='X')return;const {it}=current();state.answers[it.id]={...ans(it.id),[f]:e.target.checked};scheduleSave();render()});
+/* the results tab re-renders when another coder saves: keep the review list's open state and memo filter */
+document.addEventListener('change',e=>{if(e.target.classList.contains('rvonly'))state.rvOnly=e.target.checked});
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('rvbox'))state.rvOpen=e.target.open},true);
 let noteTimer;document.addEventListener('input',e=>{if(e.target.id==='note'&&state.tab!=='X'){const {it}=current();state.answers[it.id]={...ans(it.id),note:e.target.value};clearTimeout(noteTimer);noteTimer=setTimeout(scheduleSave,400)}});
 document.addEventListener('keydown',e=>{
  if(!['S','X','T'].includes(state.tab)||/TEXTAREA|SELECT|INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
