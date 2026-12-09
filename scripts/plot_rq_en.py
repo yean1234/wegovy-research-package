@@ -173,7 +173,9 @@ def rq3(res):
         for i in range(m.shape[0]):
             for j in range(m.shape[1]):
                 ax.text(j, i, str(m[i, j]), ha='center', va='center', fontsize=9.5, color='white' if m[i, j] >= 0.55 * m.max() else INK)
-        ax.set_xticks(range(len(r['bundle_columns'])), [BUNDLE_LABEL.get(b, b).replace(' (', '\n(') for b in r['bundle_columns']], fontsize=8.5)
+        short = {'GI': 'GI', 'NAION': 'NAION', 'SUICIDALITY': 'Suicid.', 'PANCREATITIS': 'Pancr.', 'GASTROPARESIS': 'Gastrop.'}
+        ax.set_xticks(range(len(r['bundle_columns'])), ['+'.join(short.get(x, x) for x in b.split('+')) for b in r['bundle_columns']], fontsize=8.5, rotation=30, ha='right')
+        ax.set_xlabel('bundle (GI = gastroparesis + pancreatitis)', fontsize=8.5)
         ax.set_yticks(range(m.shape[0]), [f"Cluster {c['cluster'] + 1}: " + ', '.join(c['top_terms'][:3]) for c in r['clusters']], fontsize=8.5)
         ax.tick_params(length=0)
         for sp in ax.spines.values():
