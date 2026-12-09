@@ -141,6 +141,8 @@ code{font-family:var(--mono);font-size:.9em}
 .rvf{margin:2px 0 10px}
 .rvlist{display:grid;gap:12px}
 .rvbox:has(.rvonly:checked) .rv:not(.hasnote){display:none}
+.rvbox:has(.rvsplit:checked) .rv:not(.split){display:none}
+.rvfs{display:flex;flex-wrap:wrap;gap:4px 18px;margin:2px 0 10px}.rvfs .rvf{margin:0}
 .rv{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:10px;background:var(--surface)}
 .rv-h{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--muted)}
 .rv-h span:first-child{font-family:var(--mono)}
@@ -441,10 +443,10 @@ function results(){
   const rows=[];D.items.forEach(it=>{const per=ids.map(id=>[id,D4(id,it),C[id].answers[it.id]||{}]).filter(x=>x[1]);if(!per.length)return;
    const labs=new Set(per.map(x=>x[1].label)),comp=RULERS.map(([r])=>rl(it,r)).filter(x=>x!==null);if(labs.size>1||comp.some(c=>!labs.has(c))||per.some(x=>x[2].low))rows.push([it,per])});
   /* one card per sentence: each coder's answer with that coder's memo right under it; a dictionary answer no coder gave is shown in red */
-  if(rows.length){const nn=rows.filter(([,per])=>per.some(x=>x[2].note)).length;
+  if(rows.length){const nn=rows.filter(([,per])=>per.some(x=>x[2].note)).length,ns=rows.filter(([,per])=>new Set(per.map(x=>x[1].label)).size>1).length;
    h+=`<details class="rvbox"${state.rvOpen?' open':''}><summary>함께 볼 문장 ${rows.length}개 (코더끼리 또는 사전과 답이 다르거나 "확신 낮음")</summary>
-   ${nn?`<label class="check rvf"><input type="checkbox" class="rvonly" ${state.rvOnly?'checked':''}>메모가 있는 문장만 보기 (${nn}개)</label>`:''}<div class="rvlist">${rows.map(([it,per])=>{const labs=new Set(per.map(x=>x[1].label));
-   return `<article class="rv${per.some(x=>x[2].note)?' hasnote':''}"><div class="rv-h"><span>${esc(it.id)}</span><span>${esc(GROUP_NAME[it.group]||it.group)}</span>${it.lang==='en'?'<span class="lang">영어 원문</span>':''}</div>
+   <div class="rvfs">${ns?`<label class="check rvf"><input type="checkbox" class="rvsplit" ${state.rvSplit?'checked':''}>코더끼리 답이 갈린 문장만 보기 (${ns}개)</label>`:''}${nn?`<label class="check rvf"><input type="checkbox" class="rvonly" ${state.rvOnly?'checked':''}>메모가 있는 문장만 보기 (${nn}개)</label>`:''}</div><div class="rvlist">${rows.map(([it,per])=>{const labs=new Set(per.map(x=>x[1].label));
+   return `<article class="rv${per.some(x=>x[2].note)?' hasnote':''}${labs.size>1?' split':''}"><div class="rv-h"><span>${esc(it.id)}</span><span>${esc(GROUP_NAME[it.group]||it.group)}</span>${it.lang==='en'?'<span class="lang">영어 원문</span>':''}</div>
    <p class="rv-s">${hl(it.sentence)}</p>
    <div class="rv-a">${per.map(([id,d,a])=>`<div class="rv-c"><b>${esc(nameOf(id))}</b><span><span class="rv-l">${esc(LABEL_KO[d.label])}${a.rel==='off'?' (대상 아님)':''}</span>${a.low?'<span class="flag">⚑ 확신 낮음</span>':''}</span>${a.note?`<p class="rv-n">${esc(a.note)}</p>`:''}</div>`).join('')}</div>
    <div class="rv-d"><span class="muted">사전</span>${RULERS.map(([r,name])=>{const v=rl(it,r);return v===null?'':`<span class="pill${labs.has(v)?'':' off'}">${esc(name.split(' (')[0])} · ${esc(LABEL_KO[v])}</span>`}).join('')}</div></article>`}).join('')}</div></details>`}
@@ -517,7 +519,7 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.flag;if(!f||state.tab==='X')return;const {it}=current();state.answers[it.id]={...ans(it.id),[f]:e.target.checked};scheduleSave();render()});
 /* the results tab re-renders when another coder saves: keep the review list's open state and memo filter */
-document.addEventListener('change',e=>{if(e.target.classList.contains('rvonly'))state.rvOnly=e.target.checked});
+document.addEventListener('change',e=>{if(e.target.classList.contains('rvonly'))state.rvOnly=e.target.checked;if(e.target.classList.contains('rvsplit'))state.rvSplit=e.target.checked});
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('rvbox'))state.rvOpen=e.target.open},true);
 let noteTimer;document.addEventListener('input',e=>{if(e.target.id==='note'&&state.tab!=='X'){const {it}=current();state.answers[it.id]={...ans(it.id),note:e.target.value};clearTimeout(noteTimer);noteTimer=setTimeout(scheduleSave,400)}});
 document.addEventListener('keydown',e=>{
