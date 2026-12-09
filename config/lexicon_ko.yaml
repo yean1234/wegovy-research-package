@@ -15,6 +15,8 @@
 # v3 에서 더한 것 (docs/lexicon_changes.md 6절)
 #   conditional_after, contrast_report, attribution_after, direction,
 #   hedge_exclude_before, advice_boosters / advice_after 항목과 이중 부정 규칙(코드)
+# v3.1 (2026-12-06, 팀 결정, docs/lexicon_changes.md 9절)
+#   bare_multiplier: 서술어 없이 '위험 N배'로 끝나는 문장(사실상 기사 제목)은 direct
 # =====================================================================
 version: 3
 
@@ -213,6 +215,18 @@ frame_cues:
 argument_cues:
   - 're:(?:증가|상승|↑)$'
   - 're:\d\s*배$'
+
+# v3.1 [팀 결정 2026-12-06]: 서술어 없이 '위험 N배'로 끝나는 문장은 direct 로 본다 (rule: bare_multiplier).
+# 사실상 기사 제목에만 있는 꼴이다: "오젬픽 등 비만치료제 주의보…췌장염 위험 9배", "…시신경병증 위험 2배 이상".
+# 비교 대상도 '높았다'도 없어서 독자가 '약이 위험을 N배로 높인다'로 읽는다는 것이 코더 세 사람의 판단이다.
+# Sumner 2014 에는 서술어 없는 제목에 대한 규칙이 없다. 이 규칙은 출처가 아니라 팀이 정한 것이다.
+#   cue  : association 단서의 글자가 이 정규식에 맞고 (배수 명사구),
+#   rest : 그 단서 뒤부터 문장 끝까지가 이 정규식에 맞을 때만 (뒤에 서술어·다른 낱말이 없음) 적용한다.
+# 서술어가 있으면 서술어를 따른다: '위험이 9배 높았다' → association, '위험을 9배 높인다' → direct,
+# '위험 9배 우려' → possible, '위험 9배와 연관되지 않았다' → none. 이 항목을 지우면 v3 과 같아진다.
+bare_multiplier:
+  cue: '\d\s*배$'
+  rest: '^\s*(?:이상|가량|정도|넘게|까지|가까이)?\s*↑?[\s"''”’」』)\].!?]*$'
 
 # direct 단서 뒤, 같은 절 안에 이 표현이 있으면 possible 로 낮춘다.
 modal_after: '수\s*(?:도|는)?\s*있|가능성|우려|의심|의혹|논란|지도\s*모[르른를]|것으로\s*(?:보인|보여|보였|보이|추정|추측|예상)|시사|추정|(?<=[은는을일할킬될])\s*듯|것\s*같|가설'
