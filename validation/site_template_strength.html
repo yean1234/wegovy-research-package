@@ -468,7 +468,7 @@ function results(){
   }else h+=`<p class="note">제목을 다 끝내면(${state.slot?doneCount('T')+'/'+TITLES.length:'번호 미선택'}) 분포와 사전 비교가 열립니다.</p>`;
   h+='</section>';
  }
- h+=`<section class="card"><h3>내보내기</h3><p class="muted">모든 코더의 답과 사전의 값을 CSV로 저장합니다(문장 본문은 넣지 않습니다). 이 파일을 <code>python scripts/score_strength_validation.py &lt;CSV&gt;</code>에 넣습니다.</p><div class="navrow"><button class="btn primary" data-act="export">CSV 내보내기</button></div><textarea id="exportbox" hidden readonly style="min-height:160px;font-family:var(--mono);font-size:12px"></textarea></section>`;
+ h+=`<section class="card"><h3>내보내기</h3><p class="muted">모든 코더의 답과 사전의 값을 CSV로 저장합니다(문장 본문은 넣지 않습니다). 이 파일을 <code>python scripts/score_strength_validation.py &lt;CSV&gt;</code>에 넣습니다.</p><div class="navrow"><button class="btn primary" data-act="export">CSV 내보내기</button>${state.isOwner?'<button class="btn" data-act="exportdata">문장 데이터 JSON (소유자만)</button>':''}</div>${state.isOwner?'<p class="note">문장 데이터 JSON은 이 페이지에 들어 있는 표본 파일(<code>validation/sample_strength.json</code>) 그대로입니다. 기사·초록 문장이 들어 있으니 저장소에 올리지 마세요.</p>':''}<textarea id="exportbox" hidden readonly style="min-height:160px;font-family:var(--mono);font-size:12px"></textarea></section>`;
  return h;
 }
 function csv(){
@@ -501,6 +501,13 @@ document.addEventListener('click',async e=>{
  if(act==='next'){state.idx[t]++;render();scrollTo(0,0)}
  if(act==='check'){const {it}=current();state.practice[it.id]={...(state.practice[it.id]||{}),checked:true};render()}
  if(act==='jump')jump();
+ /* owner only: the page's embedded sample, byte for byte, for a machine that lacks validation/sample_strength.json */
+ if(act==='exportdata'&&state.isOwner){
+  const data=document.getElementById('data').textContent,dl=window.claude&&claude.use?await claude.use('downloads'):null;
+  if(dl){try{await dl.save({filename:'sample_strength.json',data});return}catch(err){}}
+  const box=$('#exportbox');box.hidden=false;box.value=data;box.select();
+  try{await navigator.clipboard.writeText(data);b.textContent='클립보드에 복사됨'}catch(err){b.textContent='아래 칸을 복사하세요'}
+ }
  if(act==='export'){
   const data=csv(),dl=window.claude&&claude.use?await claude.use('downloads'):null;
   if(dl){try{await dl.save({filename:'validation_codes_strength.csv',data});return}catch(err){}}
