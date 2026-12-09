@@ -34,15 +34,31 @@ sample gives unbiased weighted estimates for every ruler, whichever ruler define
 intervals: bootstrap inside strata. Recall is recall within the pool: sentences that name one of the four
 adverse events (narrow or broad terms) in the language they are shown in.
 
+RQ1 ruler choice (added 2026-12-09, rule fixed on Notion before any code was read: "RQ1 주 자 정하기 — 비교 규칙"):
+  --preds validation/strength_classifier_preds.json (strength_classifiers.py) adds, per item, the three candidate
+  rulers on the English text used in RQ1 - lex (English lexicon, narrow filter), svm, bert (Yu et al. 2019
+  classifiers inside the same filter) - and reference views (lex_broad, svm_raw, bert_raw).
+  Scored sentences: abstract + body (RQ1 units); titles reported apart. Four labels: no_statement / association /
+  possible / direct; sentences whose reference is 'none' (no-relationship statement) are left out of the score and
+  tabulated apart; a ruler value outside the four counts as wrong. Main value: stratum-weighted Macro-F1; paired
+  bootstrap inside strata (2,000, same resamples for every ruler) for "ruler - BERT". Decision: BERT unless lex or
+  svm is ahead by >= .05 with a 95 % interval above 0. Krippendorff alpha of the five-value label is the gate
+  (>= .800 accept, .667-.800 tentative, below: decision stands but is flagged).
+
 Output: strength_validation.json (numbers and item ids only, no sentence text).
 """
-import argparse, collections, csv, json, pathlib
+import argparse, collections, csv, json, pathlib, random
 
 from score_lexicon_validation import (LABELS, STRENGTHS, binary, bootstrap_weighted, kripp_alpha, label_metrics, majority,
                                       pair_agreement, ratio, verdict, wilson)
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 RULERS = ('ko', 'en', 'en_rule')
+CANDIDATES = ('lex', 'svm', 'bert')                   # RQ1 ruler candidates (Notion rule 2026-12-09)
+PRED_REF = ('lex_broad', 'svm_raw', 'bert_raw')
+FOUR = ['no_statement', 'association', 'possible', 'direct']
+DEFAULT_PREDS = REPO / 'validation' / 'strength_classifier_preds.json'
+
 NO_STATEMENT = ('norel', 'off', 'juxt')          # juxt is offered for titles only
 SEVEN = STRENGTHS + ['juxt', 'norel', 'off']
 
@@ -173,12 +189,82 @@ def title_census(items):
             'lexicon_on_titles': lex, 'article_main_statement_headline_first': {'label': dict(main_), 'from': dict(src)}}
 
 
+def attach_preds(items, preds):
+    for i, it in items.items():
+        p = preds.get(i) or {}
+        for r in CANDIDATES + PRED_REF:
+            it[r] = p.get(r)
+
+
+def macro_f1(rows):
+    """rows: (human, ruler, weight). Macro-F1 over the four labels, raw and weighted. A label with neither a human
+    nor a ruler instance is left out of the mean (it cannot be scored); F1 of a label with instances on one side only is 0."""
+    out = {}
+    for name, wt in (('raw', lambda w: 1.0), ('weighted', lambda w: w)):
+        f1s = {}
+        for c in FOUR:
+            tp = sum(wt(w) for h, r, w in rows if h == c and r == c)
+            pred = sum(wt(w) for h, r, w in rows if r == c)
+            true = sum(wt(w) for h, r, w in rows if h == c)
+            if not pred and not true:
+                continue
+            p = tp / pred if pred else 0.0
+            q = tp / true if true else 0.0
+            f1s[c] = 2 * p * q / (p + q) if p + q else 0.0
+        out[name] = round(sum(f1s.values()) / len(f1s), 4) if f1s else None
+        out[name + '_per_label'] = {k: round(v, 3) for k, v in f1s.items()}
+    out['accuracy'] = ratio(sum(h == r for h, r, _ in rows), len(rows))
+    return out
+
+
+def rq1_ruler_choice(items, alpha_label, B=2000, seed=20261209):
+    rq = [it for it in items if it['group'] in ('abstract', 'body') and it['ref']['label']]
+    four = [it for it in rq if it['ref']['label'] in FOUR and all(it.get(r) for r in CANDIDATES)]
+    if not four:
+        return None
+    rows = lambda its, r: [(it['ref']['label'], it[r]['label'], it['w']) for it in its]
+    point = {r: macro_f1(rows(four, r)) for r in CANDIDATES}
+    by_group = {g: {r: macro_f1(rows([it for it in four if it['group'] == g], r)) for r in CANDIDATES} for g in ('abstract', 'body')}
+    strata = collections.defaultdict(list)
+    for it in four:
+        strata[(it['group'], it['stratum'])].append(it)
+    rng, boot = random.Random(seed), collections.defaultdict(list)
+    for _ in range(B):
+        res = [x for g in strata.values() for x in (g[rng.randrange(len(g))] for _ in g)]
+        vals = {r: macro_f1(rows(res, r))['weighted'] for r in CANDIDATES}
+        for r in CANDIDATES:
+            boot[r].append(vals[r])
+            if r != 'bert':
+                boot[r + '-bert'].append(vals[r] - vals['bert'])
+    pct = lambda xs: [round(sorted(xs)[int(.025 * len(xs))], 4), round(sorted(xs)[min(len(xs) - 1, int(.975 * len(xs)))], 4)]
+    diff = {r: {'point': round(point[r]['weighted'] - point['bert']['weighted'], 4), 'ci95': pct(boot[r + '-bert'])} for r in ('lex', 'svm')}
+    winners = [r for r in ('lex', 'svm') if diff[r]['point'] >= .05 and diff[r]['ci95'][0] > 0]
+    chosen = max(winners, key=lambda r: point[r]['weighted']) if winners else 'bert'
+    gate = verdict(alpha_label)
+    none_items = [it for it in rq if it['ref']['label'] == 'none']
+    titles = [it for it in items if it['group'] == 'title' and it['ref']['label'] in FOUR and all(it.get(r) for r in CANDIDATES)]
+    return {'rule': 'Notion 2026-12-09: BERT unless lex or svm is ahead by >= .05 weighted Macro-F1 with the paired 95% interval above 0',
+            'scored_sentences': len(four), 'by_group_n': dict(collections.Counter(it['group'] for it in four)),
+            'left_out_none_statements': len(none_items), 'left_out_ties': sum(1 for it in items if it['group'] in ('abstract', 'body') and not it['ref']['label']),
+            'macro_f1': point, 'macro_f1_ci95_weighted': {r: pct(boot[r]) for r in CANDIDATES}, 'difference_vs_bert': diff,
+            'chosen': chosen, 'reliability_gate': {'alpha_label': alpha_label, 'verdict': gate,
+                                                   'note': 'decision stands; flagged tentative' if alpha_label is not None and alpha_label < .8 else ''},
+            'by_group': by_group,
+            'none_statements_what_each_ruler_said': {r: dict(collections.Counter(it[r]['label'] for it in none_items if it.get(r))) for r in CANDIDATES + ('en',)},
+            'titles_reported_apart': {'n': len(titles), **{r: macro_f1(rows(titles, r)) for r in CANDIDATES}} if titles else None,
+            'reference_views': {r: macro_f1([(it['ref']['label'], it[r]['label'], it['w']) for it in rq if it['ref']['label'] in FOUR and it.get(r)])
+                                for r in PRED_REF + ('en',)}}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('csv', nargs='+')
     ap.add_argument('--out', default=str(REPO / 'strength_validation.json'))
+    ap.add_argument('--preds', default=str(DEFAULT_PREDS), help='strength_classifiers.py output (lex / svm / bert per item)')
     a = ap.parse_args(argv)
     items, titles = read_codes(a.csv), read_codes(a.csv, 'T')
+    preds = json.loads(pathlib.Path(a.preds).read_text(encoding='utf-8'))['items'] if a.preds and pathlib.Path(a.preds).exists() else {}
+    attach_preds(items, preds); attach_preds(titles, preds)
     if not items and not titles:
         raise SystemExit('no rows (task S or T) with a complete answer in the given files')
     ties = add_reference(items)
@@ -193,9 +279,11 @@ def main(argv=None):
            'ruler_vs_reference': {v: compare(vals, v) for v in views},
            'ruler_vs_reference_by_group': {v: {g: compare([it for it in vals if it['group'] == g], v) for g in groups} for v in RULERS},
            'effect_measure_rule': effect_measure_rule(vals), 'title_census': title_census(titles),
+           'candidates_vs_reference': {v: compare(vals, v) for v in CANDIDATES + PRED_REF if any(it.get(v) for it in vals)},
            'disagreements': [{'item_id': i, 'group': it['group'], 'stratum': it['stratum'], 'human': it['ref']['label'],
                               **{r: it[r]['label'] for r in RULERS if it.get(r)}}
                              for i, it in sorted(items.items()) if it['ref']['label'] and any(it.get(r) and it[r]['label'] != it['ref']['label'] for r in RULERS)]}
+    res['rq1_ruler_choice'] = rq1_ruler_choice(vals, res['reliability']['label (4 strengths + no statement)']['alpha']) if preds else None
     pathlib.Path(a.out).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')
     for name, r in res['reliability'].items():
         print(f"alpha {name}: {r['alpha']} ({r['units']} sentences) {r['verdict']}")
@@ -209,6 +297,10 @@ def main(argv=None):
         for lab, x in m['label']['per_label'].items():
             print(f"    {lab:13s} precision {x['precision']} (n={x['computer_says']})  recall weighted {x['recall_weighted']}")
     print('effect-measure rule', res['effect_measure_rule']['all'])
+    ch = res['rq1_ruler_choice']
+    if ch:
+        print(f"RQ1 ruler choice: n={ch['scored_sentences']} " + ' | '.join(f"{r} wMacroF1 {ch['macro_f1'][r]['weighted']} {ch['macro_f1_ci95_weighted'][r]}" for r in CANDIDATES))
+        print(f"   vs BERT {ch['difference_vs_bert']} -> chosen: {ch['chosen']} (alpha gate {ch['reliability_gate']['verdict']})")
     if res['title_census']:
         t = res['title_census']
         print('titles', t['titles'], '| alpha', {k: v['alpha'] for k, v in t['reliability'].items()}, '| majority', t['majority_value'], '| direct', t['direct_causal_titles'])

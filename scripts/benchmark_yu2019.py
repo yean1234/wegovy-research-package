@@ -16,7 +16,10 @@ What this script does
                relationship"). `strength_when_both` therefore reports agreement only on sentences where both
                the annotators and the lexicon see a positive relation statement.
   2. svm       TF-IDF (1-2 grams) + LinearSVC, 5-fold stratified CV - the paper's own baseline (acc .772).
-  3. bert      optional (--bert MODEL): fine-tunes a BERT-family model on 80 % and reports the held-out 20 %.
+  3. bert      optional (--bert MODEL): fine-tunes a BERT-family model; 5-fold stratified CV with the SVM's
+               folds (--bert-cv, default) or one 80/20 split (--bert-split, the 2026-12-06 setting).
+  5. save      (--save DIR) the SVM and the BERT model refit on all 3,061 sentences, plus meta.json, so that
+               strength_classifiers.py can code any sentence later with exactly these models (2026-12-09).
   4. apply     codes the claim sentences of the English-pivot analysis (analyze_rq_en.load) with the trained
                classifier(s): the RQ1 table under a second ruler, and its agreement with the lexicon.
                The classifier was trained on conclusion sentences of abstracts; article sentences translated
@@ -24,9 +27,10 @@ What this script does
                a robustness check, not a validated measurement.
 
 Usage:  python benchmark_yu2019.py --corpus /path/to/pubmed_causal_language_use.csv [--bert bert-base-cased]
+                                  [--save ../../models/yu2019] [--no-apply]
 Output: results/yu2019_benchmark.json (numbers only)
 """
-import argparse, collections, csv, json, pathlib
+import argparse, collections, csv, datetime, hashlib, json, pathlib
 
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -83,43 +87,67 @@ def cv_svm(sents, gold):
     return report(gold, list(pred))
 
 
-def bert(model_name, sents, gold, apply_to, epochs=3, max_len=96, bs=16, threads=4):
+def _device():
+    import torch
+    return 'cuda' if torch.cuda.is_available() else 'cpu'
+
+
+def bert_fit(model_name, sents, y, epochs=3, max_len=96, bs=16, threads=4, log=''):
+    """Fine-tune on (sents, y); same recipe as 2026-12-06 (AdamW 3e-5, warm-up 10 %, linear decay, class weights)."""
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
     torch.manual_seed(SEED); torch.set_num_threads(threads)
+    dev = _device()
     tok = AutoTokenizer.from_pretrained(model_name)
-    model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=len(L))
-    y = [L.index(g) for g in gold]
-    tr, te = train_test_split(range(len(sents)), test_size=.2, random_state=SEED, stratify=y)
-    w = torch.tensor([len(y) / (len(L) * y.count(i)) for i in range(len(L))], dtype=torch.float)
+    model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=len(L)).to(dev)
+    w = torch.tensor([len(y) / (len(L) * max(1, y.count(i))) for i in range(len(L))], dtype=torch.float, device=dev)
     opt = torch.optim.AdamW(model.parameters(), lr=3e-5, weight_decay=.01)
-    steps, done = epochs * ((len(tr) + bs - 1) // bs), 0
+    steps, done = epochs * ((len(sents) + bs - 1) // bs), 0
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / (.1 * steps)) * max(0.0, (steps - s) / steps))
-    enc = lambda xs: tok(xs, truncation=True, max_length=max_len, padding=True, return_tensors='pt')
+    enc = lambda xs: {k: v.to(dev) for k, v in tok(xs, truncation=True, max_length=max_len, padding=True, return_tensors='pt').items()}
     rng = np.random.default_rng(SEED)
     for ep in range(epochs):
         model.train()
-        order = rng.permutation(tr)
+        order = rng.permutation(len(sents))
         for i in range(0, len(order), bs):
             idx = order[i:i + bs]
             out = model(**enc([sents[j] for j in idx]))
-            loss = torch.nn.functional.cross_entropy(out.logits, torch.tensor([y[j] for j in idx]), weight=w)
+            loss = torch.nn.functional.cross_entropy(out.logits, torch.tensor([y[j] for j in idx], device=dev), weight=w)
             loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sched.step(); opt.zero_grad()
             done += 1
-            if done % 20 == 0:
-                print(f'bert step {done}/{steps} loss {loss.item():.3f}', flush=True)
+            if done % 100 == 0:
+                print(f'bert{log} step {done}/{steps} loss {loss.item():.3f}', flush=True)
+    return tok, model
 
-    def predict(xs):
-        model.eval(); out = []
-        order = sorted(range(len(xs)), key=lambda i: len(xs[i]))
-        with torch.no_grad():
-            for i in range(0, len(order), 32):
-                idx = order[i:i + 32]
-                out += list(zip(idx, model(**enc([xs[j] for j in idx])).logits.argmax(-1).tolist()))
-        return [L[k] for _, k in sorted(out)]
-    held = report([gold[i] for i in te], predict([sents[i] for i in te]))
-    held['split'] = 'one stratified 80/20 split (the paper reports 5-fold CV)'
-    return held, predict(apply_to)
+
+def bert_predict(tok, model, xs, max_len=96):
+    import torch
+    dev = next(model.parameters()).device
+    model.eval(); out = []
+    order = sorted(range(len(xs)), key=lambda i: len(xs[i]))
+    with torch.no_grad():
+        for i in range(0, len(order), 64):
+            idx = order[i:i + 64]
+            e = {k: v.to(dev) for k, v in tok([xs[j] for j in idx], truncation=True, max_length=max_len, padding=True, return_tensors='pt').items()}
+            out += list(zip(idx, model(**e).logits.argmax(-1).tolist()))
+    return [L[k] for _, k in sorted(out)]
+
+
+def bert_eval(model_name, sents, gold, cv=True):
+    """Held-out performance: 5-fold stratified CV on the SVM's folds (cv=True) or one stratified 80/20 split."""
+    y = [L.index(g) for g in gold]
+    if cv:
+        pred = np.empty(len(sents), dtype=object)
+        for k, (tr, te) in enumerate(StratifiedKFold(5, shuffle=True, random_state=SEED).split(sents, gold)):
+            tok, model = bert_fit(model_name, [sents[i] for i in tr], [y[i] for i in tr], log=f' fold {k + 1}/5')
+            pred[te] = bert_predict(tok, model, [sents[i] for i in te])
+            del model
+        out = report(gold, list(pred)); out['split'] = '5-fold stratified CV, same folds as the SVM (paper Table 4 setup)'
+        return out
+    tr, te = train_test_split(range(len(sents)), test_size=.2, random_state=SEED, stratify=y)
+    tok, model = bert_fit(model_name, [sents[i] for i in tr], [y[i] for i in tr], log=' 80/20')
+    out = report([gold[i] for i in te], bert_predict(tok, model, [sents[i] for i in te])); out['split'] = 'one stratified 80/20 split'
+    return out
 
 
 def apply(claim_rows, preds):
@@ -141,38 +169,53 @@ def apply(claim_rows, preds):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--corpus', required=True)
-    ap.add_argument('--bert', default=None, help="e.g. bert-base-cased (CPU: about an hour)")
+    ap.add_argument('--bert', default=None, help="e.g. bert-base-cased (GPU: minutes; CPU: about an hour per fit)")
+    ap.add_argument('--bert-split', action='store_true', help='evaluate BERT on one 80/20 split instead of 5-fold CV')
+    ap.add_argument('--save', default=None, help='directory for the refit SVM / BERT models (outside the repo)')
     ap.add_argument('--no-apply', action='store_true', help='skip step 4 (needs the internal data files)')
     a = ap.parse_args(argv)
+    raw = pathlib.Path(a.corpus).read_bytes()
     rows = list(csv.DictReader(open(a.corpus, encoding='utf-8')))
     sents, gold = [r['sentence'] for r in rows], [YU[r['label']] for r in rows]
-    res = {'corpus': {'n': len(rows), 'labels': dict(collections.Counter(gold)), 'source': 'Yu, Li & Wang 2019 (EMNLP-IJCNLP), github.com/junwang4/causal-language-use-in-science'},
+    res = {'corpus': {'n': len(rows), 'labels': dict(collections.Counter(gold)), 'sha256': hashlib.sha256(raw).hexdigest(),
+                      'source': 'Yu, Li & Wang 2019 (EMNLP-IJCNLP), github.com/junwang4/causal-language-use-in-science'},
            'paper_reported': {'LinearSVM': {'accuracy': .772, 'macro_f1': .722}, 'BioBERT': {'accuracy': .901, 'macro_f1': .881}, 'setup': '5-fold stratified CV (paper Table 4)'},
            'lexicon': score_lexicon(sents, gold), 'svm_cv': cv_svm(sents, gold)}
+    if a.bert:
+        res['bert_cv' if not a.bert_split else 'bert_heldout'] = {**bert_eval(a.bert, sents, gold, cv=not a.bert_split), 'model': a.bert, 'device': _device()}
+    final_svm = svm().fit(sents, gold)
+    final_bert = None
+    if a.bert and (a.save or not a.no_apply):
+        final_bert = bert_fit(a.bert, sents, [L.index(g) for g in gold], log=' final (all 3,061)')
+    if a.save:
+        import joblib
+        d = pathlib.Path(a.save); d.mkdir(parents=True, exist_ok=True)
+        joblib.dump(final_svm, d / 'svm.joblib')
+        if final_bert:
+            final_bert[1].save_pretrained(d / 'bert'); final_bert[0].save_pretrained(d / 'bert')
+        meta = {'labels': L, 'seed': SEED, 'corpus_sha256': res['corpus']['sha256'], 'trained_on': 'all 3,061 sentences', 'date': datetime.date.today().isoformat(),
+                'svm': 'TF-IDF (1-2 grams, sublinear) + LinearSVC (C=1, balanced)', 'bert': a.bert, 'bert_recipe': 'AdamW 3e-5, 3 epochs, batch 16, max_len 96, class weights',
+                'cv': {k: {kk: res[k][kk] for kk in ('accuracy', 'macro_f1', 'kappa')} for k in ('svm_cv', 'bert_cv', 'bert_heldout') if k in res}}
+        (d / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding='utf-8')
+        res['saved_models'] = {'dir': d.name, 'svm': 'svm.joblib', 'bert': 'bert/' if final_bert else None}
     claim_rows, texts = [], []
     if not a.no_apply:
         import analyze_rq_en as A
-        lex = pa.load_lexicon()
         docs, _, _ = A.load()
         for d in A.code(docs):
             for s, c in zip(d['sentences'], d['coded']):
                 if c['is_claim']:
                     claim_rows.append((d['group'], d['doc_id'], {'none': 'no_relationship', None: 'no_relationship'}.get(c['strength'], c['strength'])))
                     texts.append(s)
-    preds = {}
     if texts:
-        preds['svm'] = list(svm().fit(sents, gold).predict(texts))
-    if a.bert:
-        res['bert_heldout'], bp = bert(a.bert, sents, gold, texts or sents[:1])
-        res['bert_heldout']['model'] = a.bert
-        if texts:
-            preds['bert'] = bp
-    if texts:
+        preds = {'svm': list(final_svm.predict(texts))}
+        if final_bert:
+            preds['bert'] = bert_predict(*final_bert, texts)
         res['applied_to_english_pivot_claim_sentences'] = apply(claim_rows, preds)
     out = ROOT.parent / 'results'
     out.mkdir(exist_ok=True)
     (out / 'yu2019_benchmark.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')
-    show = {k: ({kk: vv for kk, vv in v.items() if kk in ('n', 'accuracy', 'macro_f1', 'kappa', 'strength_when_both', 'relation_statement_detected', 'majority_baseline_accuracy', 'lexicon_none_by_gold')} if isinstance(v, dict) and 'accuracy' in v else v)
+    show = {k: ({kk: vv for kk, vv in v.items() if kk in ('n', 'accuracy', 'macro_f1', 'kappa', 'strength_when_both', 'relation_statement_detected', 'majority_baseline_accuracy', 'lexicon_none_by_gold', 'split')} if isinstance(v, dict) and 'accuracy' in v else v)
             for k, v in res.items() if k != 'corpus'}
     print(json.dumps(show, ensure_ascii=False, indent=1))
 

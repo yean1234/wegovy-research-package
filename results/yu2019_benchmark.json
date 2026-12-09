@@ -1,0 +1,242 @@
+{
+ "corpus": {
+  "n": 3061,
+  "labels": {
+   "no_relationship": 1356,
+   "direct": 494,
+   "possible": 213,
+   "association": 998
+  },
+  "sha256": "9728afdb74055d53f2068a0018480d7dda1caf1eded18fed75732dd6a48aeac7",
+  "source": "Yu, Li & Wang 2019 (EMNLP-IJCNLP), github.com/junwang4/causal-language-use-in-science"
+ },
+ "paper_reported": {
+  "LinearSVM": {
+   "accuracy": 0.772,
+   "macro_f1": 0.722
+  },
+  "BioBERT": {
+   "accuracy": 0.901,
+   "macro_f1": 0.881
+  },
+  "setup": "5-fold stratified CV (paper Table 4)"
+ },
+ "lexicon": {
+  "n": 3061,
+  "accuracy": 0.606,
+  "macro_f1": 0.507,
+  "kappa": 0.366,
+  "per_category": {
+   "direct": {
+    "precision": 0.583,
+    "recall": 0.235,
+    "f1": 0.335,
+    "n": 494
+   },
+   "possible": {
+    "precision": 0.567,
+    "recall": 0.319,
+    "f1": 0.408,
+    "n": 213
+   },
+   "association": {
+    "precision": 0.67,
+    "recall": 0.538,
+    "f1": 0.597,
+    "n": 998
+   },
+   "no_relationship": {
+    "precision": 0.585,
+    "recall": 0.837,
+    "f1": 0.689,
+    "n": 1356
+   }
+  },
+  "labels": [
+   "direct",
+   "possible",
+   "association",
+   "no_relationship"
+  ],
+  "rows_gold_cols_pred": [
+   [
+    116,
+    25,
+    77,
+    276
+   ],
+   [
+    9,
+    68,
+    37,
+    99
+   ],
+   [
+    25,
+    6,
+    537,
+    430
+   ],
+   [
+    49,
+    21,
+    151,
+    1135
+   ]
+  ],
+  "majority_baseline_accuracy": 0.443,
+  "strength_when_both": {
+   "n": 900,
+   "agree": 721,
+   "kappa": 0.593
+  },
+  "relation_statement_detected": {
+   "gold_relation": 1705,
+   "lexicon_gives_strength": 900,
+   "gold_no_relation": 1356,
+   "lexicon_gives_strength_anyway": 221
+  },
+  "lexicon_none_by_gold": {
+   "no_relationship": 7,
+   "direct": 41,
+   "possible": 3,
+   "association": 59
+  }
+ },
+ "svm_cv": {
+  "n": 3061,
+  "accuracy": 0.778,
+  "macro_f1": 0.725,
+  "kappa": 0.663,
+  "per_category": {
+   "direct": {
+    "precision": 0.708,
+    "recall": 0.551,
+    "f1": 0.62,
+    "n": 494
+   },
+   "possible": {
+    "precision": 0.688,
+    "recall": 0.601,
+    "f1": 0.642,
+    "n": 213
+   },
+   "association": {
+    "precision": 0.775,
+    "recall": 0.895,
+    "f1": 0.831,
+    "n": 998
+   },
+   "no_relationship": {
+    "precision": 0.813,
+    "recall": 0.803,
+    "f1": 0.808,
+    "n": 1356
+   }
+  },
+  "labels": [
+   "direct",
+   "possible",
+   "association",
+   "no_relationship"
+  ],
+  "rows_gold_cols_pred": [
+   [
+    272,
+    8,
+    78,
+    136
+   ],
+   [
+    18,
+    128,
+    22,
+    45
+   ],
+   [
+    20,
+    16,
+    893,
+    69
+   ],
+   [
+    74,
+    34,
+    159,
+    1089
+   ]
+  ]
+ },
+ "bert_cv": {
+  "n": 3061,
+  "accuracy": 0.88,
+  "macro_f1": 0.862,
+  "kappa": 0.823,
+  "per_category": {
+   "direct": {
+    "precision": 0.816,
+    "recall": 0.862,
+    "f1": 0.839,
+    "n": 494
+   },
+   "possible": {
+    "precision": 0.769,
+    "recall": 0.873,
+    "f1": 0.818,
+    "n": 213
+   },
+   "association": {
+    "precision": 0.874,
+    "recall": 0.939,
+    "f1": 0.905,
+    "n": 998
+   },
+   "no_relationship": {
+    "precision": 0.936,
+    "recall": 0.845,
+    "f1": 0.888,
+    "n": 1356
+   }
+  },
+  "labels": [
+   "direct",
+   "possible",
+   "association",
+   "no_relationship"
+  ],
+  "rows_gold_cols_pred": [
+   [
+    426,
+    15,
+    23,
+    30
+   ],
+   [
+    10,
+    186,
+    5,
+    12
+   ],
+   [
+    20,
+    4,
+    937,
+    37
+   ],
+   [
+    66,
+    37,
+    107,
+    1146
+   ]
+  ],
+  "split": "5-fold stratified CV, same folds as the SVM (paper Table 4 setup)",
+  "model": "bert-base-cased",
+  "device": "cuda"
+ },
+ "saved_models": {
+  "dir": "yu2019",
+  "svm": "svm.joblib",
+  "bert": "bert/"
+ }
+}

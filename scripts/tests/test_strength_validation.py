@@ -215,3 +215,33 @@ def test_log_odds_and_mesh_relation():
     assert K.relation(['C06.405'], ['C06.405.748.240'], False) == 'broader'
     assert K.relation(['C10.597.751.941.162'], ['C10.292.700.225.750'], False) == 'other'
     assert K.relation(['X'], ['X'], True) == 'same'
+
+
+# ---- RQ1 ruler choice (2026-12-09): Macro-F1 over four labels and the pre-registered decision rule
+def _item(i, group, human, lex, svm, bert, stratum='s'):
+    v = lambda lab: {'on': lab != 'no_statement', 'label': lab}
+    return {'group': group, 'stratum': stratum, 'w': 1.0, 'ref': {'label': human, 'on': 'yes'},
+            'lex': v(lex), 'svm': v(svm), 'bert': v(bert), 'en': v(lex)}
+
+
+def test_macro_f1_perfect_and_outside_label_counts_wrong():
+    import score_strength_validation as S
+    rows = [(h, h, 1.0) for h in S.FOUR]
+    assert S.macro_f1(rows)['raw'] == 1.0
+    rows = [('direct', 'none', 1.0), ('association', 'association', 1.0)]
+    m = S.macro_f1(rows)
+    assert m['raw_per_label']['direct'] == 0.0 and m['raw_per_label']['association'] == 1.0
+
+
+def test_choice_defaults_to_bert_when_close_and_switches_when_clearly_better():
+    import score_strength_validation as S
+    labs = S.FOUR * 10
+    close = [_item(k, 'abstract' if k % 2 else 'body', h, h, h, h) for k, h in enumerate(labs)]
+    assert S.rq1_ruler_choice(close, .9, B=200)['chosen'] == 'bert'
+    wrong = {'direct': 'association', 'possible': 'association', 'association': 'no_statement', 'no_statement': 'direct'}
+    lex_wins = [_item(k, 'abstract' if k % 2 else 'body', h, h, wrong[h], wrong[h]) for k, h in enumerate(labs)]
+    r = S.rq1_ruler_choice(lex_wins, .9, B=200)
+    assert r['chosen'] == 'lex' and r['difference_vs_bert']['lex']['ci95'][0] > 0
+    none_left_out = close + [_item(99, 'body', 'none', 'none', 'association', 'no_statement')]
+    r = S.rq1_ruler_choice(none_left_out, .9, B=50)
+    assert r['left_out_none_statements'] == 1 and r['none_statements_what_each_ruler_said']['svm'] == {'association': 1}

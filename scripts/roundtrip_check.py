@@ -24,9 +24,10 @@ F = ROOT / 'article_translations.json'
 CATS = ['direct', 'possible', 'association', 'none', 'uncoded']
 
 
-def back_translate(rows, models, threads, chunk=32):
-    import ctranslate2, transformers
-    tr = ctranslate2.Translator(str(models / 'madlad3b-ct2'), device='cpu', intra_threads=threads)
+def back_translate(rows, models, threads, chunk=32, device='auto'):
+    import transformers
+    from translate_articles import _ct2, _device
+    tr = _ct2(models / 'madlad3b-ct2', _device(device), threads)
     tok = transformers.T5Tokenizer.from_pretrained(str(models / 'madlad3b'))
     todo = [r for r in rows if r.get('roundtrip_of') != r['text_en']]
     todo.sort(key=lambda r: len(r['text_en']))        # similar lengths in one batch
@@ -92,11 +93,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--models', required=True)
     ap.add_argument('--threads', type=int, default=4)
+    ap.add_argument('--device', default='auto', choices=['auto', 'cuda', 'cpu'])
     ap.add_argument('--all', action='store_true', help='back-translate every unit (needed for the condition comparison); default: claim-relevant units and titles')
     a = ap.parse_args(argv)
     data = json.loads(F.read_text(encoding='utf-8'))
-    for done, n in back_translate(data['rows'] if a.all else relevant(data['rows']), pathlib.Path(a.models), a.threads):
-        F.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+    for done, n in back_translate(data['rows'] if a.all else relevant(data['rows']), pathlib.Path(a.models), a.threads, device=a.device):
+        if done == n or (done // 32) % 10 == 0:
+            F.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
         print(done, '/', n, flush=True)
     res = compare(data['rows'])
     out = ROOT.parent / 'results'

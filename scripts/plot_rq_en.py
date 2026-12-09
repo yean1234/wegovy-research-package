@@ -3,6 +3,9 @@
   results/en_rq1_strength.png      claim strength by group, narrow and broad filter, 95% bootstrap CI
   results/en_rq2_conditions.png    share of documents with each condition, overall and per bundle
   results/en_preservation.png      Korean-lexicon vs English-lexicon labels on the same sentence; round trip
+  results/en_rq1_sensitivity.png   body minus abstract (direct / association / hedge) per ruler and sensitivity run (2026-12-09)
+  results/en_rq3_clusters.png      cluster x bundle table (merged bundles), full text and topic words removed (2026-12-09)
+2026-12-09: reads the rerun layout (res['main'][...], three rulers lex / svm / bert, merged bundles).
 Labels are in English (no Korean font is needed to run this).
 """
 import json, pathlib
@@ -19,15 +22,16 @@ GROUP = {'abstract': ('Paper abstracts (original English)', '#257de0'), 'body': 
 SEQ = LinearSegmentedColormap.from_list('blue', ['#f3f7fd', '#bcd6f6', '#6ea8ea', '#257de0', '#124a8f'])
 STRENGTH = [('direct', 'Direct cause'), ('possible', 'Possible / probable'), ('association', 'Association'), ('none', 'No relation'), ('uncoded', 'No strength cue')]
 COND = [('population', 'Population'), ('dose', 'Dose'), ('duration', 'Duration'), ('design', 'Study design'), ('sample_size', 'Sample size'), ('limitation', 'Limitation')]
-BUNDLE = [('NAION', 'NAION'), ('PANCREATITIS', 'Pancreatitis'), ('SUICIDALITY', 'Suicidality'), ('GASTROPARESIS', 'Gastroparesis')]
+BUNDLE_LABEL = {'NAION': 'NAION', 'GI': 'GI (gastroparesis + pancreatitis)', 'PANCREATITIS': 'Pancreatitis', 'SUICIDALITY': 'Suicidality', 'GASTROPARESIS': 'Gastroparesis'}
+RULER = [('lex', 'English lexicon'), ('svm', 'SVM (Yu 2019)'), ('bert', 'BERT (Yu 2019)')]
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10, 'text.color': INK, 'axes.labelcolor': MUTED, 'xtick.color': MUTED, 'ytick.color': INK,
                      'axes.edgecolor': GRID, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.spines.left': False, 'figure.dpi': 200, 'savefig.bbox': 'tight'})
 
 
 def rq1(res):
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.6), sharey=True)
-    for ax, (name, title) in zip(axes, (('narrow', 'Narrow filter (main): drug name + diagnosis name'), ('broad', 'Broad filter (sensitivity): + "GLP-1", "obesity drug", "blindness"'))):
-        r = res['rq1'][name]
+    fig, axes = plt.subplots(1, 3, figsize=(17, 5.6), sharey=True)
+    for ax, (ruler, title) in zip(axes, RULER):
+        r = res['main']['rq1'][ruler]['narrow']
         h = 0.26
         for j, (g, (label, color)) in enumerate(GROUP.items()):
             n = r[g]['n_claims']
@@ -51,15 +55,15 @@ def rq1(res):
         ax.tick_params(length=0)
         ax.set_title(title, loc='left', fontsize=10.5, color=INK)
         ax.legend(loc='upper left', bbox_to_anchor=(0, -0.12), frameon=False, fontsize=8.5)
-    fig.suptitle('RQ1. Claim strength with one English lexicon', x=0.01, ha='left', fontsize=13, fontweight='bold')
+    fig.suptitle('RQ1. Claim strength under three rulers (narrow claim filter; same sentences)', x=0.01, ha='left', fontsize=13, fontweight='bold')
     fig.tight_layout()
     fig.savefig(OUT / 'en_rq1_strength.png')
     plt.close(fig)
 
 
 def rq2(res, field):
-    r = res['rq2'][field]
-    panels = [('All bundles', r['overall'])] + [(lab, r['per_bundle'][b]) for b, lab in BUNDLE]
+    r = res['main']['rq2'][field]
+    panels = [('All bundles', r['overall'])] + [(BUNDLE_LABEL.get(b, b), r['per_bundle'][b]) for b in sorted(r['per_bundle'])]
     fig, axes = plt.subplots(1, len(panels), figsize=(13.5, 3.9), sharey=True)
     for ax, (title, d) in zip(axes, panels):
         m = np.array([[100 * d[g][k] / d[g]['n'] if d[g]['n'] else np.nan for g in GROUP] for k, _ in COND])
@@ -129,6 +133,58 @@ def preservation(res, rt):
     plt.close(fig)
 
 
+def sensitivity(res):
+    runs = [('main', 'Main (merged bundles)', res['main'])] + [(k, lab, res['sensitivity'][k]) for k, lab in
+            (('no_gastroparesis', 'Without gastroparesis'), ('within_90_days', 'Articles <= 90 days after a paper'), ('original_bundles', 'Four original bundles'))]
+    keys = [('direct', 'Direct cause'), ('association', 'Association'), ('hedge', 'Hedge word')]
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.8), sharey=True)
+    colors = {'lex': '#257de0', 'svm': '#00b894', 'bert': '#f47230'}
+    for ax, (k, title) in zip(axes, keys):
+        for i, (_, lab, run) in enumerate(runs):
+            for j, (ruler, rl) in enumerate(RULER):
+                if k == 'hedge' and ruler != 'lex':
+                    continue
+                d = run['rq1'][ruler]['narrow']['body_minus_abstract'].get(k)
+                if not d:
+                    continue
+                y = i + (j - 1) * 0.24
+                ax.plot([100 * d['ci'][0], 100 * d['ci'][1]], [y, y], color=colors[ruler], lw=1.6)
+                ax.plot(100 * d['diff'], y, 'o', color=colors[ruler], ms=5, label=rl if i == 0 else None)
+        ax.axvline(0, color=MUTED, lw=0.8)
+        ax.set_yticks(range(len(runs)), [lab for _, lab, _ in runs])
+        ax.set_ylim(len(runs) - 0.5, -0.6)
+        ax.set_xlabel('Article body minus abstract (% points, 95% bootstrap CI)')
+        ax.xaxis.grid(True, color=GRID, lw=0.8)
+        ax.tick_params(length=0)
+        ax.set_title(title, loc='left', fontsize=10.5)
+    axes[0].legend(loc='upper left', bbox_to_anchor=(0, -0.16), frameon=False, ncol=3, fontsize=8.5)
+    fig.suptitle('RQ1. Do article bodies state stronger or weaker than abstracts? (right of 0 = more in bodies)', x=0.01, ha='left', fontsize=13, fontweight='bold')
+    fig.tight_layout()
+    fig.savefig(OUT / 'en_rq1_sensitivity.png')
+    plt.close(fig)
+
+
+def rq3(res):
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.2))
+    for ax, (name, title) in zip(axes, (('full_text', 'Full text'), ('topic_words_removed', 'Adverse-event words removed'))):
+        r = res['main']['rq3'][name]
+        m = np.array(r['table'])
+        ax.imshow(m, cmap=SEQ, vmin=0, vmax=max(1, m.max()), aspect='auto')
+        for i in range(m.shape[0]):
+            for j in range(m.shape[1]):
+                ax.text(j, i, str(m[i, j]), ha='center', va='center', fontsize=9.5, color='white' if m[i, j] >= 0.55 * m.max() else INK)
+        ax.set_xticks(range(len(r['bundle_columns'])), [BUNDLE_LABEL.get(b, b).replace(' (', '\n(') for b in r['bundle_columns']], fontsize=8.5)
+        ax.set_yticks(range(m.shape[0]), [f"Cluster {c['cluster'] + 1}: " + ', '.join(c['top_terms'][:3]) for c in r['clusters']], fontsize=8.5)
+        ax.tick_params(length=0)
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+        ax.set_title(f"{title}: k={r['k']}, silhouette {max(r['silhouette_by_k'].values()):.2f}, Cramer's V {r['cramers_v_cluster_x_bundle']}", loc='left', fontsize=10)
+    fig.suptitle('RQ3. Article clusters x adverse-event bundle (merged bundles)', x=0.01, ha='left', fontsize=13, fontweight='bold')
+    fig.tight_layout()
+    fig.savefig(OUT / 'en_rq3_clusters.png')
+    plt.close(fig)
+
+
 def main(field='conditions'):
     res = json.loads((OUT / 'rq_en_results.json').read_text(encoding='utf-8'))
     f = OUT / 'roundtrip_results.json'
@@ -136,6 +192,8 @@ def main(field='conditions'):
     rq1(res)
     rq2(res, res.get('main_condition_lexicon', field))
     preservation(res, rt)
+    sensitivity(res)
+    rq3(res)
     print('figures written to', OUT)
 
 

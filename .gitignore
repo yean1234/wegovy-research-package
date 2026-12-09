@@ -46,3 +46,6 @@ scripts/opendict_dump.json
 # strength-lexicon validation (2026-12-05): sample and page contain article and abstract sentences
 validation/sample_strength.json
 validation/index_strength.html
+# 2026-12-09: English text of the strength validation units (article sentences translated now)
+validation/strength_items_en.json
+results/en_disagreements_internal.json

@@ -9,6 +9,9 @@ Papers (one document per PMID; a paper in two bundles is listed in both, criteri
 Round-3 export (2026-12-03): ../validation_codes_round3.csv (kept outside the repo: coder ids) is read when present,
   in place of validation/round3_codes.json. Papers: task P rows (q_a/q_b/q_c/q_bg). Articles: task A rows (pilot 30),
   derived_topic / derived_research; a field counts as human only when both coders agree, otherwise the rule decides.
+  2026-12-09: the 248-row export (P 153, A 95, all coding finished) replaces the 192-row one; the path can be set
+  with ROUND3_CSV=<path>. One rule for papers and articles: human majority of the coders who answered, a tie ->
+  the computer judgement, and for papers team rule T1 last (it overrides the vote, team rule 2026-12-03).
 Team rule T1 (gastric motility is not gastroparesis) is applied after the human majority as an adjudication rule:
   a GASTROPARESIS paper that collect_papers_full.motility_only() flags is not eligible, whatever the vote.
 Articles: screened set from screen_articles.py (provisional) unless human article codes exist
@@ -33,7 +36,13 @@ def clean_title(t):
  if t!=t0:t=re.sub(r'-[가-힣]{1,4}$','',t)
  t=re.sub(r'\s+[-|]\s+[^-|]{1,25}$','',t).strip()
  return t or t0
-ROUND3_CSV=REPO.parent/'validation_codes_round3.csv'
+import os
+ROUND3_CSV=pathlib.Path(os.environ.get('ROUND3_CSV') or REPO.parent/'validation_codes_round3.csv')
+def vote(values):
+ """Majority of the coders who answered; None on a tie or with no answer (the computer decides then)."""
+ c=collections.Counter(v for v in values if v).most_common()
+ if not c or (len(c)>1 and c[0][1]==c[1][1]):return None
+ return c[0][0]
 def _csv_rows(task):
  if not ROUND3_CSV.exists():return []
  return [r for r in csv.DictReader(open(ROUND3_CSV,encoding='utf-8-sig')) if r['task']==task]
@@ -96,22 +105,22 @@ def article_docs():
  pilot=collections.defaultdict(lambda:{'topic':collections.defaultdict(list),'research':[]})
  for r in _csv_rows('A'):
   if not r['derived_topic']:continue
-  pilot[r['pmid_or_article_id']]['topic'][r['group']].append(r['derived_topic'])
+  pilot[r['pmid_or_article_id']]['topic'][r['group']].append(r['derived_topic'])  # one row per coder and bundle
   pilot[r['pmid_or_article_id']]['research'].append((r['coder'],r['derived_research']))
  bodies={r['article_id']:r for r in json.loads((ROOT/'screening_internal.json').read_text(encoding='utf-8'))}
  chosen={}
  for x in S:
   h=hum.get(x['article_id']);pl=pilot.get(x['article_id'])
   if h:b=[g for g,v in h['topic'].items() if v=='yes'] if h.get('research')=='yes' else [];src='human'
-  elif pl:  # round-3 pilot: a field is human only when both coders agree; otherwise the screen decides
-   res=dict(pl['research']).values();res_h=next(iter(set(res))) if len(set(res))==1 and len(res)>=2 else None
+  elif pl:  # round-3 articles: human majority per field; a tie (or no answer) -> the screen decides
+   res_h=vote(list(dict(pl['research']).values()))   # one vote per coder (a coder has one row per bundle)
    research=(res_h=='yes') if res_h else x['research']['pass']
    b=[]
    for g,bv in x['bundles'].items():
-    t=pl['topic'].get(g,[]);t_h=t[0] if len(t)>=2 and len(set(t))==1 else None
+    t_h=vote(pl['topic'].get(g,[]))
     if (t_h=='yes') if t_h else bv['pass']:b.append(g)
    b=b if research else []
-   src='human_round3' if res_h and all(len(set(pl['topic'].get(g,[])))==1 and len(pl['topic'].get(g,[]))>=2 for g in x['bundles']) else 'human_round3_partial'
+   src='human_round3' if res_h and all(vote(pl['topic'].get(g,[])) for g in x['bundles']) else 'human_round3_partial'
   else:b=[g for g,v in x['bundles'].items() if v['pass']] if x['pass'] else [];src='screen'
   if b:chosen[x['article_id']]={'bundles':b,'source':src,'meta':x}
  rng=random.Random(SEED);keep=set();capped={}

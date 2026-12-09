@@ -19,9 +19,22 @@ the Korean lexicon (claims.py, config/lexicon_ko.yaml) and compared with the Eng
 translation: claim-filter agreement, strength agreement (Cohen's kappa), confusion table, LaBSE similarity.
 Disagreement mixes two things - translation shift and the difference between the two lexicons.
 
+2026-12-09 rerun (team plan, Notion "RQ1 주 자 정하기"): load_corpus() reads the selection of build_corpus.py
+(248-row human codes, team rules T1-T3, PubMed re-download) instead of the 12/05 dry-run lists; abstracts are the
+corpus' analysis sentences, articles the selected ones in article_translations.json.
+  bundles     main = merged: GASTROPARESIS + PANCREATITIS -> GI ("위장 부작용"); NAION and SUICIDALITY as they are.
+  RQ1         strength under three rulers (lex = English lexicon, svm / bert = Yu et al. 2019 classifiers inside the
+              same claim filter, strength_classifiers.py); the main ruler is chosen by the 5th-round validation
+              (score_strength_validation.py), the other two are sensitivity analyses.
+  RQ2         conditions, hedges and 'none' statements: English lexicon only (the classifiers know strength only).
+  RQ3         clusters once (TF-IDF + k-means); limitation by lexicon, strength per cluster under each ruler;
+              silhouette and Cramer's V with the merged bundles (silhouette does not depend on the bundles).
+  sensitivity no_gastroparesis (GASTROPARESIS removed), within_90_days (articles published 0-90 days after a main
+              paper of the same merged bundle), original_bundles (the four bundles, for V).
+
 Output: results/rq_en_results.json (numbers only), results/en_*.png when matplotlib is installed.
 """
-import collections, itertools, json, math, pathlib, random, re
+import collections, datetime, functools, itertools, json, math, pathlib, random, re
 
 import numpy as np
 from sklearn.cluster import KMeans
@@ -41,6 +54,88 @@ CONDS = claims_en.CONDITIONS
 # Team decision recorded in the 2026-12-03 report: the PET/CT case (41650160) is left out under T1.
 T1_TEAM = {'41650160'}
 T1 = re.compile(r'gastric\s+emptying|motility|residual\s+gastric|retained\s+gastric|gastric\s+content|transit', re.I)
+GI = 'GI'                      # 위장 부작용 = GASTROPARESIS + PANCREATITIS (main analysis, 2026-12-09)
+RULERS = ('lex', 'svm', 'bert')
+_CLF = {}                      # sentence -> {'svm': label, 'bert': label} (strength_classifiers.Classifiers)
+
+
+def merge_bundles(bundles, mode='merged'):
+    if mode == 'original':
+        return sorted(set(bundles))
+    return sorted({GI if b in ('GASTROPARESIS', 'PANCREATITIS') else b for b in bundles})
+
+
+def with_bundles(docs, mode='merged'):
+    return [{**d, 'bundles': merge_bundles(d['bundles_original'], mode)} for d in docs]
+
+
+def load_corpus():
+    """Selection of build_corpus.py: abstracts (analysis sentences) + the selected articles' translations."""
+    corp = json.loads((REPO / 'corpus' / 'corpus_internal.json').read_text(encoding='utf-8'))
+    tr = json.loads((ROOT / 'article_translations.json').read_text(encoding='utf-8'))
+    ids = [a['doc_id'] for a in corp['articles']]
+    by = collections.defaultdict(list)
+    for r in tr['rows']:
+        if r['article_id'] in set(ids):
+            by[r['article_id']].append(r)
+    docs, missing = [], []
+    for p in corp['papers']:
+        docs.append({'group': 'abstract', 'doc_id': p['pmid'], 'bundles_original': sorted(p['bundles']), 'date': p['date'], 'sentences': p['sentences_en']})
+    for a in corp['articles']:
+        rows = by.get(a['doc_id'])
+        if not rows:
+            missing.append(a['doc_id'])
+            continue
+        body = sorted((r for r in rows if r['unit'] == 'body'), key=lambda r: r['position'])
+        title = [r for r in rows if r['unit'] == 'title']
+        for grp, rs in (('body', body), ('title', title)):
+            docs.append({'group': grp, 'doc_id': a['doc_id'], 'bundles_original': sorted(a['bundles']), 'date': a['date'], 'label_source': a['label_source'],
+                         'sentences': [r['text_en'] for r in rs], 'rows': rs})
+    sel = [r for r in tr['rows'] if r['article_id'] in set(ids)]
+    meta = {'source': 'corpus/corpus_internal.json (build_corpus.py)', 'papers': {'n': len(corp['papers']), 'per_bundle': dict(collections.Counter(b for p in corp['papers'] for b in p['bundles']))},
+            'articles': {'selected': len(ids), 'with_translation': len(ids) - len(missing), 'missing_translation': missing,
+                         'per_bundle': dict(collections.Counter(b for a in corp['articles'] for b in a['bundles'])),
+                         'label_source': dict(collections.Counter(a['label_source'] for a in corp['articles'])),
+                         'translation': {k: tr.get(k) for k in ('method', 'systems', 'date', 'device')}}}
+    return docs, meta, {**tr, 'rows': sel}
+
+
+def prepare_classifiers(docs, models=None):
+    """SVM / BERT label for every sentence once (the rulers are fixed models, see strength_classifiers.py)."""
+    import strength_classifiers as SC
+    texts = sorted({s for d in docs for s in d['sentences'] if s not in _CLF})
+    if not texts:
+        return
+    clf = SC.Classifiers(models or SC.MODELS)
+    pred = clf.predict(texts)
+    for k, t in enumerate(texts):
+        _CLF[t] = {r: pred[r][k] for r in pred}
+
+
+def drop_gastroparesis(docs):
+    out = []
+    for d in docs:
+        bo = [b for b in d['bundles_original'] if b != 'GASTROPARESIS']
+        if bo:
+            out.append({**d, 'bundles_original': bo})
+    return out
+
+
+def within_days(docs, days=90, mode='merged'):
+    """Abstracts all; articles only if published 0-`days` days after a main paper of the same (merged) bundle."""
+    day = lambda x: datetime.date.fromisoformat(str(x)[:10])
+    papers = collections.defaultdict(list)
+    for d in docs:
+        if d['group'] == 'abstract':
+            for b in merge_bundles(d['bundles_original'], mode):
+                papers[b].append(day(d['date']))
+    keep = lambda d: any(0 <= (day(d['date']) - p).days <= days for b in merge_bundles(d['bundles_original'], mode) for p in papers[b])
+    return [d for d in docs if d['group'] == 'abstract' or keep(d)]
+
+
+@functools.lru_cache(maxsize=None)
+def _code1(s, key):
+    return claims_en.code_sentence(s, **dict(key))
 
 
 def load():
@@ -81,10 +176,16 @@ def load():
     return docs, meta, tr
 
 
-def code(docs, **kw):
+def code(docs, ruler='lex', **kw):
+    """English lexicon on every sentence (claim filter, strength, hedges, conditions). ruler svm / bert: the strength of
+    a claim sentence is the classifier's label instead ('no_statement' -> uncoded); everything else stays lexicon."""
+    key = tuple(sorted(kw.items()))
     out = []
     for d in docs:
-        c = [claims_en.code_sentence(s, **kw) for s in d['sentences']]
+        c = [_code1(s, key) for s in d['sentences']]
+        if ruler != 'lex':
+            c = [dict(x, strength=(_CLF[s][ruler] if x['is_claim'] and _CLF[s][ruler] != 'no_statement' else None), lexicon_strength=x['strength'])
+                 for x, s in zip(c, d['sentences'])]
         out.append({**d, 'coded': c})
     return out
 
@@ -142,10 +243,10 @@ def chi2(table):
     return {'chi2': round(float(c), 2), 'df': int(df), 'p': round(float(p), 4), 'min_expected': round(float(_.min()), 2)}
 
 
-def rq1(docs, rng):
+def rq1(docs, rng, ruler='lex'):
     out = {}
     for name, kw in (('narrow', {}), ('broad', {'broad_drug': True, 'broad_outcome': True})):
-        cd = code(docs, **kw)
+        cd = code(docs, ruler, **kw)
         g = {grp: [d for d in cd if d['group'] == grp] for grp in ('abstract', 'body', 'title')}
         res = {grp: shares(v) for grp, v in g.items()}
         for grp, v in g.items():
@@ -172,6 +273,7 @@ def mcnemar(b, c):
 
 def rq2(docs):
     cd = code(docs)
+    bundles = sorted({b for d in docs for b in d['bundles']})
     out = {}
     for field in ('conditions', 'conditions_ext'):
         cats = CONDS + (['population_specific'] if field == 'conditions' else [])
@@ -180,7 +282,7 @@ def rq2(docs):
         for grp in ('abstract', 'body', 'title'):
             ds = [d for d in cd if d['group'] == grp]
             res['overall'][grp] = {'n': len(ds), **{k: sum(has(d, k) for d in ds) for k in cats}}
-            for b in BUNDLES:
+            for b in bundles:
                 bs = [d for d in ds if b in d['bundles']]
                 res['per_bundle'].setdefault(b, {})[grp] = {'n': len(bs), **{k: sum(has(d, k) for d in bs) for k in cats}}
         body = {d['doc_id']: d for d in cd if d['group'] == 'body'}
@@ -208,8 +310,9 @@ def cramers_v(table):
     return round(float(math.sqrt(c / (t.sum() * (min(t.shape) - 1)))), 2)
 
 
-def rq3(docs, field='conditions'):
+def rq3(docs, field='conditions', rulers=('lex',)):
     body = [d for d in code(docs) if d['group'] == 'body']
+    by_ruler = {r: {d['doc_id']: d['coded'] for d in code([x for x in docs if x['group'] == 'body'], r)} for r in rulers}
     primary = [d['bundles'][0] if len(d['bundles']) == 1 else '+'.join(sorted(d['bundles'])) for d in body]
     out = {'n': len(body), 'bundle_labels': dict(collections.Counter(primary))}
     for name, prep in (('full_text', lambda t: t), ('topic_words_removed', lambda t: STOP_TOPIC.sub(' ', t))):
@@ -230,9 +333,15 @@ def rq3(docs, field='conditions'):
             members = [d for d, l in zip(body, km.labels_) if l == c]
             cl = [x for d in members for x in d['coded'] if x['is_claim']]
             cnt = collections.Counter(x['strength'] or 'uncoded' for x in cl)
+            strength = {}
+            for r in rulers:
+                cr = [x for d in members for x in by_ruler[r][d['doc_id']] if x['is_claim']]
+                cc = collections.Counter(x['strength'] or 'uncoded' for x in cr)
+                strength[r] = {'claims': len(cr), **{s_: cc.get(s_, 0) for s_ in S4 + ['uncoded']}}
             clusters.append({'cluster': c, 'n': len(members), 'top_terms': terms[np.argsort(-km.cluster_centers_[c])[:10]].tolist(),
                              'bundles': dict(collections.Counter(p for p, l in zip(primary, km.labels_) if l == c)),
-                             'claims': len(cl), **{s: cnt.get(s, 0) for s in S4 + ['uncoded']},
+                             'claims': len(cl), **{s_: cnt.get(s_, 0) for s_ in S4 + ['uncoded']}, 'strength_by_ruler': strength,
+                             'hedge_claims': sum(bool(x['hedges']) for x in cl),
                              'conditions_docs': {kk: sum(any(x[field].get(kk) for x in d['coded']) for d in members) for kk in CONDS}})
         cv = CountVectorizer(stop_words='english', min_df=2, max_df=0.9, token_pattern=r'(?u)\b[a-zA-Z][a-zA-Z-]{2,}\b')
         C = cv.fit_transform(texts)
@@ -325,9 +434,26 @@ def sumner_unit(docs, lead=2):
     return out
 
 
-def main():
+def summary(docs, field, rulers=RULERS, full=True):
+    """RQ1 under every ruler, RQ2 (lexicon), RQ3 (clusters once, strength per ruler)."""
+    n = {g: sum(1 for d in docs if d['group'] == g) for g in ('abstract', 'body', 'title')}
+    out = {'n_docs': n, 'per_bundle': {g: dict(collections.Counter(b for d in docs if d['group'] == g for b in d['bundles'])) for g in ('abstract', 'body')},
+           'rq1': {r: rq1(docs, random.Random(SEED), r) for r in rulers}}
+    out['rq2'] = rq2(docs) if full else {f: rq2(docs)[f]['overall'] for f in ('conditions', 'conditions_ext')}
+    out['rq3'] = rq3(docs, field, rulers)
+    return out
+
+
+def main_legacy():
+    """The 12/05 dry run (load() on the 58 computer-passed articles); kept for the record, needs its input files."""
     rng = random.Random(SEED)
     docs, meta, tr = load()
+    return docs, meta, tr, rng
+
+
+def main():
+    docs0, meta, tr = load_corpus()
+    prepare_classifiers(docs0)
     pres, examples = preservation(tr)
     # Rule fixed before the article results were seen (docs/translation_method.md section 4): the English condition
     # lexicon that agrees better (document-level kappa) with the Korean lexicon on the Korean source is the main one.
@@ -335,27 +461,38 @@ def main():
     wins = sum((cd[k]['conditions_ext']['kappa'] or 0) > (cd[k]['conditions']['kappa'] or 0) for k in cd if k != 'n_docs') - \
         sum((cd[k]['conditions_ext']['kappa'] or 0) < (cd[k]['conditions']['kappa'] or 0) for k in cd if k != 'n_docs')
     field = 'conditions_ext' if wins > 0 else 'conditions'
-    # Sensitivity: the first MADLAD beam instead of the LaBSE-selected candidate.
+    docs = with_bundles(docs0, 'merged')
+    res = {'meta': meta, 'bundles_main': 'merged (GI = GASTROPARESIS + PANCREATITIS)', 'rulers': {'lex': 'English lexicon (claims_en)', 'svm': 'Yu 2019 SVM in the claim filter', 'bert': 'Yu 2019 BERT in the claim filter'},
+           'main_ruler': 'decided by the 5th-round validation (score_strength_validation.py rq1_ruler_choice); all three reported',
+           'main_condition_lexicon': field, 'preservation': pres, 'main': summary(docs, field)}
+    # Sensitivity: the first MADLAD beam instead of the LaBSE-selected candidate (lexicon).
     first_beam = [d if d['group'] == 'abstract' else {**d, 'sentences': [r['text_en_baseline'] for r in d['rows']]} for d in docs]
-    fb = rq1(first_beam, rng)
-    # Sensitivity: the optional effect-measure rule of claims_en (N-fold form, ratio form, both). Not the main run.
+    fb = rq1(first_beam, random.Random(SEED))
+    res['sensitivity_first_beam'] = {f: {g: {k: v for k, v in fb[f][g].items() if k != 'ci'} for g in ('abstract', 'body', 'title')} | {'tests': fb[f]['tests'], 'body_minus_abstract': fb[f]['body_minus_abstract']} for f in fb}
+    # Sensitivity: the optional effect-measure rule of claims_en (lexicon only).
     em = {}
     for name, forms in (('nfold_only', ('nfold',)), ('ratio_only', ('ratio',)), ('both', ('nfold', 'ratio'))):
         em[name] = {}
         for filt, kw in (('narrow', {}), ('broad', {'broad_drug': True, 'broad_outcome': True})):
-            cd = code(docs, effect_measure_rule=True, forms=forms, **kw)
-            sh = {g: shares([d for d in cd if d['group'] == g]) for g in ('abstract', 'body', 'title')}
+            cdx = code(docs, effect_measure_rule=True, forms=forms, **kw)
+            sh = {g: shares([d for d in cdx if d['group'] == g]) for g in ('abstract', 'body', 'title')}
             for g in sh:
-                sh[g]['filled_by_rule'] = sum(c['by_effect_measure_rule'] for d in cd if d['group'] == g for c in d['coded'] if c['is_claim'])
+                sh[g]['filled_by_rule'] = sum(c['by_effect_measure_rule'] for d in cdx if d['group'] == g for c in d['coded'] if c['is_claim'])
             em[name][filt] = {**sh, 'abstract_vs_body': chi2([[sh[g][k] for k in S4 + ['uncoded']] for g in ('abstract', 'body')])}
-    res = {'meta': meta, 'main_condition_lexicon': field, 'rq1': rq1(docs, rng), 'rq2': rq2(docs), 'rq3': rq3(docs, field), 'preservation': pres, 'sensitivity_effect_measure': em, 'exploratory_sumner_unit': sumner_unit(docs),
-           'sensitivity_first_beam': {'rq1': {f: {g: {k: v for k, v in fb[f][g].items() if k != 'ci'} for g in ('body', 'title')} | {'tests': fb[f]['tests'], 'body_minus_abstract': fb[f]['body_minus_abstract']} for f in fb},
-                                      'rq2': {f: rq2(first_beam)[f]['overall'] for f in ('conditions', 'conditions_ext')}}}
+    res['sensitivity_effect_measure'] = em
+    res['exploratory_sumner_unit'] = sumner_unit(docs)
+    res['sensitivity'] = {'no_gastroparesis': summary(with_bundles(drop_gastroparesis(docs0), 'merged'), field, full=False),
+                          'within_90_days': summary(within_days(docs0, 90), field, full=False),
+                          'original_bundles': summary(with_bundles(docs0, 'original'), field, full=False)}
     out = REPO / 'results'
     out.mkdir(exist_ok=True)
     (out / 'rq_en_results.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')
     (out / 'en_disagreements_internal.json').write_text(json.dumps(examples, ensure_ascii=False, indent=1), encoding='utf-8')   # article text: not committed
-    print(json.dumps({'meta': meta, 'rq1_narrow': {g: {k: v for k, v in res['rq1']['narrow'][g].items() if k != 'ci'} for g in ('abstract', 'body', 'title')}}, ensure_ascii=False, indent=1))
+    m = res['main']
+    print(json.dumps({'meta': {k: v for k, v in meta.items() if k != 'articles'} | {'articles': {k: v for k, v in meta['articles'].items() if k != 'missing_translation'}},
+                      'n_docs': m['n_docs'], 'rq1_narrow': {r: {g: {k: v for k, v in m['rq1'][r]['narrow'][g].items() if k != 'ci'} for g in ('abstract', 'body')} | {'abstract_vs_body': m['rq1'][r]['narrow']['tests']['abstract_vs_body']} for r in RULERS},
+                      'rq3_silhouette_V': {k: (m['rq3'][k]['k'], max(m['rq3'][k]['silhouette_by_k'].values()), m['rq3'][k]['cramers_v_cluster_x_bundle']) for k in ('full_text', 'topic_words_removed')}},
+                     ensure_ascii=False, indent=1))
     return res
 
 
