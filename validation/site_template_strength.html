@@ -247,7 +247,7 @@ function setSave(t,err){const s=$('#save');s.textContent=t;s.classList.toggle('e
 function scheduleSave(){dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(flush,700);setSave('저장 대기')}
 async function flush(){
  if(saving||!dirty)return;saving=true;dirty=false;
- const body={slot:state.slot,answers:state.answers,updatedAt:new Date().toISOString()};
+ const body={slot:state.slot,answers:state.answers,updatedAt:new Date().toISOString()};state.lastSaved=body.updatedAt;
  try{
   if(state.db&&state.uid){await state.db.doc('codes/'+state.uid).set(body);setSave('저장됨 · 팀 공유')}
   else{store(LS+'-local',body);setSave('저장됨 · 이 브라우저')}
@@ -265,14 +265,17 @@ async function init(){
  if(db&&state.uid){
   state.db=db;state.mode='db';
   const doc=await db.doc('codes/'+state.uid).get().catch(()=>null);
-  if(doc&&doc.exists){const d=doc.data();state.answers={...state.answers,...(d.answers||{})};state.slot=d.slot||state.slot}
+  if(doc&&doc.exists){const d=doc.data();state.answers={...state.answers,...(d.answers||{})};state.slot=d.slot||state.slot;state.lastSaved=d.updatedAt||''}
   else if(Object.keys(state.answers).length||state.slot){dirty=true;flush()}
   setSave('팀 공유 저장');
   db.collection('codes').onSnapshot(snap=>{
-   state.others={};snap.docs.forEach(d=>{if(d.id!==state.uid)state.others[d.id]=d.data()});
+   /* own doc too (2026-12-09): an answer changed in another tab or on another device is taken in when it is newer than
+      this tab's last save and this tab has nothing unsaved; before, only other coders' docs were read, so results here went stale */
+   let own=false;state.others={};snap.docs.forEach(d=>{if(d.id!==state.uid){state.others[d.id]=d.data();return}
+    const v=d.data()||{};if(!dirty&&!saving&&v.updatedAt&&v.updatedAt>(state.lastSaved||'')){state.answers={...state.answers,...(v.answers||{})};if(v.slot)state.slot=v.slot;state.lastSaved=v.updatedAt;own=true}});
    const ids=Object.keys(state.others);
    if(user&&ids.length)user.profiles(ids).then(ps=>{for(const k in ps)state.names[k]=ps[k].name||'팀원';if(['guide','results'].includes(state.tab))render()}).catch(()=>{});
-   if(['guide','results'].includes(state.tab))render();
+   if(['guide','results'].includes(state.tab)||own&&!(document.activeElement&&document.activeElement.id==='note'))render();
   },e=>setSave('공유 데이터 연결 끊김',true));
  }
  render();
