@@ -1,0 +1,2268 @@
+{
+ "seed": 20261210,
+ "population": {
+  "candidates_not_duplicate": 845,
+  "with_body": 546,
+  "fetch_status": {
+   "body_extracted": 546,
+   "robots_disallowed": 265,
+   "failed": 20,
+   "body_fallback_only": 11,
+   "not_fetched": 1,
+   "insufficient_text": 2
+  },
+  "by_type_candidates": {
+   "기획·해설": 281,
+   "기업·시장": 129,
+   "소송": 43,
+   "연구 보도": 166,
+   "규제기관": 226
+  },
+  "by_type_with_body": {
+   "기획·해설": 168,
+   "기업·시장": 74,
+   "연구 보도": 105,
+   "소송": 32,
+   "규제기관": 167
+  },
+  "by_bundle_with_body": {
+   "GI": 237,
+   "GI+SUICIDALITY": 50,
+   "SUICIDALITY": 102,
+   "NAION": 81,
+   "GI+NAION": 23,
+   "NONE": 47,
+   "NAION+SUICIDALITY": 3,
+   "GI+NAION+SUICIDALITY": 3
+  }
+ },
+ "lexicon_overlap_check": {
+  "limitation_entries_matching_a_type_cue": []
+ },
+ "A_type_table": {
+  "rows": [
+   {
+    "type": "judicial_action",
+    "label": "소송",
+    "articles": 32,
+    "claim_sentences": 108,
+    "coded_claim_sentences": 50,
+    "direct": 7,
+    "direct_share_of_claim_sentences": 0.065,
+    "direct_share_of_coded_claims": 0.14,
+    "hedged_share_of_claim_sentences": 0.213,
+    "articles_with_coded_claim": 22,
+    "population_articles": 15,
+    "dose_articles": 5,
+    "duration_articles": 6,
+    "design_articles": 14,
+    "limitation_articles": 15,
+    "population_share": 0.469,
+    "dose_share": 0.156,
+    "duration_share": 0.188,
+    "design_share": 0.438,
+    "limitation_share": 0.469,
+    "median_eojeol": 311
+   },
+   {
+    "type": "research_report_released",
+    "label": "연구 보도",
+    "articles": 105,
+    "claim_sentences": 226,
+    "coded_claim_sentences": 136,
+    "direct": 17,
+    "direct_share_of_claim_sentences": 0.075,
+    "direct_share_of_coded_claims": 0.125,
+    "hedged_share_of_claim_sentences": 0.265,
+    "articles_with_coded_claim": 66,
+    "population_articles": 64,
+    "dose_articles": 26,
+    "duration_articles": 62,
+    "design_articles": 65,
+    "limitation_articles": 43,
+    "population_share": 0.61,
+    "dose_share": 0.248,
+    "duration_share": 0.59,
+    "design_share": 0.619,
+    "limitation_share": 0.41,
+    "median_eojeol": 307
+   },
+   {
+    "type": "other_or_enterprise",
+    "label": "기획·해설",
+    "articles": 168,
+    "claim_sentences": 156,
+    "coded_claim_sentences": 93,
+    "direct": 11,
+    "direct_share_of_claim_sentences": 0.071,
+    "direct_share_of_coded_claims": 0.118,
+    "hedged_share_of_claim_sentences": 0.269,
+    "articles_with_coded_claim": 51,
+    "population_articles": 102,
+    "dose_articles": 63,
+    "duration_articles": 107,
+    "design_articles": 94,
+    "limitation_articles": 36,
+    "population_share": 0.607,
+    "dose_share": 0.375,
+    "duration_share": 0.637,
+    "design_share": 0.56,
+    "limitation_share": 0.214,
+    "median_eojeol": 455
+   },
+   {
+    "type": "govt_agency_action",
+    "label": "규제기관",
+    "articles": 167,
+    "claim_sentences": 311,
+    "coded_claim_sentences": 185,
+    "direct": 23,
+    "direct_share_of_claim_sentences": 0.074,
+    "direct_share_of_coded_claims": 0.124,
+    "hedged_share_of_claim_sentences": 0.257,
+    "articles_with_coded_claim": 79,
+    "population_articles": 92,
+    "dose_articles": 56,
+    "duration_articles": 84,
+    "design_articles": 118,
+    "limitation_articles": 32,
+    "population_share": 0.551,
+    "dose_share": 0.335,
+    "duration_share": 0.503,
+    "design_share": 0.707,
+    "limitation_share": 0.192,
+    "median_eojeol": 288
+   },
+   {
+    "type": "newsmaker_action_nongovt",
+    "label": "기업·시장",
+    "articles": 74,
+    "claim_sentences": 55,
+    "coded_claim_sentences": 33,
+    "direct": 4,
+    "direct_share_of_claim_sentences": 0.073,
+    "direct_share_of_coded_claims": 0.121,
+    "hedged_share_of_claim_sentences": 0.418,
+    "articles_with_coded_claim": 27,
+    "population_articles": 37,
+    "dose_articles": 34,
+    "duration_articles": 45,
+    "design_articles": 42,
+    "limitation_articles": 8,
+    "population_share": 0.5,
+    "dose_share": 0.459,
+    "duration_share": 0.608,
+    "design_share": 0.568,
+    "limitation_share": 0.108,
+    "median_eojeol": 375
+   }
+  ],
+  "limitation_chi2": {
+   "chi2": 34.91131259094914,
+   "p": 4.844336318851044e-07,
+   "dof": 4.0
+  },
+  "limitation_cramers_v": 0.253,
+  "direct_chi2_sentence_level": {
+   "chi2": 0.13880287675374575,
+   "p": 0.9977002985608387,
+   "dof": 4.0
+  },
+  "direct_test": {
+   "articles_with_claim_sentence": 301,
+   "chi2": 0.14,
+   "permutation_p_articles_as_units": 0.9982003599280144
+  },
+  "limitation_on_coarser_types": {
+   "research_vs_rest": {
+    "groups": {
+     "rest": {
+      "limitation": 91,
+      "articles": 441,
+      "share": 0.206
+     },
+     "research": {
+      "limitation": 43,
+      "articles": 105,
+      "share": 0.41
+     }
+    },
+    "chi2": 18.9,
+    "dof": 1,
+    "p": 1.37452689591146e-05,
+    "cramers_v": 0.186
+   },
+   "company_and_feature_merged": {
+    "groups": {
+     "company_or_feature": {
+      "limitation": 44,
+      "articles": 242,
+      "share": 0.182
+     },
+     "research_report_released": {
+      "limitation": 43,
+      "articles": 105,
+      "share": 0.41
+     },
+     "judicial_action": {
+      "limitation": 15,
+      "articles": 32,
+      "share": 0.469
+     },
+     "govt_agency_action": {
+      "limitation": 32,
+      "articles": 167,
+      "share": 0.192
+     }
+    },
+    "chi2": 31.78,
+    "dof": 3,
+    "p": 5.811822709061157e-07,
+    "cramers_v": 0.241
+   },
+   "research_and_lawsuit_vs_other_three": {
+    "groups": {
+     "agency_company_feature": {
+      "limitation": 76,
+      "articles": 409,
+      "share": 0.186
+     },
+     "research_or_lawsuit": {
+      "limitation": 58,
+      "articles": 137,
+      "share": 0.423
+     }
+    },
+    "chi2": 31.27,
+    "dof": 1,
+    "p": 2.247308882711071e-08,
+    "cramers_v": 0.239
+   },
+   "three_way_research_institution_media": {
+    "groups": {
+     "company_or_feature": {
+      "limitation": 44,
+      "articles": 242,
+      "share": 0.182
+     },
+     "research": {
+      "limitation": 43,
+      "articles": 105,
+      "share": 0.41
+     },
+     "court_or_regulator": {
+      "limitation": 47,
+      "articles": 199,
+      "share": 0.236
+     }
+    },
+    "chi2": 20.65,
+    "dof": 2,
+    "p": 3.285471971942662e-05,
+    "cramers_v": 0.194
+   }
+  }
+ },
+ "A_type_table_whole_body_only": {
+  "rows": [
+   {
+    "type": "judicial_action",
+    "label": "소송",
+    "articles": 24,
+    "claim_sentences": 75,
+    "coded_claim_sentences": 36,
+    "direct": 6,
+    "direct_share_of_claim_sentences": 0.08,
+    "direct_share_of_coded_claims": 0.167,
+    "hedged_share_of_claim_sentences": 0.2,
+    "articles_with_coded_claim": 18,
+    "population_articles": 12,
+    "dose_articles": 5,
+    "duration_articles": 5,
+    "design_articles": 11,
+    "limitation_articles": 11,
+    "population_share": 0.5,
+    "dose_share": 0.208,
+    "duration_share": 0.208,
+    "design_share": 0.458,
+    "limitation_share": 0.458,
+    "median_eojeol": 349
+   },
+   {
+    "type": "research_report_released",
+    "label": "연구 보도",
+    "articles": 69,
+    "claim_sentences": 157,
+    "coded_claim_sentences": 100,
+    "direct": 13,
+    "direct_share_of_claim_sentences": 0.083,
+    "direct_share_of_coded_claims": 0.13,
+    "hedged_share_of_claim_sentences": 0.248,
+    "articles_with_coded_claim": 47,
+    "population_articles": 43,
+    "dose_articles": 18,
+    "duration_articles": 37,
+    "design_articles": 40,
+    "limitation_articles": 27,
+    "population_share": 0.623,
+    "dose_share": 0.261,
+    "duration_share": 0.536,
+    "design_share": 0.58,
+    "limitation_share": 0.391,
+    "median_eojeol": 300
+   },
+   {
+    "type": "other_or_enterprise",
+    "label": "기획·해설",
+    "articles": 93,
+    "claim_sentences": 73,
+    "coded_claim_sentences": 44,
+    "direct": 5,
+    "direct_share_of_claim_sentences": 0.068,
+    "direct_share_of_coded_claims": 0.114,
+    "hedged_share_of_claim_sentences": 0.247,
+    "articles_with_coded_claim": 28,
+    "population_articles": 59,
+    "dose_articles": 38,
+    "duration_articles": 62,
+    "design_articles": 49,
+    "limitation_articles": 26,
+    "population_share": 0.634,
+    "dose_share": 0.409,
+    "duration_share": 0.667,
+    "design_share": 0.527,
+    "limitation_share": 0.28,
+    "median_eojeol": 494
+   },
+   {
+    "type": "govt_agency_action",
+    "label": "규제기관",
+    "articles": 109,
+    "claim_sentences": 185,
+    "coded_claim_sentences": 114,
+    "direct": 11,
+    "direct_share_of_claim_sentences": 0.059,
+    "direct_share_of_coded_claims": 0.096,
+    "hedged_share_of_claim_sentences": 0.249,
+    "articles_with_coded_claim": 50,
+    "population_articles": 63,
+    "dose_articles": 40,
+    "duration_articles": 58,
+    "design_articles": 76,
+    "limitation_articles": 21,
+    "population_share": 0.578,
+    "dose_share": 0.367,
+    "duration_share": 0.532,
+    "design_share": 0.697,
+    "limitation_share": 0.193,
+    "median_eojeol": 301
+   },
+   {
+    "type": "newsmaker_action_nongovt",
+    "label": "기업·시장",
+    "articles": 53,
+    "claim_sentences": 46,
+    "coded_claim_sentences": 26,
+    "direct": 4,
+    "direct_share_of_claim_sentences": 0.087,
+    "direct_share_of_coded_claims": 0.154,
+    "hedged_share_of_claim_sentences": 0.413,
+    "articles_with_coded_claim": 20,
+    "population_articles": 27,
+    "dose_articles": 27,
+    "duration_articles": 35,
+    "design_articles": 33,
+    "limitation_articles": 5,
+    "population_share": 0.509,
+    "dose_share": 0.509,
+    "duration_share": 0.66,
+    "design_share": 0.623,
+    "limitation_share": 0.094,
+    "median_eojeol": 388
+   }
+  ],
+  "limitation_chi2": {
+   "chi2": 21.474361900339538,
+   "p": 0.00025495607358407544,
+   "dof": 4.0
+  },
+  "limitation_cramers_v": 0.248,
+  "direct_chi2_sentence_level": {
+   "chi2": 0.9351600899742313,
+   "p": 0.9194632265459105,
+   "dof": 4.0
+  }
+ },
+ "B_type_x_bundle": {
+  "all_candidates_labels_only": {
+   "n": 845,
+   "rows": [
+    "govt_agency_action",
+    "judicial_action",
+    "newsmaker_action_nongovt",
+    "other_or_enterprise",
+    "research_report_released"
+   ],
+   "cols": [
+    "GI",
+    "GI+NAION",
+    "GI+NAION+SUICIDALITY",
+    "GI+SUICIDALITY",
+    "NAION",
+    "NAION+SUICIDALITY",
+    "NONE",
+    "SUICIDALITY"
+   ],
+   "table": [
+    [
+     94,
+     13,
+     2,
+     20,
+     28,
+     1,
+     18,
+     50
+    ],
+    [
+     3,
+     4,
+     0,
+     2,
+     25,
+     0,
+     1,
+     8
+    ],
+    [
+     91,
+     1,
+     1,
+     14,
+     3,
+     0,
+     7,
+     12
+    ],
+    [
+     131,
+     11,
+     1,
+     36,
+     11,
+     2,
+     45,
+     44
+    ],
+    [
+     54,
+     1,
+     2,
+     17,
+     51,
+     0,
+     10,
+     31
+    ]
+   ],
+   "cramers_v": 0.253,
+   "cramers_v_bias_corrected": 0.236,
+   "chi2": 215.71,
+   "dof": 28,
+   "p": 7.027165910397222e-31,
+   "permutation_mean_v": 0.09,
+   "permutation_p": 0.0004997501249375312,
+   "bootstrap_ci95": [
+    0.233,
+    0.296
+   ],
+   "adjusted_mutual_information": 0.069
+  },
+  "articles_with_body": {
+   "n": 546,
+   "rows": [
+    "govt_agency_action",
+    "judicial_action",
+    "newsmaker_action_nongovt",
+    "other_or_enterprise",
+    "research_report_released"
+   ],
+   "cols": [
+    "GI",
+    "GI+NAION",
+    "GI+NAION+SUICIDALITY",
+    "GI+SUICIDALITY",
+    "NAION",
+    "NAION+SUICIDALITY",
+    "NONE",
+    "SUICIDALITY"
+   ],
+   "table": [
+    [
+     68,
+     11,
+     0,
+     15,
+     20,
+     1,
+     15,
+     37
+    ],
+    [
+     2,
+     4,
+     0,
+     2,
+     17,
+     0,
+     0,
+     7
+    ],
+    [
+     59,
+     1,
+     1,
+     3,
+     2,
+     0,
+     3,
+     5
+    ],
+    [
+     76,
+     7,
+     1,
+     21,
+     7,
+     2,
+     21,
+     33
+    ],
+    [
+     32,
+     0,
+     1,
+     9,
+     35,
+     0,
+     8,
+     20
+    ]
+   ],
+   "cramers_v": 0.263,
+   "cramers_v_bias_corrected": 0.238,
+   "chi2": 151.24,
+   "dof": 28,
+   "p": 7.353239989818966e-19,
+   "permutation_mean_v": 0.112,
+   "permutation_p": 0.0004997501249375312,
+   "bootstrap_ci95": [
+    0.244,
+    0.318
+   ],
+   "adjusted_mutual_information": 0.075
+  },
+  "single_bundle_articles_only": {
+   "n": 420,
+   "rows": [
+    "govt_agency_action",
+    "judicial_action",
+    "newsmaker_action_nongovt",
+    "other_or_enterprise",
+    "research_report_released"
+   ],
+   "cols": [
+    "GI",
+    "NAION",
+    "SUICIDALITY"
+   ],
+   "table": [
+    [
+     68,
+     20,
+     37
+    ],
+    [
+     2,
+     17,
+     7
+    ],
+    [
+     59,
+     2,
+     5
+    ],
+    [
+     76,
+     7,
+     33
+    ],
+    [
+     32,
+     35,
+     20
+    ]
+   ],
+   "cramers_v": 0.362,
+   "cramers_v_bias_corrected": 0.35,
+   "chi2": 110.14,
+   "dof": 8,
+   "p": 3.560742505438588e-20,
+   "permutation_mean_v": 0.095,
+   "permutation_p": 0.0004997501249375312,
+   "bootstrap_ci95": [
+    0.316,
+    0.431
+   ],
+   "adjusted_mutual_information": 0.099
+  }
+ },
+ "C_kmeans": {
+  "full_text": {
+   "adverse_event_words_removed": false,
+   "vocabulary": 4139,
+   "silhouette_by_k": {
+    "2": 0.048,
+    "3": 0.048,
+    "4": 0.053,
+    "5": 0.05,
+    "6": 0.054,
+    "7": 0.059,
+    "8": 0.061
+   },
+   "silhouette_best_k": 8,
+   "silhouette_of_given_partitions": {
+    "type": 0.005,
+    "bundle": -0.008
+   },
+   "k5": {
+    "k": 5,
+    "cluster_sizes": [
+     198,
+     124,
+     115,
+     93,
+     16
+    ],
+    "cluster_x_bundle": {
+     "n": 546,
+     "rows": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "cols": [
+      "GI",
+      "GI+NAION",
+      "GI+NAION+SUICIDALITY",
+      "GI+SUICIDALITY",
+      "NAION",
+      "NAION+SUICIDALITY",
+      "NONE",
+      "SUICIDALITY"
+     ],
+     "table": [
+      [
+       92,
+       3,
+       0,
+       13,
+       0,
+       0,
+       0,
+       16
+      ],
+      [
+       102,
+       7,
+       3,
+       14,
+       2,
+       1,
+       40,
+       29
+      ],
+      [
+       0,
+       13,
+       0,
+       0,
+       78,
+       2,
+       0,
+       0
+      ],
+      [
+       15,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       28,
+       0,
+       0,
+       22,
+       1,
+       0,
+       7,
+       57
+      ]
+     ],
+     "cramers_v": 0.544,
+     "cramers_v_bias_corrected": 0.534,
+     "chi2": 645.51,
+     "dof": 28,
+     "p": 4.646463457421988e-118,
+     "permutation_mean_v": 0.111,
+     "permutation_p": 0.001996007984031936,
+     "bootstrap_ci95": [
+      0.529,
+      0.569
+     ],
+     "adjusted_mutual_information": 0.348
+    },
+    "cluster_x_type": {
+     "n": 546,
+     "rows": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "cols": [
+      "govt_agency_action",
+      "judicial_action",
+      "newsmaker_action_nongovt",
+      "other_or_enterprise",
+      "research_report_released"
+     ],
+     "table": [
+      [
+       54,
+       9,
+       30,
+       29,
+       2
+      ],
+      [
+       32,
+       4,
+       35,
+       106,
+       21
+      ],
+      [
+       29,
+       19,
+       2,
+       10,
+       33
+      ],
+      [
+       9,
+       0,
+       6,
+       1,
+       0
+      ],
+      [
+       43,
+       0,
+       1,
+       22,
+       49
+      ]
+     ],
+     "cramers_v": 0.336,
+     "cramers_v_bias_corrected": 0.326,
+     "chi2": 246.47,
+     "dof": 16,
+     "p": 2.7340160234699802e-43,
+     "permutation_mean_v": 0.084,
+     "permutation_p": 0.001996007984031936,
+     "bootstrap_ci95": [
+      0.308,
+      0.384
+     ],
+     "adjusted_mutual_information": 0.156
+    }
+   },
+   "best_k": {
+    "k": 8,
+    "cluster_sizes": [
+     151,
+     104,
+     86,
+     58,
+     57,
+     50,
+     24,
+     16
+    ],
+    "cluster_x_bundle": {
+     "n": 546,
+     "rows": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7"
+     ],
+     "cols": [
+      "GI",
+      "GI+NAION",
+      "GI+NAION+SUICIDALITY",
+      "GI+SUICIDALITY",
+      "NAION",
+      "NAION+SUICIDALITY",
+      "NONE",
+      "SUICIDALITY"
+     ],
+     "table": [
+      [
+       47,
+       13,
+       0,
+       17,
+       1,
+       0,
+       14,
+       12
+      ],
+      [
+       1,
+       0,
+       0,
+       7,
+       0,
+       0,
+       2,
+       48
+      ],
+      [
+       15,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       18,
+       0,
+       0,
+       6,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       30,
+       2,
+       0,
+       2,
+       0,
+       0,
+       0,
+       16
+      ],
+      [
+       0,
+       5,
+       0,
+       0,
+       79,
+       2,
+       0,
+       0
+      ],
+      [
+       73,
+       3,
+       3,
+       13,
+       1,
+       1,
+       31,
+       26
+      ],
+      [
+       53,
+       0,
+       0,
+       4,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "cramers_v": 0.458,
+     "cramers_v_bias_corrected": 0.447,
+     "chi2": 802.22,
+     "dof": 49,
+     "p": 8.008960033785953e-137,
+     "permutation_mean_v": 0.113,
+     "permutation_p": 0.001996007984031936,
+     "bootstrap_ci95": [
+      0.445,
+      0.509
+     ],
+     "adjusted_mutual_information": 0.356
+    },
+    "cluster_x_type": {
+     "n": 546,
+     "rows": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7"
+     ],
+     "cols": [
+      "govt_agency_action",
+      "judicial_action",
+      "newsmaker_action_nongovt",
+      "other_or_enterprise",
+      "research_report_released"
+     ],
+     "table": [
+      [
+       28,
+       1,
+       8,
+       31,
+       36
+      ],
+      [
+       39,
+       0,
+       0,
+       9,
+       10
+      ],
+      [
+       9,
+       0,
+       6,
+       1,
+       0
+      ],
+      [
+       1,
+       0,
+       1,
+       10,
+       12
+      ],
+      [
+       17,
+       9,
+       9,
+       14,
+       1
+      ],
+      [
+       22,
+       19,
+       2,
+       9,
+       34
+      ],
+      [
+       22,
+       3,
+       28,
+       86,
+       12
+      ],
+      [
+       29,
+       0,
+       20,
+       8,
+       0
+      ]
+     ],
+     "cramers_v": 0.376,
+     "cramers_v_bias_corrected": 0.36,
+     "chi2": 308.24,
+     "dof": 28,
+     "p": 5.6450395737464876e-49,
+     "permutation_mean_v": 0.112,
+     "permutation_p": 0.001996007984031936,
+     "bootstrap_ci95": [
+      0.35,
+      0.423
+     ],
+     "adjusted_mutual_information": 0.158
+    }
+   }
+  },
+  "adverse_event_words_removed": {
+   "adverse_event_words_removed": true,
+   "vocabulary": 4099,
+   "silhouette_by_k": {
+    "2": 0.039,
+    "3": 0.048,
+    "4": 0.041,
+    "5": 0.046,
+    "6": 0.051,
+    "7": 0.043,
+    "8": 0.052
+   },
+   "silhouette_best_k": 8,
+   "silhouette_of_given_partitions": {
+    "type": 0.007,
+    "bundle": -0.016
+   },
+   "k5": {
+    "k": 5,
+    "cluster_sizes": [
+     202,
+     176,
+     90,
+     61,
+     17
+    ],
+    "cluster_x_bundle": {
+     "n": 546,
+     "rows": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "cols": [
+      "GI",
+      "GI+NAION",
+      "GI+NAION+SUICIDALITY",
+      "GI+SUICIDALITY",
+      "NAION",
+      "NAION+SUICIDALITY",
+      "NONE",
+      "SUICIDALITY"
+     ],
+     "table": [
+      [
+       25,
+       10,
+       0,
+       21,
+       80,
+       2,
+       8,
+       56
+      ],
+      [
+       111,
+       8,
+       2,
+       18,
+       0,
+       1,
+       12,
+       24
+      ],
+      [
+       35,
+       1,
+       1,
+       5,
+       1,
+       0,
+       27,
+       20
+      ],
+      [
+       16,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       50,
+       4,
+       0,
+       5,
+       0,
+       0,
+       0,
+       2
+      ]
+     ],
+     "cramers_v": 0.382,
+     "cramers_v_bias_corrected": 0.366,
+     "chi2": 318.33,
+     "dof": 28,
+     "p": 5.520467612144831e-51,
+     "permutation_mean_v": 0.111,
+     "permutation_p": 0.001996007984031936,
+     "bootstrap_ci95": [
+      0.36,
+      0.424
+     ],
+     "adjusted_mutual_information": 0.199
+    },
+    "cluster_x_type": {
+     "n": 546,
+     "rows": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+     ],
+     "cols": [
+      "govt_agency_action",
+      "judicial_action",
+      "newsmaker_action_nongovt",
+      "other_or_enterprise",
+      "research_report_released"
+     ],
+     "table": [
+      [
+       67,
+       20,
+       4,
+       33,
+       78
+      ],
+      [
+       37,
+       10,
+       35,
+       81,
+       13
+      ],
+      [
+       14,
+       2,
+       18,
+       42,
+       14
+      ],
+      [
+       10,
+       0,
+       6,
+       1,
+       0
+      ],
+      [
+       39,
+       0,
+       11,
+       11,
+       0
+      ]
+     ],
+     "cramers_v": 0.299,
+     "cramers_v_bias_corrected": 0.287,
+     "chi2": 194.91,
+     "dof": 16,
+     "p": 8.438730801542446e-33,
+     "permutation_mean_v": 0.083,
+     "permutation_p": 0.001996007984031936,
+     "bootstrap_ci95": [
+      0.273,
+      0.342
+     ],
+     "adjusted_mutual_information": 0.129
+    }
+   },
+   "best_k": {
+    "k": 8,
+    "cluster_sizes": [
+     131,
+     95,
+     83,
+     79,
+     55,
+     53,
+     34,
+     16
+    ],
+    "cluster_x_bundle": {
+     "n": 546,
+     "rows": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7"
+     ],
+     "cols": [
+      "GI",
+      "GI+NAION",
+      "GI+NAION+SUICIDALITY",
+      "GI+SUICIDALITY",
+      "NAION",
+      "NAION+SUICIDALITY",
+      "NONE",
+      "SUICIDALITY"
+     ],
+     "table": [
+      [
+       62,
+       3,
+       2,
+       13,
+       0,
+       1,
+       6,
+       8
+      ],
+      [
+       15,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       3,
+       12,
+       0,
+       0,
+       43,
+       2,
+       1,
+       18
+      ],
+      [
+       30,
+       0,
+       0,
+       20,
+       37,
+       0,
+       8,
+       36
+      ],
+      [
+       33,
+       2,
+       0,
+       2,
+       0,
+       0,
+       0,
+       16
+      ],
+      [
+       19,
+       4,
+       0,
+       5,
+       0,
+       0,
+       4,
+       2
+      ],
+      [
+       49,
+       1,
+       0,
+       5,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       26,
+       1,
+       1,
+       4,
+       1,
+       0,
+       28,
+       22
+      ]
+     ],
+     "cramers_v": 0.334,
+     "cramers_v_bias_corrected": 0.316,
+     "chi2": 426.33,
+     "dof": 49,
+     "p": 1.2527662497448652e-61,
+     "permutation_mean_v": 0.113,
+     "permutation_p": 0.001996007984031936,
+     "bootstrap_ci95": [
+      0.321,
+      0.384
+     ],
+     "adjusted_mutual_information": 0.213
+    },
+    "cluster_x_type": {
+     "n": 546,
+     "rows": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7"
+     ],
+     "cols": [
+      "govt_agency_action",
+      "judicial_action",
+      "newsmaker_action_nongovt",
+      "other_or_enterprise",
+      "research_report_released"
+     ],
+     "table": [
+      [
+       9,
+       1,
+       16,
+       64,
+       5
+      ],
+      [
+       9,
+       0,
+       6,
+       1,
+       0
+      ],
+      [
+       48,
+       19,
+       0,
+       8,
+       4
+      ],
+      [
+       23,
+       0,
+       4,
+       22,
+       82
+      ],
+      [
+       17,
+       9,
+       9,
+       17,
+       1
+      ],
+      [
+       23,
+       1,
+       2,
+       7,
+       1
+      ],
+      [
+       23,
+       0,
+       22,
+       10,
+       0
+      ],
+      [
+       15,
+       2,
+       15,
+       39,
+       12
+      ]
+     ],
+     "cramers_v": 0.455,
+     "cramers_v_bias_corrected": 0.442,
+     "chi2": 452.35,
+     "dof": 28,
+     "p": 4.0898460401076694e-78,
+     "permutation_mean_v": 0.112,
+     "permutation_p": 0.001996007984031936,
+     "bootstrap_ci95": [
+      0.423,
+      0.501
+     ],
+     "adjusted_mutual_information": 0.213
+    }
+   }
+  }
+ },
+ "C_classifier_recovery": {
+  "majority_baseline_accuracy": 0.308,
+  "cue_words_removed": {
+   "accuracy": 0.663,
+   "macro_f1": 0.681,
+   "kappa": 0.554,
+   "f1_by_type": {
+    "소송": 0.862,
+    "연구 보도": 0.739,
+    "기획·해설": 0.614,
+    "규제기관": 0.706,
+    "기업·시장": 0.483
+   }
+  },
+  "cue_words_and_lead_removed": {
+   "accuracy": 0.599,
+   "macro_f1": 0.607,
+   "kappa": 0.468,
+   "f1_by_type": {
+    "소송": 0.786,
+    "연구 보도": 0.681,
+    "기획·해설": 0.588,
+    "규제기관": 0.629,
+    "기업·시장": 0.35
+   }
+  }
+ },
+ "D_limitation_adjusted": {
+  "reference_type": "연구 보도",
+  "bundle_levels": [
+   "GI",
+   "GI+NAION",
+   "GI+SUICIDALITY",
+   "NAION",
+   "NONE",
+   "OTHER_COMBINATION",
+   "SUICIDALITY"
+  ],
+  "type_only": {
+   "lr_chi2_for_type": 33.72,
+   "dof": 4,
+   "p": 8.497567509298117e-07,
+   "odds_ratio_vs_research": {
+    "소송": {
+     "or": 1.27,
+     "ci95": [
+      0.57,
+      2.82
+     ]
+    },
+    "기획·해설": {
+     "or": 0.39,
+     "ci95": [
+      0.23,
+      0.67
+     ]
+    },
+    "규제기관": {
+     "or": 0.34,
+     "ci95": [
+      0.2,
+      0.59
+     ]
+    },
+    "기업·시장": {
+     "or": 0.17,
+     "ci95": [
+      0.08,
+      0.4
+     ]
+    }
+   }
+  },
+  "plus_bundle": {
+   "lr_chi2_for_type": 17.14,
+   "dof": 4,
+   "p": 0.0018188568567490489,
+   "odds_ratio_vs_research": {
+    "소송": {
+     "or": 0.9,
+     "ci95": [
+      0.39,
+      2.06
+     ]
+    },
+    "기획·해설": {
+     "or": 0.46,
+     "ci95": [
+      0.26,
+      0.82
+     ]
+    },
+    "규제기관": {
+     "or": 0.36,
+     "ci95": [
+      0.21,
+      0.65
+     ]
+    },
+    "기업·시장": {
+     "or": 0.26,
+     "ci95": [
+      0.11,
+      0.62
+     ]
+    }
+   }
+  },
+  "plus_bundle_and_length": {
+   "lr_chi2_for_type": 24.21,
+   "dof": 4,
+   "p": 7.23279887720593e-05,
+   "odds_ratio_vs_research": {
+    "소송": {
+     "or": 0.84,
+     "ci95": [
+      0.35,
+      2.04
+     ]
+    },
+    "기획·해설": {
+     "or": 0.27,
+     "ci95": [
+      0.14,
+      0.51
+     ]
+    },
+    "규제기관": {
+     "or": 0.36,
+     "ci95": [
+      0.2,
+      0.65
+     ]
+    },
+    "기업·시장": {
+     "or": 0.18,
+     "ci95": [
+      0.07,
+      0.44
+     ]
+    }
+   }
+  },
+  "limitation_by_type_within_bundle": {
+   "GI": {
+    "소송": [
+     0,
+     2
+    ],
+    "연구 보도": [
+     10,
+     32
+    ],
+    "기획·해설": [
+     10,
+     76
+    ],
+    "규제기관": [
+     9,
+     68
+    ],
+    "기업·시장": [
+     5,
+     59
+    ]
+   },
+   "SUICIDALITY": {
+    "소송": [
+     0,
+     7
+    ],
+    "연구 보도": [
+     5,
+     20
+    ],
+    "기획·해설": [
+     12,
+     33
+    ],
+    "규제기관": [
+     9,
+     37
+    ],
+    "기업·시장": [
+     2,
+     5
+    ]
+   },
+   "NAION": {
+    "소송": [
+     13,
+     17
+    ],
+    "연구 보도": [
+     18,
+     35
+    ],
+    "기획·해설": [
+     2,
+     7
+    ],
+    "규제기관": [
+     3,
+     20
+    ],
+    "기업·시장": [
+     0,
+     2
+    ]
+   },
+   "GI+SUICIDALITY": {
+    "소송": [
+     0,
+     2
+    ],
+    "연구 보도": [
+     5,
+     9
+    ],
+    "기획·해설": [
+     5,
+     21
+    ],
+    "규제기관": [
+     2,
+     15
+    ],
+    "기업·시장": [
+     0,
+     3
+    ]
+   },
+   "NONE": {
+    "소송": [
+     0,
+     0
+    ],
+    "연구 보도": [
+     4,
+     8
+    ],
+    "기획·해설": [
+     4,
+     21
+    ],
+    "규제기관": [
+     3,
+     15
+    ],
+    "기업·시장": [
+     0,
+     3
+    ]
+   },
+   "GI+NAION": {
+    "소송": [
+     2,
+     4
+    ],
+    "연구 보도": [
+     0,
+     0
+    ],
+    "기획·해설": [
+     2,
+     7
+    ],
+    "규제기관": [
+     6,
+     11
+    ],
+    "기업·시장": [
+     0,
+     1
+    ]
+   }
+  }
+ },
+ "E_rule_robustness": {
+  "stored_label_vs_v1_rule_on_todays_body": {
+   "n": 546,
+   "agree": 502,
+   "accuracy": 0.919,
+   "kappa": 0.893,
+   "rows_a_cols_b": [
+    [
+     31,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     103,
+     2,
+     0,
+     0
+    ],
+    [
+     0,
+     10,
+     139,
+     11,
+     8
+    ],
+    [
+     0,
+     2,
+     4,
+     160,
+     1
+    ],
+    [
+     0,
+     1,
+     3,
+     1,
+     69
+    ]
+   ],
+   "order": [
+    "소송",
+    "연구 보도",
+    "기획·해설",
+    "규제기관",
+    "기업·시장"
+   ]
+  },
+  "stored_label_vs_v3_rule": {
+   "n": 546,
+   "agree": 492,
+   "accuracy": 0.901,
+   "kappa": 0.869,
+   "rows_a_cols_b": [
+    [
+     31,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     92,
+     12,
+     1,
+     0
+    ],
+    [
+     0,
+     9,
+     140,
+     11,
+     8
+    ],
+    [
+     0,
+     2,
+     4,
+     160,
+     1
+    ],
+    [
+     0,
+     1,
+     3,
+     1,
+     69
+    ]
+   ],
+   "order": [
+    "소송",
+    "연구 보도",
+    "기획·해설",
+    "규제기관",
+    "기업·시장"
+   ]
+  },
+  "type_table_under_v3_rule": {
+   "rows": [
+    {
+     "type": "judicial_action",
+     "label": "소송",
+     "articles": 31,
+     "claim_sentences": 100,
+     "coded_claim_sentences": 46,
+     "direct": 6,
+     "direct_share_of_claim_sentences": 0.06,
+     "direct_share_of_coded_claims": 0.13,
+     "hedged_share_of_claim_sentences": 0.19,
+     "articles_with_coded_claim": 21,
+     "population_articles": 14,
+     "dose_articles": 5,
+     "duration_articles": 6,
+     "design_articles": 13,
+     "limitation_articles": 14,
+     "population_share": 0.452,
+     "dose_share": 0.161,
+     "duration_share": 0.194,
+     "design_share": 0.419,
+     "limitation_share": 0.452,
+     "median_eojeol": 300
+    },
+    {
+     "type": "research_report_released",
+     "label": "연구 보도",
+     "articles": 105,
+     "claim_sentences": 245,
+     "coded_claim_sentences": 148,
+     "direct": 21,
+     "direct_share_of_claim_sentences": 0.086,
+     "direct_share_of_coded_claims": 0.142,
+     "hedged_share_of_claim_sentences": 0.257,
+     "articles_with_coded_claim": 68,
+     "population_articles": 69,
+     "dose_articles": 27,
+     "duration_articles": 63,
+     "design_articles": 67,
+     "limitation_articles": 41,
+     "population_share": 0.657,
+     "dose_share": 0.257,
+     "duration_share": 0.6,
+     "design_share": 0.638,
+     "limitation_share": 0.39,
+     "median_eojeol": 297
+    },
+    {
+     "type": "other_or_enterprise",
+     "label": "기획·해설",
+     "articles": 159,
+     "claim_sentences": 121,
+     "coded_claim_sentences": 69,
+     "direct": 6,
+     "direct_share_of_claim_sentences": 0.05,
+     "direct_share_of_coded_claims": 0.087,
+     "hedged_share_of_claim_sentences": 0.314,
+     "articles_with_coded_claim": 42,
+     "population_articles": 94,
+     "dose_articles": 58,
+     "duration_articles": 99,
+     "design_articles": 81,
+     "limitation_articles": 33,
+     "population_share": 0.591,
+     "dose_share": 0.365,
+     "duration_share": 0.623,
+     "design_share": 0.509,
+     "limitation_share": 0.208,
+     "median_eojeol": 455
+    },
+    {
+     "type": "govt_agency_action",
+     "label": "규제기관",
+     "articles": 173,
+     "claim_sentences": 323,
+     "coded_claim_sentences": 193,
+     "direct": 23,
+     "direct_share_of_claim_sentences": 0.071,
+     "direct_share_of_coded_claims": 0.119,
+     "hedged_share_of_claim_sentences": 0.245,
+     "articles_with_coded_claim": 84,
+     "population_articles": 96,
+     "dose_articles": 59,
+     "duration_articles": 87,
+     "design_articles": 125,
+     "limitation_articles": 34,
+     "population_share": 0.555,
+     "dose_share": 0.341,
+     "duration_share": 0.503,
+     "design_share": 0.723,
+     "limitation_share": 0.197,
+     "median_eojeol": 301
+    },
+    {
+     "type": "newsmaker_action_nongovt",
+     "label": "기업·시장",
+     "articles": 78,
+     "claim_sentences": 67,
+     "coded_claim_sentences": 41,
+     "direct": 6,
+     "direct_share_of_claim_sentences": 0.09,
+     "direct_share_of_coded_claims": 0.146,
+     "hedged_share_of_claim_sentences": 0.433,
+     "articles_with_coded_claim": 30,
+     "population_articles": 37,
+     "dose_articles": 35,
+     "duration_articles": 49,
+     "design_articles": 47,
+     "limitation_articles": 12,
+     "population_share": 0.474,
+     "dose_share": 0.449,
+     "duration_share": 0.628,
+     "design_share": 0.603,
+     "limitation_share": 0.154,
+     "median_eojeol": 401
+    }
+   ],
+   "limitation_chi2": {
+    "chi2": 26.043295303175057,
+    "p": 3.101482458474975e-05,
+    "dof": 4.0
+   },
+   "limitation_cramers_v": 0.218,
+   "direct_chi2_sentence_level": {
+    "chi2": 2.1128717658724505,
+    "p": 0.7150079964574586,
+    "dof": 4.0
+   },
+   "direct_test": {
+    "articles_with_claim_sentence": 301,
+    "chi2": 2.11,
+    "permutation_p_articles_as_units": 0.7746450709858028
+   }
+  },
+  "type_v3_x_bundle": {
+   "n": 546,
+   "rows": [
+    "govt_agency_action",
+    "judicial_action",
+    "newsmaker_action_nongovt",
+    "other_or_enterprise",
+    "research_report_released"
+   ],
+   "cols": [
+    "GI",
+    "GI+NAION",
+    "GI+NAION+SUICIDALITY",
+    "GI+SUICIDALITY",
+    "NAION",
+    "NAION+SUICIDALITY",
+    "NONE",
+    "SUICIDALITY"
+   ],
+   "table": [
+    [
+     69,
+     13,
+     0,
+     18,
+     21,
+     1,
+     13,
+     38
+    ],
+    [
+     2,
+     4,
+     0,
+     2,
+     16,
+     0,
+     0,
+     7
+    ],
+    [
+     57,
+     1,
+     1,
+     5,
+     1,
+     0,
+     3,
+     10
+    ],
+    [
+     81,
+     5,
+     1,
+     14,
+     5,
+     2,
+     23,
+     28
+    ],
+    [
+     28,
+     0,
+     1,
+     11,
+     38,
+     0,
+     8,
+     19
+    ]
+   ],
+   "cramers_v": 0.269,
+   "cramers_v_bias_corrected": 0.244,
+   "chi2": 157.57,
+   "dof": 28,
+   "p": 5.2524748799507584e-20,
+   "permutation_mean_v": 0.113,
+   "permutation_p": 0.0004997501249375312,
+   "bootstrap_ci95": [
+    0.249,
+    0.324
+   ],
+   "adjusted_mutual_information": 0.08
+  },
+  "limitation_adjusted_under_v3_rule": {
+   "reference_type": "연구 보도",
+   "bundle_levels": [
+    "GI",
+    "GI+NAION",
+    "GI+SUICIDALITY",
+    "NAION",
+    "NONE",
+    "OTHER_COMBINATION",
+    "SUICIDALITY"
+   ],
+   "type_only": {
+    "lr_chi2_for_type": 24.51,
+    "dof": 4,
+    "p": 6.300756217811092e-05,
+    "odds_ratio_vs_research": {
+     "소송": {
+      "or": 1.29,
+      "ci95": [
+       0.57,
+       2.89
+      ]
+     },
+     "기획·해설": {
+      "or": 0.41,
+      "ci95": [
+       0.24,
+       0.71
+      ]
+     },
+     "규제기관": {
+      "or": 0.38,
+      "ci95": [
+       0.22,
+       0.66
+      ]
+     },
+     "기업·시장": {
+      "or": 0.28,
+      "ci95": [
+       0.14,
+       0.59
+      ]
+     }
+    }
+   },
+   "plus_bundle": {
+    "lr_chi2_for_type": 10.19,
+    "dof": 4,
+    "p": 0.0373496598205596,
+    "odds_ratio_vs_research": {
+     "소송": {
+      "or": 0.93,
+      "ci95": [
+       0.4,
+       2.15
+      ]
+     },
+     "기획·해설": {
+      "or": 0.54,
+      "ci95": [
+       0.3,
+       0.99
+      ]
+     },
+     "규제기관": {
+      "or": 0.42,
+      "ci95": [
+       0.24,
+       0.75
+      ]
+     },
+     "기업·시장": {
+      "or": 0.45,
+      "ci95": [
+       0.2,
+       0.98
+      ]
+     }
+    }
+   },
+   "plus_bundle_and_length": {
+    "lr_chi2_for_type": 17.38,
+    "dof": 4,
+    "p": 0.0016340113040285366,
+    "odds_ratio_vs_research": {
+     "소송": {
+      "or": 0.88,
+      "ci95": [
+       0.36,
+       2.13
+      ]
+     },
+     "기획·해설": {
+      "or": 0.3,
+      "ci95": [
+       0.15,
+       0.58
+      ]
+     },
+     "규제기관": {
+      "or": 0.39,
+      "ci95": [
+       0.21,
+       0.7
+      ]
+     },
+     "기업·시장": {
+      "or": 0.26,
+      "ci95": [
+       0.11,
+       0.61
+      ]
+     }
+    }
+   },
+   "limitation_by_type_within_bundle": {
+    "GI": {
+     "소송": [
+      0,
+      2
+     ],
+     "연구 보도": [
+      9,
+      28
+     ],
+     "기획·해설": [
+      11,
+      81
+     ],
+     "규제기관": [
+      9,
+      69
+     ],
+     "기업·시장": [
+      5,
+      57
+     ]
+    },
+    "SUICIDALITY": {
+     "소송": [
+      0,
+      7
+     ],
+     "연구 보도": [
+      3,
+      19
+     ],
+     "기획·해설": [
+      10,
+      28
+     ],
+     "규제기관": [
+      9,
+      38
+     ],
+     "기업·시장": [
+      6,
+      10
+     ]
+    },
+    "NAION": {
+     "소송": [
+      12,
+      16
+     ],
+     "연구 보도": [
+      19,
+      38
+     ],
+     "기획·해설": [
+      2,
+      5
+     ],
+     "규제기관": [
+      3,
+      21
+     ],
+     "기업·시장": [
+      0,
+      1
+     ]
+    },
+    "GI+SUICIDALITY": {
+     "소송": [
+      0,
+      2
+     ],
+     "연구 보도": [
+      5,
+      11
+     ],
+     "기획·해설": [
+      3,
+      14
+     ],
+     "규제기관": [
+      4,
+      18
+     ],
+     "기업·시장": [
+      0,
+      5
+     ]
+    },
+    "NONE": {
+     "소송": [
+      0,
+      0
+     ],
+     "연구 보도": [
+      4,
+      8
+     ],
+     "기획·해설": [
+      4,
+      23
+     ],
+     "규제기관": [
+      3,
+      13
+     ],
+     "기업·시장": [
+      0,
+      3
+     ]
+    },
+    "GI+NAION": {
+     "소송": [
+      2,
+      4
+     ],
+     "연구 보도": [
+      0,
+      0
+     ],
+     "기획·해설": [
+      2,
+      5
+     ],
+     "규제기관": [
+      6,
+      13
+     ],
+     "기업·시장": [
+      0,
+      1
+     ]
+    }
+   }
+  }
+ }
+}
